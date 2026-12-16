@@ -1,9 +1,9 @@
-# Đưa TapRound lên App Store bằng Codemagic
+# Đưa AnswerPass lên App Store bằng Codemagic
 
 Codemagic build app trên máy Mac của họ, nên bạn không cần Mac.
 Tổng thời gian lần đầu: khoảng 1–2 giờ, phần lớn là chờ Apple.
 
-> **Lưu ý trước khi nộp App Store:** bản hiện tại hiển thị trang TapRound bên trong app.
+> **Lưu ý trước khi nộp App Store:** bản hiện tại hiển thị trang AnswerPass bên trong app.
 > App chỉ bọc trang web thường bị từ chối theo mục 4.2 (Minimum Functionality).
 > Bạn có thể dùng TestFlight ngay, nhưng trước khi bấm "Submit for Review"
 > nên thêm tính năng gốc của iOS (xuất file qua Share, Face ID…). Hãy nhờ Claude làm phần này.
@@ -16,7 +16,7 @@ Tổng thời gian lần đầu: khoảng 1–2 giờ, phần lớn là chờ Ap
 
 1. Vào https://developer.apple.com/account → **Certificates, IDs & Profiles** → **Identifiers** → nút **+**.
 2. Chọn **App IDs** → **App** → Continue.
-3. Description: `TapRound`. Bundle ID: chọn **Explicit**, nhập mã riêng, ví dụ `com.levidn.tapround`.
+3. Description: `AnswerPass`. Bundle ID: chọn **Explicit**, nhập mã riêng, ví dụ `com.levidn.answerpass`.
 4. Bấm Continue → Register.
 
 Ghi lại mã này, gọi là **BUNDLE_ID**.
@@ -24,8 +24,8 @@ Ghi lại mã này, gọi là **BUNDLE_ID**.
 ### A2. Tạo hồ sơ app trên App Store Connect
 
 1. Vào https://appstoreconnect.apple.com → **Apps** → nút **+** → **New App**.
-2. Platform: iOS. Name: `TapRound` (nếu tên đã có người dùng, thêm chữ, ví dụ `TapRound Forms`).
-3. Primary language: English. Bundle ID: chọn mã ở bước A1. SKU: `tapround`.
+2. Platform: iOS. Name: `AnswerPass` (nếu tên đã có người dùng, thêm chữ, ví dụ `AnswerPass Forms`).
+3. Primary language: English. Bundle ID: chọn mã ở bước A1. SKU: `answerpass`.
 4. Bấm Create. Mở **App Information**, ghi lại số **Apple ID** (chỉ gồm chữ số), gọi là **APPLE_ID**.
 
 ### A3. Tạo khóa API cho Codemagic
@@ -42,7 +42,7 @@ Ghi lại mã này, gọi là **BUNDLE_ID**.
 ### B1. Tạo tài khoản và thêm app
 
 1. Vào https://codemagic.io → **Sign up with GitHub**.
-2. **Add application** → GitHub → chọn kho `TapRound` → loại dự án **React Native App**.
+2. **Add application** → GitHub → chọn kho `AnswerPass` → loại dự án **React Native App**.
 
 ### B2. Kết nối khóa API của Apple
 
@@ -56,22 +56,22 @@ Ghi lại mã này, gọi là **BUNDLE_ID**.
 2. Tab **iOS certificates** → **Generate certificate** → loại **Apple Distribution** → chọn khóa `codemagic`.
 3. Tab **iOS provisioning profiles** → **Fetch profiles**. Nếu danh sách trống:
    - Vào developer.apple.com → **Profiles** → **+** → **App Store Connect** → chọn BUNDLE_ID
-     → chọn chứng chỉ Codemagic vừa tạo → đặt tên `TapRound App Store` → Generate.
+     → chọn chứng chỉ Codemagic vừa tạo → đặt tên `AnswerPass App Store` → Generate.
    - Quay lại Codemagic, bấm **Fetch profiles** lần nữa và chọn hồ sơ này.
 
 ### B4. Điền 3 giá trị vào code (sửa ngay trên GitHub)
 
-Mở kho TapRound trên github.com, bấm vào file, bấm biểu tượng bút chì để sửa, rồi **Commit changes**:
+Mở kho AnswerPass trên github.com, bấm vào file, bấm biểu tượng bút chì để sửa, rồi **Commit changes**:
 
 | File | Tìm | Đổi thành |
 |---|---|---|
-| `app.json` | `com.yourname.tapround` (2 chỗ) | BUNDLE_ID của bạn |
-| `codemagic.yaml` | `com.yourname.tapround` | BUNDLE_ID của bạn |
+| `app.json` | `com.yourname.answerpass` (2 chỗ) | BUNDLE_ID của bạn |
+| `codemagic.yaml` | `com.yourname.answerpass` | BUNDLE_ID của bạn |
 | `codemagic.yaml` | `0000000000` | APPLE_ID của bạn |
 
 ### B5. Build
 
-1. Codemagic → app TapRound → **Start new build** → workflow **TapRound iOS - App Store** → nhánh `main`.
+1. Codemagic → app AnswerPass → **Start new build** → workflow **AnswerPass iOS - App Store** → nhánh `main`.
 2. Chờ khoảng 15–30 phút. Khi xong, bản build tự lên App Store Connect.
 3. Từ lần sau, mỗi lần có code mới đẩy lên nhánh `main`, Codemagic tự build.
 
@@ -81,7 +81,7 @@ Nếu build lỗi: mở bước bị đỏ, chụp màn hình phần log cuối 
 
 ## Phần C – Thử trên điện thoại (TestFlight)
 
-1. App Store Connect → TapRound → **TestFlight** → chờ bản build hết trạng thái "Processing".
+1. App Store Connect → AnswerPass → **TestFlight** → chờ bản build hết trạng thái "Processing".
 2. **Internal Testing** → tạo nhóm → thêm email Apple ID của bạn.
 3. Trên iPhone/iPad: cài app **TestFlight**, mở lời mời → **Install**.
 
@@ -91,7 +91,7 @@ Yêu cầu iOS / iPadOS 17.5 trở lên.
 
 ## Phần D – Nộp lên App Store
 
-Trong App Store Connect → TapRound → phiên bản 1.0, điền:
+Trong App Store Connect → AnswerPass → phiên bản 1.0, điền. Toàn bộ chữ và ảnh có sẵn trong thư mục `store/` (`STORE-LISTING.md`, `PRIVACY.md`, `screenshots/`):
 
 - **Screenshots**: ít nhất 1 ảnh iPhone và 1 ảnh iPad 13 inch, chụp từ app thật.
 - **Description, Keywords, Support URL, Privacy Policy URL** (bắt buộc có link chính sách quyền riêng tư).
@@ -105,5 +105,5 @@ Muốn Codemagic tự nộp sau mỗi lần build: trong `codemagic.yaml`, đổ
 
 ## Cập nhật app về sau
 
-- Toàn bộ app nằm trong `web/index.html`. Khi Claude sửa TapRound, chỉ cần thay file này rồi đẩy lên `main`.
+- Toàn bộ app nằm trong `web/index.html`. Khi Claude sửa AnswerPass, chỉ cần thay file này rồi đẩy lên `main`.
 - Codemagic tự đóng gói lại `html.js`, tăng số build và gửi lên TestFlight.

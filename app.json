@@ -1,23 +1,23 @@
 {
   "expo": {
-    "name": "TapRound",
-    "slug": "tapround",
+    "name": "AnswerPass",
+    "slug": "answerpass",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.yourname.tapround",
+      "bundleIdentifier": "com.yourname.answerpass",
       "buildNumber": "1",
       "infoPlist": {
-        "NSCameraUsageDescription": "TapRound uses the camera when a form asks for a photo.",
-        "NSPhotoLibraryUsageDescription": "TapRound lets you choose a photo for a form question, a logo or a welcome picture.",
+        "NSCameraUsageDescription": "AnswerPass uses the camera when a form asks for a photo.",
+        "NSPhotoLibraryUsageDescription": "AnswerPass lets you choose a photo for a form question, a logo or a welcome picture.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.yourname.tapround"
+      "package": "com.yourname.answerpass"
     }
   }
 }

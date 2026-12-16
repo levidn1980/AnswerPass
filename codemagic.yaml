@@ -1,8 +1,8 @@
-# Codemagic: builds TapRound for iOS and uploads it to App Store Connect (TestFlight).
+# Codemagic: builds AnswerPass for iOS and uploads it to App Store Connect (TestFlight).
 # Before the first build, change the 3 values marked CHANGE below.
 workflows:
   ios-app-store:
-    name: TapRound iOS - App Store
+    name: AnswerPass iOS - App Store
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
@@ -10,11 +10,11 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.yourname.tapround   # CHANGE: same value as ios.bundleIdentifier in app.json
+        bundle_identifier: com.yourname.answerpass   # CHANGE: same value as ios.bundleIdentifier in app.json
       vars:
         APP_STORE_APPLE_ID: 0000000000     # CHANGE: App Store Connect > App Information > Apple ID (numbers only)
-        XCODE_WORKSPACE: TapRound.xcworkspace
-        XCODE_SCHEME: TapRound
+        XCODE_WORKSPACE: AnswerPass.xcworkspace
+        XCODE_SCHEME: AnswerPass
         CI: "true"
       node: latest
       xcode: latest

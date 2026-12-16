@@ -3,17 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TapRound</title>
-<meta name="claude:search" content="TapRound is a form app for one shared iPad or phone, used in classrooms, shops, events, teams and families. People tap to start, pick their name from a list and their language, then answer quizzes, check-ins, votes and feedback with face, star, NPS, yes/no, ranking and picture questions, branching and read-aloud. Results show scores, NPS, a gradebook and a present mode, in a navy and brick-orange design.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>AnswerPass</title>
+<meta name="claude:search" content="AnswerPass is a form app for one shared iPad or phone, used in classrooms, shops, events, teams and families. People tap to start, pick their name from a list and their language, then answer quizzes, check-ins, votes and feedback with face, star, NPS, yes/no, ranking and picture questions, branching and read-aloud. Results show scores, NPS, a gradebook and a present mode, in a navy and brick-orange design.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f3ef,#14110f);--card:light-dark(#fff,#1f1b18);--ink:light-dark(#1c1a19,#f2ece7);--mute:light-dark(#686260,#aaa29c);--line:light-dark(#e7e1da,#332d29);--acc:#c8431f;--acc2:light-dark(#fbe7df,#3a1f16);--accInk:light-dark(#a8361a,#ff9b7c);--navy:#1f2a44;--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-contrast]{--mute:light-dark(#3b3633,#dcd4ce);--line:light-dark(#8f8780,#71675f)}
 :root[data-contrast] .card{border-width:2px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -58,7 +56,7 @@ textarea.field{padding:10px 14px}
 select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:15px}
 </style>
 
-<div id="app"><div class="wrap"><p class="mute">Loading TapRound…</p></div></div>
+<div id="app"><div class="wrap"><p class="mute">Loading AnswerPass…</p></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modal"></div>
 <div id="idle" hidden role="alertdialog" aria-labelledby="idleT"><div class="card"><h2 id="idleT" style="margin:0 0 6px">Are you still there?</h2><p class="mute" id="idleC" style="margin:0 0 16px">This answer will be cleared soon.</p><button class="btn wide" data-act="stillhere">Keep going</button></div></div>
@@ -512,9 +510,9 @@ const keyedQs=f=>f.qs.filter(x=>GRAD.includes(x.type)&&x.key&&x.key.length);
 
 /* ---------- onboarding ---------- */
 function vOb(){
- return `<div class="ob"><div><b style="font-size:18px;color:var(--accInk)">TapRound</b><h2 style="margin-top:14px">Forms for one device, passed around.</h2><p class="lead">Build a quiz, a check-in or a feedback form, lock the iPad in kiosk mode, and hand it round. Results are ready the moment the last person taps Submit.</p>
+ return `<div class="ob"><div><b style="font-size:18px;color:var(--accInk)">AnswerPass</b><h2 style="margin-top:14px">Forms for one device, passed around.</h2><p class="lead">Build a quiz, a check-in or a feedback form, lock the iPad in kiosk mode, and hand it round. Results are ready the moment the last person taps Submit.</p>
  <div class="pad-art" style="margin-top:22px" aria-hidden="true"><div class="scr"><b>How was your visit today?</b><div class="faces-row">${[0,1,2,3,4].map(i=>face(i,'style="width:44px;height:44px"')).join('')}</div></div></div></div>
- <div><h3 style="margin:0 0 12px;font-size:20px">Where will you use TapRound?</h3><div class="obgrid">
+ <div><h3 style="margin:0 0 12px;font-size:20px">Where will you use AnswerPass?</h3><div class="obgrid">
  ${Object.entries(SPACES).map(([k,s])=>`<button class="card use" data-act="use" data-k="${k}"><span class="ui">${ic(s.icon)}</span><span><b>${s.name}</b><span class="mute sm">${s.d}</span></span></button>`).join('')}
  </div><p class="mute sm" style="text-align:center;margin:10px 0 0">You can switch at any time. No account needed. Everything stays on this device.</p></div></div>`;
 }
@@ -525,9 +523,9 @@ function vHome(){
  const t=T(),fs=[...S.forms].sort((a,b)=>b.created-a.created);
  const rec=TPL.map((x,i)=>[x,i]).filter(([x])=>x.cat===S.space);
  const demoN=S.forms.reduce((s,f)=>s+f.responses.filter(r=>r.demo).length,0);
- return `<div class="hero"><div class="subrow"><b style="font-size:18px">TapRound</b><span class="pill" id="net" style="background:#ffffff26;color:#fff"></span></div>
+ return `<div class="hero"><div class="subrow"><b style="font-size:18px">AnswerPass</b><span class="pill" id="net" style="background:#ffffff26;color:#fff"></span></div>
  <button class="spacebtn" style="margin-top:18px" data-act="space" aria-label="Change space, now ${t.name}">${ic(t.icon)} ${t.name} ${ic('chev')}</button>
- <h2 style="margin-top:12px">Pass it round. Get answers.</h2><p>${t.d}, on one shared iPad or phone.</p></div>
+ <h2 style="margin-top:12px">Pass the iPad. Get answers.</h2><p>${t.d}, on one shared iPad or phone.</p></div>
  <button class="card newc" data-act="newblank"><div class="hd"></div><div class="in"><span class="plus">${ic('plus')}</span><span><b style="display:block;font-size:17px">Blank form</b><span class="mute sm">Start from scratch</span></span></div></button>
  <div class="wrap" style="padding-top:0">
  <div class="sec"><h3>Templates for ${esc(t.name.toLowerCase())}</h3><button class="link" data-act="newsheet">See all</button></div>
@@ -537,14 +535,14 @@ function vHome(){
  ${demoN?`<div class="banner" style="margin-top:12px"><span>${plural(demoN,'demo response')} with made-up answers, so you can explore the charts.</span><button data-act="cleardemo">Remove demo data</button></div>`:''}
  <div class="sec"><h3>${t.lists}</h3><button class="link" data-act="editcls" data-id="">+ ${t.newl}</button></div>
  <div class="flist">${S.classes.map(c=>`<button class="card fi" data-act="opencls" data-id="${c.id}"><span class="plus" style="width:46px;height:46px">${ic('users')}</span><span style="flex:1"><b>${esc(c.name)}</b><span class="mute sm">${plural(c.students.length,'person').replace('persons','people')}</span></span>${c.demo?'<span class="pill demo">Demo</span>':''}</button>`).join('')||`<p class="mute sm">Add a ${t.list.toLowerCase()} so people can pick their name in kiosk mode.</p>`}</div>
- <div class="card" style="padding:4px 16px;margin-top:12px"><div class="srow"><div>Delete named answers automatically<small>Removes responses with a person's name once they are older than this. Checked each time TapRound opens.</small></div><select data-retention="1" aria-label="Delete named answers after">${[[0,'Never'],[7,'After 7 days'],[30,'After 30 days'],[90,'After 90 days'],[365,'After 1 year']].map(([v,l])=>`<option value="${v}" ${S.retention==v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="card" style="padding:4px 16px;margin-top:12px"><div class="srow"><div>Delete named answers automatically<small>Removes responses with a person's name once they are older than this. Checked each time AnswerPass opens.</small></div><select data-retention="1" aria-label="Delete named answers after">${[[0,'Never'],[7,'After 7 days'],[30,'After 30 days'],[90,'After 90 days'],[365,'After 1 year']].map(([v,l])=>`<option value="${v}" ${S.retention==v?'selected':''}>${l}</option>`).join('')}</select></div>
  <div class="srow"><div>Delete all people data<small>Removes every list and the names on all responses. Answers stay, without names.</small></div><button class="btn ghost" style="color:var(--red)" data-act="wipestud">Delete</button></div></div>
  <div class="sec"><h3>Display &amp; accessibility</h3></div>
  <div class="card" style="padding:4px 16px"><div class="srow"><div>Text size<small>Applies to the whole app, including kiosk mode.</small></div></div>
  <div class="seg" role="radiogroup" aria-label="Text size">${[[1,'Default'],[1.15,'Large'],[1.3,'Extra large']].map(([v,l])=>`<button role="radio" aria-checked="${S.a11y.text===v}" class="${S.a11y.text===v?'on':''}" data-act="textsize" data-v="${v}">${l}</button>`).join('')}</div>
  <label class="srow"><div>High contrast<small>Darker text and stronger borders.</small></div><input type="checkbox" class="sw" data-a11y="contrast" ${S.a11y.contrast?'checked':''}></label></div>
  <div class="sec"><h3>Offline &amp; backup</h3></div>
- <div class="card"><p style="margin:0 0 4px">Everything is saved on this device, so TapRound keeps working without internet, kiosk mode included.</p><p class="sm mute" style="margin:0 0 12px">Using ${Math.max(1,Math.round(JSON.stringify(S).length/1024))} KB of storage.</p>
+ <div class="card"><p style="margin:0 0 4px">Everything is saved on this device, so AnswerPass keeps working without internet, kiosk mode included.</p><p class="sm mute" style="margin:0 0 12px">Using ${Math.max(1,Math.round(JSON.stringify(S).length/1024))} KB of storage.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="backup">${ic('copy')} Copy backup</button><button class="btn ghost" data-act="restore">${ic('file')} Restore backup</button><button class="btn ghost" data-act="import">Import a form</button></div></div>
  </div>
  <button class="btn fab" data-act="newsheet">${ic('spark')} Create a form</button>`;
@@ -641,8 +639,8 @@ function vC(f){
  return `<div class="wrap"><div class="cgrid">
  <div class="card ccard"><span class="ui">${ic('kiosk')}</span><div><h3>Kiosk mode</h3><p>Hand this device round. Each person taps to start${f.langs.length>1?' and picks a language':''}, and the form resets after them or after 60 seconds without a touch. To leave, press and hold the top bar for 2 seconds and enter the PIN.</p><div class="facts">${facts.map(x=>`<span class="pill demo">${x}</span>`).join('')}</div><button class="btn" data-act="kiosk">${ic('kiosk')} Start kiosk</button> <button class="link" data-act="tab" data-t="s" style="margin-inline-start:10px">Change settings</button></div></div>
  <div class="card ccard"><span class="ui">${ic('eye')}</span><div><h3>Try it yourself</h3><p>Fill in the form exactly as others will see it.</p><button class="btn ghost" data-act="tab" data-t="pv">Open preview</button></div></div>
- <div class="card ccard"><span class="ui">${ic('lock')}</span><div><h3>Lock the iPad to TapRound</h3><p>Guided Access stops people leaving the app. Set it up once:</p>
- <ol class="steps"><li>Open Settings, then Accessibility, then Guided Access, and turn it on.</li><li>Set a Guided Access passcode.</li><li>Back in TapRound, start kiosk mode.</li><li>Triple-click the side button (or the Home button) and tap Start.</li><li>To finish, triple-click again and enter the passcode.</li></ol></div></div>
+ <div class="card ccard"><span class="ui">${ic('lock')}</span><div><h3>Lock the iPad to AnswerPass</h3><p>Guided Access stops people leaving the app. Set it up once:</p>
+ <ol class="steps"><li>Open Settings, then Accessibility, then Guided Access, and turn it on.</li><li>Set a Guided Access passcode.</li><li>Back in AnswerPass, start kiosk mode.</li><li>Triple-click the side button (or the Home button) and tap Start.</li><li>To finish, triple-click again and enter the passcode.</li></ol></div></div>
  <div class="card ccard"><span class="ui">${ic('share')}</span><div><h3>Share the questions</h3><p>Copy the questions as text, or copy a form code to open the same form on another device.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="copyq">${ic('copy')} Copy questions</button><button class="btn ghost" data-act="codecopy">${ic('copy')} Copy form code</button></div></div></div>
  </div><p class="mute sm">Responses are collected on this device.</p></div>`;
 }
@@ -1065,7 +1063,7 @@ setInterval(()=>{const box=$('#idle');const active=V.view==='kiosk'&&!V.kwel&&!V
  if(!active){box.hidden=true;return}const el=(Date.now()-lastAct)/1000;
  if(el>=60){box.hidden=true;clearInterval(TL);try{speechSynthesis.cancel()}catch(_){}V.student=null;V.kwel=true;V.rlang=F()?.langs[0]||'en';render();window.scrollTo(0,0);return}
  if(el>=45){box.hidden=false;$('#idleT').textContent=L('still');$('#idleC').textContent=Ln('stillsub',Math.ceil(60-el));$('#idle [data-act=stillhere]').textContent=L('keep')}else box.hidden=true},1000);
-addEventListener('online',()=>{netPill();toast('Back online')});addEventListener('offline',()=>{netPill();toast('You are offline. TapRound keeps working')});
+addEventListener('online',()=>{netPill();toast('Back online')});addEventListener('offline',()=>{netPill();toast('You are offline. AnswerPass keeps working')});
 applyA11y();save();render();
 }
 
