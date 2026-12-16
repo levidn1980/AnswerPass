@@ -10,6 +10,10 @@
   },
   "dependencies": {
     "expo": "~58.0.0",
+    "expo-file-system": "*",
+    "expo-haptics": "*",
+    "expo-print": "*",
+    "expo-sharing": "*",
     "react": "*",
     "react-native": "*",
     "react-native-safe-area-context": "*",

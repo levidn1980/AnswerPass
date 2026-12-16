@@ -3,10 +3,10 @@
 Codemagic build app trên máy Mac của họ, nên bạn không cần Mac.
 Tổng thời gian lần đầu: khoảng 1–2 giờ, phần lớn là chờ Apple.
 
-> **Lưu ý trước khi nộp App Store:** bản hiện tại hiển thị trang AnswerPass bên trong app.
+> **Lưu ý trước khi nộp App Store:** giao diện AnswerPass chạy bên trong app (WebView).
 > App chỉ bọc trang web thường bị từ chối theo mục 4.2 (Minimum Functionality).
-> Bạn có thể dùng TestFlight ngay, nhưng trước khi bấm "Submit for Review"
-> nên thêm tính năng gốc của iOS (xuất file qua Share, Face ID…). Hãy nhờ Claude làm phần này.
+> Bản này đã có tính năng gốc của iOS: lưu file CSV/PDF qua bảng chia sẻ (Files, AirDrop, Mail)
+> và rung nhẹ (haptics). Hãy kiểm tra kỹ các tính năng này trên TestFlight (Phần C) trước khi nộp.
 
 ---
 
@@ -86,6 +86,18 @@ Nếu build lỗi: mở bước bị đỏ, chụp màn hình phần log cuối 
 3. Trên iPhone/iPad: cài app **TestFlight**, mở lời mời → **Install**.
 
 Yêu cầu iOS / iPadOS 17.5 trở lên.
+
+**Kiểm tra trên máy thật trước khi nộp** (đây là phần không thử được trên Artifact):
+
+- [ ] Mở một form mẫu → Results → Export → **Spreadsheet file**: bảng chia sẻ iOS hiện ra, chọn "Save to Files" được file `.csv`.
+- [ ] Export → **PDF report**: bảng chia sẻ hiện ra với file `.pdf`, mở xem được.
+- [ ] Trên iPad, bảng chia sẻ hiện đúng chỗ, không bị lỗi hay đóng app.
+- [ ] Danh sách lớp → **Save table** và Trang chủ → **Save backup file** đều mở bảng chia sẻ.
+- [ ] Bấm chọn đáp án, nộp bài, gõ sai PIN: máy rung nhẹ. Tắt **Haptics** ở trang chủ thì hết rung.
+- [ ] Bắt đầu Kiosk lần đầu: phải tạo PIN, PIN dễ (1234, 1111) bị từ chối.
+- [ ] Chạm đúp và kéo trang: không phóng to, không nảy. Bấm vào ô nhập: bàn phím không che ô.
+
+Nếu mục nào lỗi, chụp màn hình gửi Claude để sửa.
 
 ---
 

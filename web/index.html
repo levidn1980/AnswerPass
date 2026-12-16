@@ -53,7 +53,9 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .pill.demo{background:light-dark(#eef0f5,#283044);color:light-dark(#3a4670,#b8c4e6)}
 .field{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px;margin:6px 0}
 textarea.field{padding:10px 14px}
-select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:15px}
+select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}html,body{overscroll-behavior:none}
+html.native button,html.native .kbar,html.native .tab{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 
 <div id="app"><div class="wrap"><p class="mute">Loading AnswerPass…</p></div></div>
@@ -118,14 +120,23 @@ select{min-height:44px;border:1px solid var(--line);border-radius:12px;backgroun
 .tool{display:flex;align-items:center;gap:4px;padding:6px 8px;background:var(--card);border-bottom:1px solid var(--line)}
 .tool .sp{flex:1}
 .saved{font-size:13px;color:var(--mute);display:flex;gap:4px;align-items:center;padding-right:8px}
-.fh{border-top:10px solid var(--c);padding-top:14px}
+.fh{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 32%,var(--line))}.sh .fh{background:none}
 .fh input,.fh textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0;outline:none}
 .fh input{font-size:24px;font-weight:700}
 .fh textarea{resize:vertical;min-height:44px;color:var(--mute)}
-.q.focus{border-inline-start:5px solid var(--acc)}
+.q.focus{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .qtop{display:grid;gap:10px}
-.qt{width:100%;font-size:17px;font-weight:600;border:0;border-bottom:1.5px solid var(--line);background:var(--bg);padding:10px 12px;border-radius:10px 10px 0 0;outline:none}
-.qt:focus{border-color:var(--acc)}
+.qt{width:100%;font-size:18px;font-weight:700;border:0;border-bottom:1.5px dashed var(--line);background:none;padding:8px 0;border-radius:0;outline:none}
+.qt:focus{border-bottom-style:solid;border-color:var(--acc)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.qnum{width:30px;height:30px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.tchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:99px;background:var(--acc2);color:var(--accInk);font-weight:700;font-size:14px;max-width:100%}
+.tchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchip svg{width:18px;height:18px}
+.tg{display:inline-flex!important;align-items:center;gap:6px!important;min-height:36px;padding:0 12px;margin:0 6px 0 0!important;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:700;cursor:pointer;color:var(--mute)}
+.tg svg{width:16px;height:16px}
+.tg:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.tg:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .opt{display:flex;align-items:center;gap:10px;min-height:44px}
 .opt input[type=text]{flex:1;border:0;border-bottom:1px solid transparent;background:none;padding:8px 0;outline:none;font-size:16px}
 .opt input[type=text]:focus{border-color:var(--acc)}
@@ -138,7 +149,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .qf{display:flex;align-items:center;justify-content:flex-end;gap:2px;border-top:1px solid var(--line);margin-top:10px;padding-top:6px;flex-wrap:wrap}
 .qf label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-inline-start:8px}
 .qz{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 12px}
-.qz input[type=number]{width:64px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card)}
+.qz input[type=number]{font-size:16px;width:64px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--card)}
 .qz label{display:flex;gap:8px;align-items:center;font-weight:600}
 .dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 8px 28px #0002;z-index:30}
 .dock .sug{display:flex;gap:6px;align-items:center;height:44px;padding:0 14px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700}
@@ -323,7 +334,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .lchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .tr-base{font-size:13px;color:var(--mute);margin:0 0 4px}
 .jump{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 10px;align-items:center;font-size:14px;margin-top:8px;background:var(--bg);border-radius:10px;padding:8px 12px}
-.jump select{min-height:40px;font-size:14px}
+.jump select{min-height:40px;font-size:16px}
 .oimg{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
 .blogo{max-height:56px;max-width:180px;object-fit:contain;display:block}
 .fh .blogo{margin-bottom:10px;max-height:44px}
@@ -341,10 +352,16 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .addrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
 .addrow button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
 .addrow svg{width:18px;height:18px}
+.exgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.exb{margin:0;text-align:start;display:block;border-width:1.5px}.exb svg{color:var(--accInk);width:28px;height:28px;margin-bottom:6px}.exb b{display:block;font-size:17px}.exb span{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.exb:hover,.exb:focus-visible{border-color:var(--acc)}
+.exmore{margin-top:14px}.exmore summary{cursor:pointer;font-weight:700;color:var(--accInk);min-height:44px;display:flex;align-items:center}
 .tgroup{margin:14px 0 6px;font-size:14px;font-weight:800;color:var(--mute)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .tgrid button{text-align:start;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:64px}
 .tgrid button b{display:block;font-size:15px}
+.tgrid button svg{display:block;color:var(--accInk);margin-bottom:6px}
+.tgrid button.on{border-color:var(--acc);background:var(--acc2)}
 .tgrid button span{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
 .tgrid button:focus-visible,.tgrid button:hover{border-color:var(--acc)}
 </style>
@@ -352,10 +369,17 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 <script>
 {
 const $=s=>document.querySelector(s);
+const NATIVE=!!(window.ReactNativeWebView||window.AP_NATIVE);
+const nat=m=>{try{window.ReactNativeWebView.postMessage(JSON.stringify(m));return true}catch(_){return false}};
+if(NATIVE){document.documentElement.classList.add('native');const vp=document.querySelector('meta[name=viewport]');if(vp)vp.content='width=device-width,initial-scale=1,maximum-scale=1';
+ document.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=='checkbox'&&e.target.type!=='radio')setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),350)})}
+window.__apNative=m=>{if(m&&m.t==='toast')toast(m.m)};
+const hap=k=>{try{if(window.S0&&S0.a11y&&S0.a11y.hap===false)return}catch(_){}if(NATIVE){nat({t:'haptic',k});return}try{navigator.vibrate&&navigator.vibrate(k==='err'?[30,50,30]:k==='ok'?20:8)}catch(_){}};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 const PAL=['#c8431f','#1f6fb2','#e6a417','#2e9d57','#7b5cc4','#d1477a','#5b6b7b','#119da4'];
 const TYPES={short:'Short answer',para:'Paragraph',mc:'Multiple choice',cb:'Checkboxes',dd:'Dropdown',yesno:'Yes / No',imgchoice:'Picture choice',rank:'Ranking',faces:'Face rating',stars:'Star rating',nps:'0–10 recommend (NPS)',scale:'Linear scale',number:'Number',email:'Email',phone:'Phone number',date:'Date',consent:'Consent checkbox',photo:'Photo upload'};
+const TICON={short:'short',para:'para',mc:'radio',cb:'checks',dd:'list',yesno:'yesno',imgchoice:'image',rank:'rank',faces:'smile',stars:'star',nps:'gauge',scale:'scale',number:'hash',email:'mail',phone:'phone',date:'cal',consent:'agree',photo:'camera'};
 const OPTED=['mc','cb','dd','imgchoice','rank','yesno'];   // have an option list
 const GRAD=['mc','cb','dd','yesno','imgchoice'];             // can be graded
 const BRANCH=['mc','dd','yesno','imgchoice','faces'];         // can jump
@@ -376,7 +400,7 @@ const SPACES={
  evt:{name:'Events',icon:'event',d:'Guest check-in and session feedback',list:'Guest list',lists:'Guest lists',people:'Guests',p:'guest',newl:'New guest list',ph:'e.g. Spring workshop'},
  team:{name:'Teams at work',icon:'users',d:'Pulse checks and meeting feedback',list:'Team',lists:'Teams',people:'Members',p:'member',newl:'New team',ph:'e.g. Design team'},
  home:{name:'Family and friends',icon:'home',d:'Votes, check-ins and games at home',list:'Group',lists:'Groups',people:'People',p:'person',newl:'New group',ph:'e.g. Our family'}};
-const I={
+const I={short:'<path d="M4 15h16M4 9h9"/>',para:'<path d="M4 6h16M4 10h16M4 14h16M4 18h10"/>',radio:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',checks:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/>',list:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 11l3 3 3-3"/>',yesno:'<path d="M3 12l3.5 3.5L13 8"/><path d="M15 9l6 6M21 9l-6 6"/>',rank:'<path d="M10 6h11M10 12h11M10 18h11M4 4v4M3 14h3l-3 4h3"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',gauge:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/>',scale:'<path d="M3 12h18"/><circle cx="9" cy="12" r="3" fill="currentColor"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',agree:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',caret:'<path d="M6 9l6 6 6-6"/>',save:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
 back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',
 trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',down:'<path d="M12 5v14M19 12l-7 7-7-7"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',
 text:'<path d="M4 7V5h16v2M9 19h6M12 5v14"/>',check:'<path d="M20 6L9 17l-5-5"/>',eye:'<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -476,9 +500,10 @@ S.v=3;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text
 S.forms.forEach(f=>{f.set={...SET0,...(f.set||{})};f.qs=f.qs||[];f.qs.forEach(x=>{if(x.type==='sig')x.type='short';if(x.type==='yesno')x.opts=['Yes','No']});f.responses=f.responses||[];f.langs=f.langs&&f.langs.length?f.langs:['en'];f.tr=f.tr||{};f.brand=f.brand||{}});
 function purgeOld(dry){if(!S.retention)return 0;const cut=Date.now()-S.retention*864e5;let n=0;S.forms.forEach(f=>{const keep=f.responses.filter(r=>!(r.student&&r.t<cut));n+=f.responses.length-keep.length;if(!dry)f.responses=keep});return n}
 purgeOld();
+window.S0=S;
 let V={view:S.onboarded?'home':'ob',fid:null,tab:'q',rtab:'sum',ri:0,focus:null,pvDone:false,student:null,pin:'',pad:'exit',unlocked:{},rlang:'en',elang:'en',kwel:false};
 let saveT,KT,TL,HOLD,lastAct=Date.now();const PH={};
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
+function save(){window.S0=S;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
 const F=()=>S.forms.find(f=>f.id===V.fid);
 const CL=f=>f&&f.cls?S.classes.find(c=>c.id===f.cls):null;
 const T=()=>SPACES[S.space]||SPACES.cls;
@@ -531,7 +556,7 @@ function vHome(){
  <div class="sec"><h3>Templates for ${esc(t.name.toLowerCase())}</h3><button class="link" data-act="newsheet">See all</button></div>
  <div class="hrow">${rec.map(([x,i])=>tplCard(x,i)).join('')}</div>
  <div class="sec"><h3>My forms</h3><span class="mute sm">${plural(fs.length,'form')}</span></div>
- <div class="flist">${fs.map(f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'Untitled form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CL(f)?' · '+esc(CL(f).name):''}</span></span><span class="pills"><span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`).join('')||'<p class="mute">No forms yet.</p>'}</div>
+ <div class="flist">${fs.map(f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CL(f)?' · '+esc(CL(f).name):''}</span></span><span class="pills"><span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`).join('')||'<p class="mute">No forms yet.</p>'}</div>
  ${demoN?`<div class="banner" style="margin-top:12px"><span>${plural(demoN,'demo response')} with made-up answers, so you can explore the charts.</span><button data-act="cleardemo">Remove demo data</button></div>`:''}
  <div class="sec"><h3>${t.lists}</h3><button class="link" data-act="editcls" data-id="">+ ${t.newl}</button></div>
  <div class="flist">${S.classes.map(c=>`<button class="card fi" data-act="opencls" data-id="${c.id}"><span class="plus" style="width:46px;height:46px">${ic('users')}</span><span style="flex:1"><b>${esc(c.name)}</b><span class="mute sm">${plural(c.students.length,'person').replace('persons','people')}</span></span>${c.demo?'<span class="pill demo">Demo</span>':''}</button>`).join('')||`<p class="mute sm">Add a ${t.list.toLowerCase()} so people can pick their name in kiosk mode.</p>`}</div>
@@ -540,10 +565,11 @@ function vHome(){
  <div class="sec"><h3>Display &amp; accessibility</h3></div>
  <div class="card" style="padding:4px 16px"><div class="srow"><div>Text size<small>Applies to the whole app, including kiosk mode.</small></div></div>
  <div class="seg" role="radiogroup" aria-label="Text size">${[[1,'Default'],[1.15,'Large'],[1.3,'Extra large']].map(([v,l])=>`<button role="radio" aria-checked="${S.a11y.text===v}" class="${S.a11y.text===v?'on':''}" data-act="textsize" data-v="${v}">${l}</button>`).join('')}</div>
- <label class="srow"><div>High contrast<small>Darker text and stronger borders.</small></div><input type="checkbox" class="sw" data-a11y="contrast" ${S.a11y.contrast?'checked':''}></label></div>
+ <label class="srow"><div>High contrast<small>Darker text and stronger borders.</small></div><input type="checkbox" class="sw" data-a11y="contrast" ${S.a11y.contrast?'checked':''}></label>
+ <label class="srow"><div>Haptics<small>Gentle taps when people choose an answer, submit, or type a wrong PIN. iPhone and iPad.</small></div><input type="checkbox" class="sw" data-hap="1" ${S.a11y.hap!==false?'checked':''}></label></div>
  <div class="sec"><h3>Offline &amp; backup</h3></div>
  <div class="card"><p style="margin:0 0 4px">Everything is saved on this device, so AnswerPass keeps working without internet, kiosk mode included.</p><p class="sm mute" style="margin:0 0 12px">Using ${Math.max(1,Math.round(JSON.stringify(S).length/1024))} KB of storage.</p>
- <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="backup">${ic('copy')} Copy backup</button><button class="btn ghost" data-act="restore">${ic('file')} Restore backup</button><button class="btn ghost" data-act="import">Import a form</button></div></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="backupfile">${ic('save')} Save backup file</button><button class="btn ghost" data-act="backup">${ic('copy')} Copy backup</button><button class="btn ghost" data-act="restore">${ic('file')} Restore backup</button><button class="btn ghost" data-act="import">Import a form</button></div></div>
  </div>
  <button class="btn fab" data-act="newsheet">${ic('spark')} Create a form</button>`;
 }
@@ -563,7 +589,7 @@ function newSheet(){
 function draft(text){
  const w=text.toLowerCase().split(/\W+/).filter(x=>x.length>2);let best=null,score=0;
  TPL.forEach(t=>{const s=w.filter(x=>t.key.includes(x)||t.title.toLowerCase().includes(x)).length;if(s>score){score=s;best=t}});
- const nice=text.trim();const title=nice?nice[0].toUpperCase()+nice.slice(1):'Untitled form';
+ const nice=text.trim();const title=nice?nice[0].toUpperCase()+nice.slice(1):'New form';
  if(best){const f=fromTpl(best,false,S.classes[0]?.id);if(nice.length>3&&nice.length<70)f.title=title;return f}
  return fromTpl({title,c:PAL[0],desc:'',qs:()=>[q('faces','How did it go?',[],true),q('mc','How did you hear about us?',['A friend','Social media','Search','Other']),q('para','Any comments?')]});
 }
@@ -571,16 +597,17 @@ const TGROUPS=[['Text',[['short','One line of text'],['para','A longer written a
  ['Choice',[['mc','Pick one option'],['cb','Pick several options'],['dd','Pick one from a list'],['yesno','Two big buttons'],['imgchoice','Pick a picture'],['rank','Put options in order']]],
  ['Rating',[['faces','Five faces, unhappy to happy'],['stars','1 to 5 stars'],['nps','0 to 10, gives an NPS score'],['scale','A number scale you set']]],
  ['Details',[['number','A number'],['email','Email, checked for typos'],['phone','Phone number, checked'],['date','A calendar date'],['consent','Tick box to agree'],['photo','Take or choose a photo']]]];
-function typePicker(at){modal(`<div class="subrow"><h2>Add a question</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0">Choose a type. You can change it later.</p>
- ${TGROUPS.map(([g,ts])=>`<div class="tgroup">${g}</div><div class="tgrid">${ts.map(([k,d])=>`<button data-act="addtype" data-t="${k}" data-at="${at||''}"><b>${TYPES[k]}</b><span>${d}</span></button>`).join('')}</div>`).join('')}`)}
-function newQ(type){const base={mc:['Option 1','Option 2'],cb:['Option 1','Option 2'],dd:['Option 1','Option 2','Option 3'],imgchoice:['Option 1','Option 2'],rank:['Option 1','Option 2','Option 3']};
+function typePicker(at,chg){const cur=chg?(F().qs.find(z=>z.id===chg)||{}).type:'';modal(`<div class="subrow"><h2>${chg?'Change question type':'Add a question'}</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0">${chg?'Your question text stays. Answers you typed are kept where they fit.':'Choose a type. You can change it later.'}</p>
+ ${TGROUPS.map(([g,ts])=>`<div class="tgroup">${g}</div><div class="tgrid">${ts.map(([k,d])=>`<button data-act="${chg?'settype':'addtype'}" data-t="${k}" ${chg?`data-q="${chg}"`:`data-at="${at||''}"`} class="${cur===k?'on':''}" ${cur===k?'aria-current="true"':''}>${ic(TICON[k])}<b>${TYPES[k]}</b><span>${d}</span></button>`).join('')}</div>`).join('')}`)}
+function newQ(type){const base={mc:['Answer 1','Answer 2'],cb:['Answer 1','Answer 2'],dd:['Answer 1','Answer 2','Answer 3'],imgchoice:['Answer 1','Answer 2'],rank:['Answer 1','Answer 2','Answer 3']};
  const x=q(type,'',base[type]||[]);if(type==='scale'){x.min=1;x.max=5}return x}
+function setType(x,ty){const was=x.type;x.type=ty;if(ty==='yesno')x.opts=['Yes','No'];else if(was==='yesno')x.opts=['Answer 1','Answer 2'];if(OPTED.includes(ty)&&!x.opts.length)x.opts=['Answer 1','Answer 2'];if(ty==='scale'&&x.min===undefined){x.min=1;x.max=5}if(!GRAD.includes(ty))delete x.key;if(!BRANCH.includes(ty))x.branch=false;x.jump={}}
 function addForm(f){S.forms.push(f);save();closeModal();go('ed',{fid:f.id,tab:'q',focus:null,pvDone:false,elang:'en'});toast('Form created')}
 
 /* ---------- editor shell ---------- */
 function shell(f,body){
  const n=f.responses.length,on=V.tab==='pv'?'c':V.tab;
- return `<div class="top"><div class="bar"><button class="ib" data-act="home" aria-label="Back to home">${ic('back')}</button><h1>${esc(f.title||'Untitled form')}</h1><button class="ib" data-act="tab" data-t="s" aria-label="Form settings" ${V.tab==='s'?'style="color:var(--accInk)"':''}>${ic('gear')}</button></div>
+ return `<div class="top"><div class="bar"><button class="ib" data-act="home" aria-label="Back to home">${ic('back')}</button><h1>${esc(f.title||'New form')}</h1><button class="ib" data-act="tab" data-t="s" aria-label="Form settings" ${V.tab==='s'?'style="color:var(--accInk)"':''}>${ic('gear')}</button></div>
  <div class="tabs" role="tablist">${[['q','Build'],['c','Collect'],['r','Results']].map(([k,l])=>`<button role="tab" aria-selected="${on===k}" class="tab ${on===k?'on':''}" data-act="tab" data-t="${k}">${l}${k==='r'?` <span class="badge">${n}</span>`:''}</button>`).join('')}</div></div>${body}`;
 }
 
@@ -591,19 +618,19 @@ function vQ(f){
  const tool=`<div class="tool"><button class="ib" data-act="theme" aria-label="Change colour">${ic('palette')}</button><button class="ib" data-act="tab" data-t="pv" aria-label="Preview">${ic('eye')}</button>${chips}<span class="sp"></span>${f.set.quiz?'<span class="pill" style="margin-right:8px">Quiz</span>':''}<span class="saved">${ic('cloud','style="width:18px;height:18px"')} Saved</span></div>`;
  if(V.elang!=='en')return tool+vTranslate(f,V.elang);
  const qs=f.qs;
- const foot=(x,i,sec)=>`<div class="qf"><button class="ib" data-act="mv" data-d="-1" ${i?'':'disabled style="opacity:.3"'} aria-label="Move up">${ic('up')}</button><button class="ib" data-act="mv" data-d="1" ${i<qs.length-1?'':'disabled style="opacity:.3"'} aria-label="Move down">${ic('down')}</button><button class="ib" data-act="dup" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-act="delq" aria-label="Delete">${ic('trash')}</button>${sec?'':`${BRANCH.includes(x.type)?`<label>${ic('branch','style="width:18px;height:18px"')} Go to <input type="checkbox" class="sw" data-f="branch" ${x.branch?'checked':''}></label>`:''}<label>Required <input type="checkbox" class="sw" data-f="req" ${x.req?'checked':''}></label>`}</div>`;
+ const foot=(x,i,sec)=>`<div class="qf">${sec?'':`<label class="tg"><input type="checkbox" class="vh" data-f="req" ${x.req?'checked':''}>${ic('check')}Required</label>${BRANCH.includes(x.type)?`<label class="tg"><input type="checkbox" class="vh" data-f="branch" ${x.branch?'checked':''}>${ic('branch')}Go to</label>`:''}`}<span style="flex:1"></span><button class="ib" data-act="mv" data-d="-1" ${i?'':'disabled style="opacity:.3"'} aria-label="Move up">${ic('up')}</button><button class="ib" data-act="mv" data-d="1" ${i<qs.length-1?'':'disabled style="opacity:.3"'} aria-label="Move down">${ic('down')}</button><button class="ib" data-act="dup" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-act="delq" aria-label="Delete">${ic('trash')}</button></div>`;
  const jumpUI=(x,i)=>{if(!x.branch||!BRANCH.includes(x.type))return '';const later=qs.slice(i+1).filter(z=>z.type!=='section'||true);
   const keys=x.type==='faces'?[1,2,3,4,5].map(v=>[String(v),FACE_L[v-1]]):x.opts.map(o=>[o,o]);
-  return `<div class="jump"><b style="grid-column:1/-1">After this answer, go to:</b>${keys.map(([k,l])=>`<span>${esc(l)}</span><select data-jump="${esc(k)}" aria-label="After ${esc(l)}, go to"><option value="">Next question</option>${later.map(z=>`<option value="${z.id}" ${x.jump&&x.jump[k]===z.id?'selected':''}>${esc((z.title||'Untitled').slice(0,48))}</option>`).join('')}<option value="__end" ${x.jump&&x.jump[k]==='__end'?'selected':''}>Submit form</option></select>`).join('')}</div>`};
+  return `<div class="jump"><b style="grid-column:1/-1">After this answer, go to:</b>${keys.map(([k,l])=>`<span>${esc(l)}</span><select data-jump="${esc(k)}" aria-label="After ${esc(l)}, go to"><option value="">Next question</option>${later.map(z=>`<option value="${z.id}" ${x.jump&&x.jump[k]===z.id?'selected':''}>${esc((z.title||'Question').slice(0,48))}</option>`).join('')}<option value="__end" ${x.jump&&x.jump[k]==='__end'?'selected':''}>Submit form</option></select>`).join('')}</div>`};
  const card=(x,i)=>{
   if(x.type==='section')return `<div class="card q sh ${V.focus===x.id?'focus':''}" data-q="${x.id}"><div class="fh" style="border:0;padding:0"><input data-f="title" value="${esc(x.title)}" placeholder="Section title" aria-label="Section title"><textarea data-f="desc" rows="1" placeholder="Description (optional)" aria-label="Section description">${esc(x.desc||'')}</textarea></div>${foot(x,i,true)}</div>`;
   let body='';
   if(OPTED.includes(x.type)){
    const k=x.key||[],fixed=x.type==='yesno',grad=f.set.quiz&&GRAD.includes(x.type),mkc=x.type==='cb'?'sq':(x.type==='dd'||x.type==='rank')?'n':'';
    body=x.opts.map((o,j)=>`<div class="opt">${grad?`<button class="mk ${x.type==='cb'?'sq':''} ${k.includes(j)?'ok':''}" data-act="key" data-j="${j}" aria-pressed="${k.includes(j)}" aria-label="Mark option ${j+1} as correct">${k.includes(j)?ic('check','style="width:14px;height:14px;color:#fff;stroke-width:3"'):''}</button>`:`<span class="mk ${mkc}">${(x.type==='dd'||x.type==='rank')?j+1+'.':''}</span>`}
-    ${x.type==='imgchoice'?(x.imgs&&x.imgs[j]?`<img class="oimg" src="${esc(x.imgs[j])}" alt="">`:''):''}<input type="text" data-o="${j}" value="${esc(o)}" aria-label="Option ${j+1}" ${fixed?'readonly':''}>
-    ${x.type==='imgchoice'?`<label class="ib" style="cursor:pointer" aria-label="Add picture for option ${j+1}">${ic('image')}<input type="file" accept="image/*" class="vh" data-oimg="${j}"></label>`:''}${fixed?'':`<button class="ib" data-act="delopt" data-j="${j}" aria-label="Remove option ${j+1}">${ic('x')}</button>`}</div>`).join('')+
-   (fixed?'':`<div class="opt"><span class="mk ${mkc}" style="opacity:.4"></span><button class="link" data-act="addopt">Add option</button></div>`)+
+    ${x.type==='imgchoice'?(x.imgs&&x.imgs[j]?`<img class="oimg" src="${esc(x.imgs[j])}" alt="">`:''):''}<input type="text" data-o="${j}" value="${esc(o)}" aria-label="Answer ${j+1}" ${fixed?'readonly':''}>
+    ${x.type==='imgchoice'?`<label class="ib" style="cursor:pointer" aria-label="Add picture for option ${j+1}">${ic('image')}<input type="file" accept="image/*" class="vh" data-oimg="${j}"></label>`:''}${fixed?'':`<button class="ib" data-act="delopt" data-j="${j}" aria-label="Remove answer ${j+1}">${ic('x')}</button>`}</div>`).join('')+
+   (fixed?'':`<div class="opt"><span class="mk ${mkc}" style="opacity:.4"></span><button class="link" data-act="addopt">Add answer</button></div>`)+
    (grad?`<div class="qz"><span class="${k.length?'mute':''}" style="${k.length?'':'color:var(--accInk);font-weight:700'}">${k.length?'Answer key set':'Tap a circle to mark the correct answer'}</span><label>Points <input type="number" data-f="pts" min="0" max="100" value="${x.pts===undefined?1:x.pts}"></label>${x.type==='cb'?`<label>Partial credit <input type="checkbox" class="sw" data-f="partial" ${x.partial?'checked':''}></label>`:''}</div>`:'');
   }else if(x.type==='scale'){
    body=`<div style="display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap"><select data-f="min" aria-label="Lowest value">${[0,1].map(v=>`<option ${x.min==v?'selected':''}>${v}</option>`).join('')}</select> to <select data-f="max" aria-label="Highest value">${[2,3,4,5,6,7,8,9,10].map(v=>`<option ${x.max==v?'selected':''}>${v}</option>`).join('')}</select></div>
@@ -613,14 +640,14 @@ function vQ(f){
   else if(x.type==='nps')body=`<div class="ph">0 1 2 3 4 5 6 7 8 9 10 <span style="margin-inline-start:auto">Gives you an NPS score</span></div>`;
   else if(x.type==='consent')body=`<div class="ph"><span class="mk sq"></span>The question text is what people agree to.</div>`;
   else body=`<div class="ph">${{photo:ic('camera')+'Respondents take or choose a photo',para:'Long answer text',date:'Month, day, year',number:'Number',email:'name@example.com',phone:'Phone number'}[x.type]||'Short answer text'}</div>`;
-  return `<div class="card q ${V.focus===x.id?'focus':''}" data-q="${x.id}"><div class="qtop"><input class="qt" data-f="title" value="${esc(x.title)}" placeholder="Question" aria-label="Question">
-  <select data-f="type" aria-label="Question type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}" ${x.type===k?'selected':''}>${l}</option>`).join('')}</select></div>
+  const num=qs.slice(0,i+1).filter(z=>z.type!=='section').length;
+  return `<div class="card q ${V.focus===x.id?'focus':''}" data-q="${x.id}"><div class="qhead"><span class="qnum" aria-hidden="true">${num}</span><button class="tchip" data-act="chtype" aria-label="Question ${num} type: ${TYPES[x.type]}. Change type">${ic(TICON[x.type])}<span>${TYPES[x.type]}</span>${ic('caret')}</button></div><input class="qt" data-f="title" value="${esc(x.title)}" placeholder="Type your question" aria-label="Question ${num}">
   <div style="margin-top:8px">${body}</div>${jumpUI(x,i)}${foot(x,i)}</div>`;
  };
- return tool+`<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="Logo">`:''}<input data-ff="title" value="${esc(f.title)}" placeholder="Form title" aria-label="Form title"><textarea data-ff="desc" rows="2" placeholder="Form description" aria-label="Form description">${esc(f.desc)}</textarea></div>
+ return tool+`<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="Logo">`:''}<input data-ff="title" value="${esc(f.title)}" placeholder="Name your form" aria-label="Form name"><textarea data-ff="desc" rows="2" placeholder="A short note for people answering (optional)" aria-label="Note for people answering">${esc(f.desc)}</textarea></div>
  ${f.qs.some(x=>x.branch)&&f.set.shuffle?'<div class="banner"><span>Question shuffle is ignored because this form uses "Go to" branching.</span></div>':''}
  ${qs.map(card).join('')}${qs.length?'':'<p class="mute" style="text-align:center;margin:20px 0 8px">No questions yet. Tap <b>+ Question</b> below to add your first one.</p>'}</div>
- <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="ib" data-act="addtxt" aria-label="Add title and description">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="sugq">${ic('spark','style="width:18px;height:18px"')} Suggest</button></div>`;
+ <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="ib" data-act="addtxt" aria-label="Add a heading and text">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="sugq">${ic('spark','style="width:18px;height:18px"')} Ideas</button></div>`;
 }
 function vTranslate(f,l){
  const ft=f.tr[l]||{};const miss=f.qs.filter(x=>x.type!=='section'&&!(x.tr&&x.tr[l]&&x.tr[l].title)).length;
@@ -628,7 +655,7 @@ function vTranslate(f,l){
  return `<div class="wrap"><div class="banner"><span>Translating into ${LANGS[l][0]}. ${miss?plural(miss,'question')+' still in English.':'Every question is translated.'} Buttons and labels are translated automatically.</span></div>
  <div class="card"><b>Form</b>${inp(`data-ftr="title"`,f.title,ft.title,'Form title')}${inp(`data-ftr="desc"`,f.desc,ft.desc,'Form description',1)}${inp(`data-ftr="confirm"`,f.set.confirm,ft.confirm,'Confirmation message')}</div>
  ${f.qs.map((x,i)=>{const t=(x.tr&&x.tr[l])||{};return `<div class="card" data-q="${x.id}"><b class="sm mute">${i+1} · ${TYPES[x.type]||'Section'}</b>${inp(`data-tr="title"`,x.title,t.title,'Question')}
-  ${OPTED.includes(x.type)&&x.type!=='yesno'?x.opts.map((o,j)=>inp(`data-tro="${j}"`,o,t.opts&&t.opts[j],'Option '+(j+1))).join(''):''}${x.type==='scale'?inp(`data-tr="lo"`,x.lo,t.lo,'Low label')+inp(`data-tr="hi"`,x.hi,t.hi,'High label'):''}${x.type==='section'?inp(`data-tr="desc"`,x.desc,t.desc,'Description',1):''}</div>`}).join('')}</div>`;
+  ${OPTED.includes(x.type)&&x.type!=='yesno'?x.opts.map((o,j)=>inp(`data-tro="${j}"`,o,t.opts&&t.opts[j],'Answer '+(j+1))).join(''):''}${x.type==='scale'?inp(`data-tr="lo"`,x.lo,t.lo,'Low label')+inp(`data-tr="hi"`,x.hi,t.hi,'High label'):''}${x.type==='section'?inp(`data-tr="desc"`,x.desc,t.desc,'Description',1):''}</div>`}).join('')}</div>`;
 }
 
 /* ---------- collect ---------- */
@@ -674,7 +701,7 @@ function fld(f,x,one){
  else if(x.type==='photo')inp=`<label class="btn ghost" style="cursor:pointer">${ic('camera')} ${esc(L('photo'))}<input type="file" accept="image/*" data-photo="${x.id}" class="vh"></label><div class="thumbs" data-thumb="${x.id}"></div>`;
  else if(x.type==='para')inp=`<textarea class="ans" name="${n}" placeholder="${esc(L('your'))}" aria-label="${esc(title)}"></textarea>`;
  else{const ty={date:'date',number:'number',email:'email',phone:'tel'}[x.type]||'text';const im={number:'decimal',email:'email',phone:'tel'}[x.type];inp=`<input class="ans" name="${n}" type="${ty}" ${im?`inputmode="${im}"`:''} ${x.type==='email'?'autocomplete="email"':x.type==='phone'?'autocomplete="tel"':''} placeholder="${esc(L('your'))}" aria-label="${esc(title)}">`}
- return `<div class="card" data-pq="${x.id}">${sp}<div class="qtitle" ${one?'style="font-size:clamp(22px,4vw,34px);text-align:center;margin-bottom:14px"':''}>${esc(title||'Untitled question')}${x.req&&!one?' <span class="req">*</span>':''}</div>${inp}<div class="req sm" hidden data-err>${esc(L('reqq'))}</div></div>`;
+ return `<div class="card" data-pq="${x.id}">${sp}<div class="qtitle" ${one?'style="font-size:clamp(22px,4vw,34px);text-align:center;margin-bottom:14px"':''}>${esc(title||'Question')}${x.req&&!one?' <span class="req">*</span>':''}</div>${inp}<div class="req sm" hidden data-err>${esc(L('reqq'))}</div></div>`;
 }
 function vPv(f){
  const k=V.view==='kiosk';
@@ -687,7 +714,7 @@ function vPv(f){
  const branching=f.qs.some(x=>x.branch);
  let qs=f.qs.slice();if(f.set.shuffle&&!branching)qs=qs.filter(x=>x.type!=='section').sort(()=>Math.random()-.5);
  const real=f.qs.filter(x=>x.type!=='section');const one=real.length===1&&real[0].type==='faces';
- return `<div class="wrap pv ${one?'one':''}" lang="${V.rlang}"><form id="pvform" novalidate>${one?(f.brand.logo?`<img class="blogo" style="margin:0 auto 12px" src="${esc(f.brand.logo)}" alt="">`:''):`<div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<div class="subrow" style="align-items:flex-start"><h2 style="margin:0 0 6px;font-size:26px;line-height:1.15">${esc(ftx(f,'title')||'Untitled form')}</h2>${f.set.timeLimit?`<span class="timer" id="tleft">${ic('clock')}<span>${f.set.timeLimit}:00</span></span>`:''}</div>${V.student?`<p style="margin:0 0 6px;font-weight:700">${esc(L('answering'))} ${esc(V.student)} · <button type="button" class="link" style="min-height:0;padding:0" data-act="notme">${esc(L('notyou'))}</button></p>`:''}${ftx(f,'desc')?`<p class="mute" style="margin:0;white-space:pre-line">${esc(ftx(f,'desc'))}</p>`:''}${f.qs.some(x=>x.req)?`<p class="req sm" style="margin:10px 0 0">* ${esc(L('req'))}</p>`:''}${!k&&f.langs.length>1?langPick(f,0):''}</div>`}
+ return `<div class="wrap pv ${one?'one':''}" lang="${V.rlang}"><form id="pvform" novalidate>${one?(f.brand.logo?`<img class="blogo" style="margin:0 auto 12px" src="${esc(f.brand.logo)}" alt="">`:''):`<div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<div class="subrow" style="align-items:flex-start"><h2 style="margin:0 0 6px;font-size:26px;line-height:1.15">${esc(ftx(f,'title')||'New form')}</h2>${f.set.timeLimit?`<span class="timer" id="tleft">${ic('clock')}<span>${f.set.timeLimit}:00</span></span>`:''}</div>${V.student?`<p style="margin:0 0 6px;font-weight:700">${esc(L('answering'))} ${esc(V.student)} · <button type="button" class="link" style="min-height:0;padding:0" data-act="notme">${esc(L('notyou'))}</button></p>`:''}${ftx(f,'desc')?`<p class="mute" style="margin:0;white-space:pre-line">${esc(ftx(f,'desc'))}</p>`:''}${f.qs.some(x=>x.req)?`<p class="req sm" style="margin:10px 0 0">* ${esc(L('req'))}</p>`:''}${!k&&f.langs.length>1?langPick(f,0):''}</div>`}
  ${f.set.progress&&!one?'<div class="prog"><i id="pbar" style="width:0"></i></div>':''}
  ${f.set.email&&!one?`<div class="card" data-pq="_email"><div class="qtitle">Email <span class="req">*</span></div><input class="ans" name="a__email" type="email" autocomplete="email" placeholder="name@example.com" aria-label="Email"><div class="req sm" hidden data-err>${esc(L('bad'))}</div></div>`:''}
  ${qs.map(x=>fld(f,x,one)).join('')}
@@ -715,11 +742,11 @@ function submitPv(f,force){
   const bad=!force&&((x.req&&empty)||wrongFmt);
   const box=fm.querySelector(`[data-pq="${x.id}"]`);if(box){const er=box.querySelector('[data-err]');if(er){er.hidden=!bad;er.textContent=wrongFmt?L('bad'):L('reqq')}box.style.borderColor=bad?'var(--red)':''}
   if(bad)ok=false;if(!empty&&!(force&&wrongFmt))a[x.id]=v});
- if(!ok){toast(L('fixreq'));fm.querySelector('[data-err]:not([hidden])')?.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(!ok){hap('err');toast(L('fixreq'));fm.querySelector('[data-err]:not([hidden])')?.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});return}
  clearInterval(TL);try{speechSynthesis.cancel()}catch(_){}
  const ua=navigator.userAgent;const r={id:uid(),t:Date.now(),dev:/iPad|Tablet/i.test(ua)?'Tablet':/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer',a,mine:true,lang:V.rlang};
  if(V.student)r.student=V.student;
- f.responses.push(r);V.last=r;V.student=null;save();V.pvDone=true;render();window.scrollTo(0,0);if(V.view==='kiosk')kioskTimer();
+ f.responses.push(r);V.last=r;V.student=null;save();hap('ok');V.pvDone=true;render();window.scrollTo(0,0);if(V.view==='kiosk')kioskTimer();
 }
 function afterPv(){
  for(const k in PH)delete PH[k];applyBranch();
@@ -748,7 +775,7 @@ function cloud(ans){const avg=ans.reduce((s,t)=>s+String(t).split(/\s+/).length,
 const hbars=(rows,col)=>{const mx=Math.max(1,...rows.map(r=>r[1]));const tot=rows.reduce((s,r)=>s+r[1],0)||1;return `<div class="hb" style="margin-top:12px">${rows.map((r,i)=>`<span class="t" title="${esc(typeof r[0]==='string'?r[0]:'')}">${r[2]||esc(r[0])}</span><span class="b"><i style="width:${r[1]/mx*72}%;${col?'background:'+col(i):''}"></i>${r[1]} (${Math.round(r[1]/tot*100)}%)</span>`).join('')}</div>`};
 function summary(f,x){
  const ans=f.responses.map(r=>r.a[x.id]).filter(v=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length));
- const head=`<b style="display:block">${esc(x.title||'Untitled question')}</b><span class="mute sm">${plural(ans.length,'response')}</span>`;
+ const head=`<b style="display:block">${esc(x.title||'Question')}</b><span class="mute sm">${plural(ans.length,'response')}</span>`;
  if(!ans.length)return `<div class="card">${head}<p class="mute sm">No responses yet.</p></div>`;
  const avgOf=()=>fmt(ans.reduce((s,v)=>s+ +v,0)/ans.length);
  if(['mc','dd','yesno','imgchoice'].includes(x.type)){const counts=x.opts.map(o=>[o,ans.filter(v=>v===o).length]);
@@ -794,7 +821,7 @@ function vBook(c){
  const cell=(f,s)=>{const rs=f.responses.filter(r=>r.student===s);if(!rs.length)return null;const r=rs.reduce((a,b)=>b.t>a.t?b:a);if(!f.set.quiz)return {t:'Done'};const g=grade(f,r.a);return g.total?{t:g.score+'/'+g.total,p:g.score/g.total}:{t:'Done'}};
  const rows=c.students.map(s=>{const cs=fs.map(f=>cell(f,s));const ps=cs.filter(z=>z&&z.p!==undefined).map(z=>z.p);return {s,cs,avg:ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length*100):null}});
  return `<div class="top"><div class="bar"><button class="ib" data-act="home" aria-label="Back to home">${ic('back')}</button><h1>${esc(c.name)}</h1><button class="ib" data-act="editcls" data-id="${c.id}" aria-label="Edit list">${ic('users')}</button></div></div>
- <div class="tool"><button class="ib" data-act="bookcsv" data-id="${c.id}" aria-label="Copy table">${ic('copy')}</button><span class="sm mute">Copy table</span></div>
+ <div class="tool"><button class="btn ghost" style="min-height:40px" data-act="bookcsv" data-id="${c.id}">${ic('save')} Save table</button></div>
  <div class="wrap"><div class="card subrow"><span><span class="big">${c.students.length}</span> <b>${c.students.length===1?'person':'people'}</b></span><span class="pill">${plural(fs.length,'form')}</span></div>
  ${fs.length?`<div class="card scroll"><table class="book"><thead><tr><th>Name</th>${fs.map(f=>`<th title="${esc(f.title)}">${esc(f.title)}</th>`).join('')}${anyQuiz?'<th>Quiz average</th>':''}</tr></thead><tbody>
  ${rows.map(r=>`<tr><td><b>${esc(r.s)}</b></td>${r.cs.map(z=>`<td class="${z?'n':'mute'}">${z?esc(z.t):'–'}</td>`).join('')}${anyQuiz?`<td class="n">${r.avg===null?'–':r.avg+'%'}</td>`:''}</tr>`).join('')}</tbody></table></div>
@@ -837,13 +864,15 @@ function reportText(f){const Lr=[f.title,'Report made '+new Date().toLocaleStrin
  return Lr.join('\n')}
 function exportSheet(f){const t=V.ex||'csv';const txt=t==='csv'?csvText(f):reportText(f);
  modal(`<div class="subrow"><h2>Export results</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div>
- <div class="seg" style="margin-top:8px"><button class="${t==='csv'?'on':''}" data-act="extab" data-t="csv">Spreadsheet (CSV)</button><button class="${t==='rep'?'on':''}" data-act="extab" data-t="rep">Summary report</button></div>
- <p class="sm mute" style="margin:0">${t==='csv'?'One row per response. Paste into Numbers, Excel or Google Sheets.':'A short written summary to paste into an email or document.'}</p>
- <textarea id="exTxt" class="field" readonly style="height:220px;font-size:13px;white-space:pre">${esc(txt)}</textarea>
- <button class="btn wide" style="margin-top:8px" data-act="excopy">${ic('copy')} Copy</button>
- <p class="sm mute">In the App Store version, Export saves a CSV or PDF file to the Files app or shares it with AirDrop.</p>`)}
+ <p class="sm mute" style="margin:0 0 12px">Save a file to the Files app, or send it with AirDrop, Mail or Messages.</p>
+ <div class="exgrid"><button class="card exb" data-act="exfile" data-t="csv">${ic('file')}<b>Spreadsheet file</b><span>CSV, one row per response. Opens in Numbers, Excel and Google Sheets.</span></button>
+ <button class="card exb" data-act="exfile" data-t="pdf">${ic('save')}<b>PDF report</b><span>${f.set.quiz?'Average score, hardest questions and answer counts.':'Answer counts and highlights for every question.'} Ready to print.</span></button></div>
+ <details class="exmore" ${V.exOpen?'open':''}><summary>Copy as text instead</summary>
+ <div class="seg" style="margin-top:8px"><button class="${t==='csv'?'on':''}" data-act="extab" data-t="csv">Spreadsheet</button><button class="${t==='rep'?'on':''}" data-act="extab" data-t="rep">Summary</button></div>
+ <textarea id="exTxt" class="field" readonly style="height:180px;font-size:13px;white-space:pre">${esc(txt)}</textarea>
+ <button class="btn ghost wide" style="margin-top:8px" data-act="excopy">${ic('copy')} Copy</button></details>`)}
 function vR(f){
- if(f.set.lockResults&&f.set.pin&&!V.unlocked[f.id])return `<div class="wrap"><div class="card" style="text-align:center;padding:36px 18px"><div class="plus" style="margin:0 auto 12px">${ic('lock')}</div><h2 style="margin:0 0 6px">Results are locked</h2><p class="mute">Enter the form's PIN to see responses. The App Store version unlocks with Face ID.</p><button class="btn" data-act="unlock">Unlock</button></div></div>`;
+ if(f.set.lockResults&&f.set.pin&&!V.unlocked[f.id])return `<div class="wrap"><div class="card" style="text-align:center;padding:36px 18px"><div class="plus" style="margin:0 auto 12px">${ic('lock')}</div><h2 style="margin:0 0 6px">Results are locked</h2><p class="mute">Enter the form's PIN to see responses.</p><button class="btn" data-act="unlock">Unlock</button></div></div>`;
  const n=f.responses.length,demo=f.responses.filter(r=>r.demo).length,cl=CL(f);
  const segs=[['sum','Summary'],...(cl?[['cls','People']]:[]),['ind','Individual'],['ins','Insights']];if(!segs.some(s=>s[0]===V.rtab))V.rtab='sum';
  let body='';
@@ -872,7 +901,7 @@ function vS(f){
  <div class="srow"><div>${t.list}<small>People pick their name before answering.</small></div><select data-setsel="cls" aria-label="${t.list}"><option value="">None</option>${S.classes.map(c=>`<option value="${c.id}" ${f.cls===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
  <div class="srow"><div>Time limit per person<small>Answers are submitted automatically when time runs out.</small></div><select data-setsel="timeLimit" aria-label="Time limit">${[0,1,2,3,5,10,15,20,30].map(m=>`<option value="${m}" ${f.set.timeLimit==m?'selected':''}>${m?m+' min':'Off'}</option>`).join('')}</select></div>
  <div class="srow"><div>Kiosk PIN<small>${f.set.pin?'A PIN is set.':'Not set yet. You will choose one when kiosk mode starts.'}</small></div><button class="btn ghost" data-act="setpin">${f.set.pin?'Change':'Set PIN'}</button></div>
- ${row('lockResults','Lock results with the PIN','Hide responses until the PIN is entered. Face ID in the App Store version.')}</div>
+ ${row('lockResults','Lock results with the PIN','Hide responses until the PIN is entered.')}</div>
  <div class="gl">Languages</div><div class="card"><p class="sm mute" style="margin:0 0 10px">People choose their language before they start. Buttons and labels are translated for you; you translate your own questions in Build.</p>
  <div class="chipset">${f.langs.map(l=>`<span class="pill">${LANGS[l][0]}${l==='en'?' (main)':`<button data-act="rmlang" data-l="${l}" aria-label="Remove ${LANGS[l][0]}">${ic('x')}</button>`}</span>`).join('')}
  ${addable.length?`<select data-addlang="1" aria-label="Add a language"><option value="">+ Add language</option>${addable.map(l=>`<option value="${l}">${LANGS[l][0]}</option>`).join('')}</select>`:''}</div>
@@ -894,9 +923,22 @@ let pend=null,pend0=null;
 function modal(html){$('#modal').innerHTML=`<div class="sheetbg" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;document.body.style.overflow='hidden';setTimeout(()=>$('.sheet button, .sheet input, .sheet textarea')?.focus({preventScroll:true}),30)}
 function closeModal(){$('#modal').innerHTML='';document.body.style.overflow=''}
 function confirmBox(msg,yes,fn,sub="This can't be undone."){modal(`<h2>${msg}</h2><p class="mute">${sub}</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1;background:var(--red)" data-act="yes">${yes}</button></div>`);pend=fn}
+const fslug=t=>(String(t||'AnswerPass').normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').slice(0,40)||'AnswerPass');
+async function saveFile(name,text,mime){hap('tap');if(NATIVE&&nat({t:'file',name,mime,data:text}))return;
+ let file;try{file=new File([text],name,{type:mime})}catch(_){copy(text,'Copied. Paste it into a file');return}
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Downloading '+name)}catch(_){copy(text,'Copied. Paste it into a file')}}
+function savePdf(name,html){hap('tap');if(NATIVE&&nat({t:'pdf',name,html}))return;
+ try{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);const d=fr.contentDocument;d.open();d.write(html);d.close();setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(_){toast('Printing is blocked here')}setTimeout(()=>fr.remove(),3000)},250)}catch(_){toast('Printing is blocked here')}}
+function reportHtml(f){const L0=reportText(f).split('\n');return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(f.title)}</title><style>@page{margin:18mm}body{font:12.5px/1.55 -apple-system,Helvetica,Arial,sans-serif;color:#1c1a19;margin:0}h1{font-size:22px;margin:0 0 2px}.m{color:#686260;margin:0 0 16px}h2{font-size:12px;margin:18px 0 6px;color:#a8361a;letter-spacing:.06em}p{margin:2px 0;white-space:pre-wrap}footer{margin-top:28px;padding-top:8px;border-top:1px solid #e7e1da;color:#686260;font-size:10.5px}</style></head><body><h1>${esc(L0[0])}</h1><p class="m">${esc(L0[1])} · ${esc(L0[2])}</p>${L0.slice(3).map(l=>!l.trim()?'':/^[A-Z][A-Z &]{2,}$/.test(l.trim())?`<h2>${esc(l)}</h2>`:`<p>${esc(l)}</p>`).join('')}<footer>Made with AnswerPass</footer></body></html>`}
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){modal(`<h2>Copy this text</h2><p class="mute sm">Copying was blocked here. Select the text and copy it yourself.</p><textarea class="field" style="height:160px;font-size:13px" readonly>${esc(t)}</textarea><button class="btn wide" data-act="close" style="margin-top:8px">Done</button>`)}}
 const formCode=f=>'FF1:'+b64(JSON.stringify({title:f.title,desc:f.desc,c:f.c,qs:f.qs,langs:f.langs,tr:f.tr,set:{...f.set,pin:'',lockResults:false}}));
-function pinSetter(after){modal(`<h2>${after==='kiosk'?'Start kiosk mode':'Set a PIN'}</h2><p class="mute">${after==='kiosk'?'Confirm the 4-digit PIN. You will need it to leave kiosk mode.':'Choose a 4-digit PIN for kiosk mode and locked results.'}</p><input id="kpin" class="field pinin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="${esc(F().set.pin||'')}" aria-label="4-digit PIN"><button class="btn wide" style="margin-top:12px" data-act="savepin" data-after="${after||''}">${after==='kiosk'?ic('kiosk')+' Start':'Save PIN'}</button>${after==='kiosk'?'<p class="sm mute">Tip: turn on Guided Access too, so nobody can leave the app. Steps are on the Collect tab.</p>':''}`)}
+function weakPin(p){return /^(\d)\1{3}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p)||/^(\d\d)\1$/.test(p)}
+function pinSetter(after){const has=!!F().set.pin;const tip='<p class="sm mute" style="margin:12px 0 0">Tip: turn on Guided Access too, so nobody can leave the app. Steps are on the Collect tab.</p>';
+ if(after==='kiosk'&&has){modal(`<h2>Start kiosk mode</h2><p class="mute">People can only answer this form. To leave, hold the top bar for 2 seconds and enter your PIN.</p><button class="btn wide" data-act="kstart">${ic('kiosk')} Start</button><button class="link" style="display:block;margin:6px auto 0" data-act="setpin" data-after="kiosk">Change PIN first</button>${tip}`);return}
+ const pf=(id,l)=>`<label class="sm" style="display:block;font-weight:700;margin-top:10px">${l}<input id="${id}" class="field pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••"></label>`;
+ modal(`<h2>${has?'Change your PIN':'Create your PIN'}</h2><p class="mute" style="margin:0">${after==='kiosk'?'You need your own PIN to leave kiosk mode. Pick 4 digits that only you know.':'Pick 4 digits that only you know. The PIN ends kiosk mode and unlocks locked results.'}</p>${pf('kpin','New PIN')}${pf('kpin2','Type it again')}<p class="sm mute" style="margin:6px 0 0">Easy PINs such as 1234, 1111 or 1212 are not allowed.</p><button class="btn wide" style="margin-top:12px" data-act="savepin" data-after="${after||''}">${after==='kiosk'?ic('kiosk')+' Save and start':'Save PIN'}</button>${after==='kiosk'?tip:''}`);setTimeout(()=>$('#kpin')?.focus(),80)}
+function startKiosk(f){f.views++;save();V.view='kiosk';V.kwel=true;V.pvDone=false;V.student=null;V.rlang='en';try{const fp=document.documentElement.requestFullscreen?.();fp&&fp.catch(()=>{})}catch(_){}render();window.scrollTo(0,0)}
 function fixState(){S.v=3;S.onboarded=true;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text:1,contrast:false};S.retention=S.retention||0;S.forms.forEach(f=>{f.set={...SET0,...(f.set||{})};f.langs=f.langs&&f.langs.length?f.langs:['en'];f.tr=f.tr||{};f.brand=f.brand||{};f.responses=f.responses||[]})}
 function restoreFrom(v){let d;try{v=v.trim();if(!v.startsWith('FFB:'))throw 0;d=JSON.parse(unb64(v.slice(4)));if(!Array.isArray(d.forms))throw 0}catch(e){toast('That is not a valid backup');return}
  confirmBox('Replace everything on this device?','Restore',()=>{S=d;fixState();save();applyA11y();go('home');toast('Backup restored')},'Your current forms, lists and responses will be replaced by the backup.')}
@@ -930,7 +972,7 @@ document.addEventListener('click',e=>{
  case 'newsheet':newSheet();break;
  case 'bg':case 'close':closeModal();pend=null;if(pend0){pend0();pend0=null}break;
  case 'yes':closeModal();pend0=null;pend&&pend();pend=null;break;
- case 'newblank':addForm(fromTpl({title:'Untitled form',c:PAL[0],desc:'',qs:()=>[q('mc','Untitled question',['Option 1'])]}));break;
+ case 'newblank':addForm(fromTpl({title:'New form',c:PAL[0],desc:'',qs:()=>[]}));setTimeout(()=>typePicker('end'),60);break;
  case 'usetpl':addForm(fromTpl(TPL[+b.dataset.i],false,S.classes[0]?.id));break;
  case 'chip':$('#aiText').value=b.dataset.s;break;
  case 'draft':{const t=$('#aiText').value.trim();if(!t){toast('Describe your form first');return}addForm(draft(t));break}
@@ -939,14 +981,16 @@ document.addEventListener('click',e=>{
  case 'elang':V.elang=b.dataset.l;render();break;
  case 'rlang':V.rlang=b.dataset.l;try{speechSynthesis.cancel()}catch(_){}render();break;
  case 'theme':{const i=PAL.indexOf(f.c);f.c=PAL[(i+1)%PAL.length];save();render();break}
+ case 'chtype':{const qe=b.closest('[data-q]');if(qe)typePicker('',qe.dataset.q);break}
+ case 'settype':{const x=f.qs.find(z=>z.id===b.dataset.q);if(x&&x.type!==b.dataset.t){setType(x,b.dataset.t);save()}closeModal();render();hap('sel');toast('Changed to '+TYPES[b.dataset.t]);break}
  case 'addpick':typePicker(b.dataset.at||'');break;
- case 'addtype':{const nq=newQ(b.dataset.t);const fi=F();let i=fi.qs.length;if(b.dataset.at!=='end'&&V.focus){const j=fi.qs.findIndex(z=>z.id===V.focus);if(j>=0)i=j+1}fi.qs.splice(i,0,nq);V.focus=nq.id;save();closeModal();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},40);toast(TYPES[nq.type]+' added');break}
- case 'addq':{const nq=q('mc','',['Option 1']);const i=V.focus?f.qs.findIndex(z=>z.id===V.focus)+1:f.qs.length;f.qs.splice(i||f.qs.length,0,nq);V.focus=nq.id;save();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},30);break}
- case 'addtxt':case 'addsec':{const nq={id:uid(),type:'section',title:act==='addsec'?'New section':'Title',desc:''};f.qs.push(nq);V.focus=nq.id;save();render();setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
- case 'sugq':{const ideas=f.set.quiz?[q('mc','Which answer is correct?',['Option A','Option B','Option C','Option D']),q('yesno','True or false: (write a statement)'),q('cb','Select all that apply.',['Option A','Option B','Option C','Option D'],false,{partial:true}),q('faces','How confident do you feel about this topic?')]
+ case 'addtype':{hap('tap');const nq=newQ(b.dataset.t);const fi=F();let i=fi.qs.length;if(b.dataset.at!=='end'&&V.focus){const j=fi.qs.findIndex(z=>z.id===V.focus);if(j>=0)i=j+1}fi.qs.splice(i,0,nq);V.focus=nq.id;save();closeModal();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},40);toast(TYPES[nq.type]+' added');break}
+ case 'addq':{const nq=q('mc','',['Answer 1','Answer 2']);const i=V.focus?f.qs.findIndex(z=>z.id===V.focus)+1:f.qs.length;f.qs.splice(i||f.qs.length,0,nq);V.focus=nq.id;save();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},30);break}
+ case 'addtxt':case 'addsec':{const nq={id:uid(),type:'section',title:act==='addsec'?'New section':'Heading',desc:''};f.qs.push(nq);V.focus=nq.id;save();render();setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
+ case 'sugq':{const ideas=f.set.quiz?[q('mc','Which answer is correct?',['Answer A','Answer B','Answer C','Answer D']),q('yesno','True or false: (write a statement)'),q('cb','Select all that apply.',['Answer A','Answer B','Answer C','Answer D'],false,{partial:true}),q('faces','How confident do you feel about this topic?')]
   :[q('faces','How was your experience today?'),q('nps','How likely are you to recommend us to a friend?'),q('stars','How would you rate us?'),q('yesno','Would you come again?'),q('email','What is your email address?'),q('para','Is there anything else you would like to share?')];
-  const used=new Set(f.qs.map(z=>z.title));const nq=ideas.find(z=>!used.has(z.title))||ideas[0];f.qs.push(nq);V.focus=nq.id;save();render();toast('Suggested question added');setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
- case 'addopt':x.opts.push('Option '+(x.opts.length+1));save();render();setTimeout(()=>{const ins=document.querySelectorAll(`[data-q="${x.id}"] [data-o]`);const el=ins[ins.length-1];el&&(el.focus(),el.select())},20);break;
+  const used=new Set(f.qs.map(z=>z.title));const nq=ideas.find(z=>!used.has(z.title))||ideas[0];f.qs.push(nq);V.focus=nq.id;save();render();toast('Idea added. Edit it to fit your form');setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
+ case 'addopt':x.opts.push('Answer '+(x.opts.length+1));save();render();setTimeout(()=>{const ins=document.querySelectorAll(`[data-q="${x.id}"] [data-o]`);const el=ins[ins.length-1];el&&(el.focus(),el.select())},20);break;
  case 'delopt':if(x.opts.length>1){const j=+b.dataset.j;const gone=x.opts[j];x.opts.splice(j,1);if(x.imgs)x.imgs.splice(j,1);if(x.key)x.key=x.key.filter(k=>k!==j).map(k=>k>j?k-1:k);if(x.jump)delete x.jump[gone];Object.values(x.tr||{}).forEach(t=>{if(t.opts)t.opts.splice(j,1)});save();render()}else toast('A question needs at least one option');break;
  case 'key':{const j=+b.dataset.j;let k=x.key||[];if(x.type==='cb')k=k.includes(j)?k.filter(z=>z!==j):[...k,j];else k=k[0]===j?[]:[j];x.key=k;save();render();break}
  case 'mv':{const i=f.qs.indexOf(x),j=i+ +b.dataset.d;if(j<0||j>=f.qs.length)return;[f.qs[i],f.qs[j]]=[f.qs[j],f.qs[i]];V.focus=x.id;save();render();break}
@@ -960,17 +1004,18 @@ document.addEventListener('click',e=>{
  case 'pickname':V.student=b.dataset.n||'';render();window.scrollTo(0,0);break;
  case 'notme':V.student=null;render();break;
  case 'kiosk':if(!f.qs.some(z=>z.type!=='section')){toast('Add a question first');return}pinSetter('kiosk');break;
- case 'setpin':pinSetter('');break;
- case 'savepin':{const p=$('#kpin').value.trim();if(!/^\d{4}$/.test(p)){toast('Enter exactly 4 digits');return}f.set.pin=p;save();closeModal();
-  if(b.dataset.after==='kiosk'){f.views++;save();V.view='kiosk';V.kwel=true;V.pvDone=false;V.student=null;V.rlang='en';try{const fp=document.documentElement.requestFullscreen?.();fp&&fp.catch(()=>{})}catch(_){}render();window.scrollTo(0,0)}else{render();toast('PIN saved')}break}
+ case 'setpin':pinSetter(b.dataset.after||'');break;
+ case 'kstart':closeModal();startKiosk(f);break;
+ case 'savepin':{const p=$('#kpin').value.trim(),p2=$('#kpin2').value.trim();if(!/^\d{4}$/.test(p)){hap('err');toast('Enter exactly 4 digits');return}if(weakPin(p)){hap('err');toast('That PIN is too easy to guess. Try another');return}if(p!==p2){hap('err');toast('The two PINs do not match');$('#kpin2').value='';$('#kpin2').focus();return}f.set.pin=p;save();closeModal();hap('ok');
+  if(b.dataset.after==='kiosk')startKiosk(f);else{render();toast('PIN saved')}break}
  case 'knext':kNext();break;
  case 'kgo':V.kwel=false;render();window.scrollTo(0,0);break;
  case 'stillhere':lastAct=Date.now();$('#idle').hidden=true;break;
  case 'kexit':V.pin='';V.pad='exit';pinPad(padTitle());break;
  case 'unlock':V.pin='';V.pad='results';pinPad(padTitle());break;
- case 'pin':{const d=b.dataset.d;if(d==='del')V.pin=V.pin.slice(0,-1);else if(V.pin.length<4)V.pin+=d;
+ case 'pin':{const d=b.dataset.d;hap('tap');if(d==='del')V.pin=V.pin.slice(0,-1);else if(V.pin.length<4)V.pin+=d;
   if(V.pin.length===4){if(V.pin===f.set.pin){closeModal();if(V.pad==='exit'){clearInterval(KT);clearInterval(TL);try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}V.rlang='en';go('ed',{tab:'c',pvDone:false,student:null});toast('Kiosk mode ended')}else{V.unlocked[f.id]=1;render()}return}
-   V.pin='';pinPad(padTitle());$('#pdots').classList.add('shake');toast('Wrong PIN');return}
+   V.pin='';pinPad(padTitle());$('#pdots').classList.add('shake');hap('err');toast('Wrong PIN');return}
   pinPad(padTitle());break}
  case 'present':V.view='present';V.pi=0;V.reveal=false;try{const fp=document.documentElement.requestFullscreen?.();fp&&fp.catch(()=>{})}catch(_){}render();break;
  case 'presx':try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}go('ed',{tab:'r'});break;
@@ -982,8 +1027,9 @@ document.addEventListener('click',e=>{
  case 'delall':if(!f.responses.length){toast('No responses to delete');return}confirmBox('Delete all responses?','Delete all',()=>{f.responses=[];save();render();toast('All responses deleted')});break;
  case 'cleardemoform':f.responses=f.responses.filter(r=>!r.demo);f.demo=false;save();render();toast('Demo responses removed');break;
  case 'cleardemo':confirmBox('Remove all demo data?','Remove',()=>{S.forms.forEach(z=>{z.responses=z.responses.filter(r=>!r.demo);z.demo=false});S.classes.forEach(c=>delete c.demo);save();render();toast('Demo responses removed')},'Made-up responses are removed. Your forms and lists stay.');break;
- case 'export':V.ex='csv';exportSheet(f);break;
- case 'extab':V.ex=b.dataset.t;exportSheet(f);break;
+ case 'export':V.ex='csv';V.exOpen=0;exportSheet(f);break;
+ case 'exfile':{const nm=fslug(f.title)+'-'+ymd(new Date());if(b.dataset.t==='csv')saveFile(nm+'.csv','\ufeff'+csvText(f),'text/csv');else savePdf(nm+'.pdf',reportHtml(f));break}
+ case 'extab':V.ex=b.dataset.t;V.exOpen=1;exportSheet(f);break;
  case 'excopy':copy($('#exTxt').value,'Copied');break;
  case 'copyq':copy([f.title,f.desc,'',...f.qs.filter(z=>z.type!=='section').map((z,i)=>`${i+1}. ${z.title}${z.req?' *':''}${OPTED.includes(z.type)?'\n'+z.opts.map(o=>'   - '+o).join('\n'):''}`)].join('\n'),'Questions copied');break;
  case 'codecopy':copy(formCode(f),'Form code copied');break;
@@ -994,7 +1040,7 @@ document.addEventListener('click',e=>{
  case 'dupform':{const c=JSON.parse(JSON.stringify(f));c.id=uid();c.title='Copy of '+f.title;c.responses=[];c.views=0;c.created=Date.now();c.demo=false;S.forms.push(c);save();V.fid=c.id;go('ed',{tab:'q'});toast('Form duplicated');break}
  case 'delform':confirmBox('Delete this form?','Delete form',()=>{S.forms=S.forms.filter(z=>z.id!==f.id);save();go('home');toast('Form deleted')});break;
  case 'opencls':V.cid=b.dataset.id;go('class');break;
- case 'bookcsv':{const c=S.classes.find(z=>z.id===b.dataset.id);copy(bookCsv(c),'Table copied. Paste it into any spreadsheet');break}
+ case 'bookcsv':{const c=S.classes.find(z=>z.id===b.dataset.id);saveFile(fslug(c.name)+'-gradebook-'+ymd(new Date())+'.csv','\ufeff'+bookCsv(c),'text/csv');break}
  case 'editcls':{const t=T(),c=S.classes.find(z=>z.id===b.dataset.id);modal(`<h2>${c?'Edit list':t.newl}</h2><label class="sm" style="font-weight:700" for="cname">Name</label><input id="cname" class="field" value="${esc(c?c.name:'')}" placeholder="${esc(t.ph)}">
   <label class="sm" style="font-weight:700" for="cstud">${t.people}, one name per line</label><textarea id="cstud" class="field" style="height:200px" placeholder="Ava&#10;Ben&#10;Chloe">${esc(c?c.students.join('\n'):'')}</textarea>
   <div style="display:flex;gap:10px;margin-top:10px">${c?`<button class="btn ghost" style="flex:1;color:var(--red)" data-act="delcls" data-id="${c.id}">Delete</button>`:''}<button class="btn" style="flex:2" data-act="savecls" data-id="${c?c.id:''}">Save</button></div>`);break}
@@ -1006,6 +1052,7 @@ document.addEventListener('click',e=>{
  case 'import':modal(`<h2>Import a form</h2><p class="mute sm">Paste a form code. It starts with FF1:</p><textarea id="impTxt" class="field" style="height:120px;font-size:13px" aria-label="Form code"></textarea><button class="btn wide" style="margin-top:10px" data-act="doimport">Import</button>`);break;
  case 'doimport':{const v=$('#impTxt').value.trim();try{if(!v.startsWith('FF1:'))throw 0;const d=JSON.parse(unb64(v.slice(4)));if(!Array.isArray(d.qs))throw 0;const map={};const qs2=d.qs.map(z=>{const n={...z,id:uid()};map[z.id]=n.id;return n});qs2.forEach(z=>{if(z.jump)for(const k in z.jump)if(map[z.jump[k]])z.jump[k]=map[z.jump[k]]});
   const nf=fromTpl({title:String(d.title||'Imported form'),c:/^#[0-9a-f]{6}$/i.test(d.c)?d.c:PAL[0],desc:String(d.desc||''),qs:()=>qs2,langs:Array.isArray(d.langs)?d.langs.filter(l=>LANGS[l]):['en']});nf.tr=d.tr||{};Object.assign(nf.set,d.set||{},{pin:'',lockResults:false});addForm(nf)}catch(e){toast('That code is not a valid form code')}break}
+ case 'backupfile':saveFile('AnswerPass-backup-'+ymd(new Date())+'.txt','FFB:'+b64(JSON.stringify(S)),'text/plain');break;
  case 'backup':copy('FFB:'+b64(JSON.stringify(S)),'Backup copied. Keep it somewhere safe');break;
  case 'restore':modal(`<h2>Restore backup</h2><p class="mute sm">Paste a backup (it starts with FFB:) or choose a backup file saved as text.</p><textarea id="resTxt" class="field" style="height:120px;font-size:13px" aria-label="Backup text"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><label class="btn ghost" style="cursor:pointer">${ic('file')} Choose file<input type="file" accept=".txt,.json,text/plain,application/json" class="vh" data-restorefile="1"></label><button class="btn" style="flex:1" data-act="dorestore">Restore</button></div>`);break;
  case 'dorestore':restoreFrom($('#resTxt').value);break;
@@ -1014,10 +1061,10 @@ document.addEventListener('click',e=>{
 function toastUndo(fn){const t=$('#toast');t.innerHTML='Question deleted · <button style="color:inherit;text-decoration:underline;font-weight:700;pointer-events:auto" id="undo">Undo</button>';t.style.pointerEvents='auto';t.classList.add('show');$('#undo').onclick=()=>{fn();t.classList.remove('show')};clearTimeout(t._t);t._t=setTimeout(()=>{t.classList.remove('show');t.style.pointerEvents='none'},4000)}
 document.addEventListener('focusin',e=>{const qe=e.target.closest('.q[data-q]');if(qe&&V.focus!==qe.dataset.q){document.querySelectorAll('.q.focus').forEach(z=>z.classList.remove('focus'));qe.classList.add('focus');V.focus=qe.dataset.q}});
 document.addEventListener('input',e=>{
- const t=e.target;if(t.id==='kpin'){t.value=t.value.replace(/\D/g,'').slice(0,4);return}
+ const t=e.target;if(t.id==='kpin'||t.id==='kpin2'){t.value=t.value.replace(/\D/g,'').slice(0,4);return}
  if(t.dataset.psearch){const v=t.value.trim().toLowerCase();document.querySelectorAll('.who button').forEach(btn=>btn.hidden=v&&!btn.dataset.name.includes(v));return}
  const f=F();if(!f)return;
- if(t.dataset.ff){f[t.dataset.ff]=t.value;save();if(t.dataset.ff==='title'){const h=$('.bar h1');if(h)h.textContent=t.value||'Untitled form'}return}
+ if(t.dataset.ff){f[t.dataset.ff]=t.value;save();if(t.dataset.ff==='title'){const h=$('.bar h1');if(h)h.textContent=t.value||'New form'}return}
  if(t.dataset.ftr){const l=V.elang;f.tr[l]=f.tr[l]||{};f.tr[l][t.dataset.ftr]=t.value;save();return}
  if(t.id==='confirm'){f.set.confirm=t.value;save();return}
  if(t.closest('#pvform')){prog();return}
@@ -1029,6 +1076,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
+ if(t.dataset.hap){S.a11y.hap=t.checked;save();if(t.checked)hap('ok');toast(t.checked?'Haptics on':'Haptics off');return}
  if(t.dataset.a11y){S.a11y.contrast=t.checked;save();applyA11y();return}
  if(t.dataset.restorefile){const fl=t.files[0];if(!fl)return;fl.text().then(restoreFrom).catch(()=>toast('That file could not be read'));return}
  if(t.dataset.retention){const old=S.retention;S.retention=+t.value;const n=purgeOld(true);if(n){confirmBox(`Delete ${plural(n,'response')} now?`,'Delete',()=>{purgeOld();save();render();toast('Old named answers deleted')},'They are older than the period you chose.');pend0=()=>{S.retention=old;render()}}else{save();toast('Saved')}return}
@@ -1040,14 +1088,14 @@ document.addEventListener('change',e=>{
  if(t.dataset.brand){const fl=t.files[0];if(!fl)return;const k=t.dataset.brand;readImg(fl,k==='logo'?400:1280,k==='logo'?.85:.72).then(d=>{f.brand[k]=d;save();render();toast(k==='logo'?'Logo added':'Welcome picture added')}).catch(()=>toast('That image could not be opened'));return}
  if(t.dataset.oimg!==undefined){const fl=t.files[0];if(!fl)return;const qe=t.closest('[data-q]');const x=f.qs.find(z=>z.id===qe.dataset.q);readImg(fl,480,.75).then(d=>{x.imgs=x.imgs||[];x.imgs[+t.dataset.oimg]=d;save();render()}).catch(()=>toast('That image could not be opened'));return}
  if(t.dataset.photo){const fl=t.files[0];if(!fl)return;const id=t.dataset.photo;readImg(fl,640,.7).then(d=>{PH[id]=d;const th=document.querySelector(`[data-thumb="${id}"]`);if(th)th.innerHTML=`<img src="${d}" alt=""><button type="button" class="link" data-act="photorm" data-id="${id}">${esc(L('remove'))}</button>`;prog()}).catch(()=>toast('That image could not be opened'));return}
- if(t.closest('#pvform')){prog();if(t.dataset.one){setTimeout(()=>submitPv(f),300)}return}
+ if(t.closest('#pvform')){hap('sel');prog();if(t.dataset.one){setTimeout(()=>submitPv(f),300)}return}
  const qe=t.closest('[data-q]');if(!qe)return;const x=f.qs.find(z=>z.id===qe.dataset.q);if(!x)return;
  if(t.dataset.jump!==undefined){x.jump=x.jump||{};if(t.value)x.jump[t.dataset.jump]=t.value;else delete x.jump[t.dataset.jump];save();return}
  const k=t.dataset.f;
  if(k==='req'){x.req=t.checked;save();return}
  if(k==='partial'){x.partial=t.checked;save();return}
  if(k==='branch'){x.branch=t.checked;x.jump=x.jump||{};save();render();return}
- if(k==='type'){const was=x.type;x.type=t.value;if(x.type==='yesno')x.opts=['Yes','No'];else if(was==='yesno')x.opts=['Option 1'];if(OPTED.includes(x.type)&&!x.opts.length)x.opts=['Option 1'];if(x.type==='scale'&&x.min===undefined){x.min=1;x.max=5}if(!GRAD.includes(x.type))delete x.key;if(!BRANCH.includes(x.type)){x.branch=false}x.jump={};save();render();return}
+ if(k==='type'){setType(x,t.value);save();render();return}
  if(k==='min'||k==='max'){x[k]=+t.value;save();render()}
 });
 document.addEventListener('submit',e=>{if(e.target.id==='pvform'){e.preventDefault();submitPv(F())}});

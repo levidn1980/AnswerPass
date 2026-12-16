@@ -22,7 +22,7 @@ AnswerPass turns one iPad or iPhone into a quiz, check-in and feedback station t
 
 BUILT FOR ONE SHARED DEVICE
 • Kiosk mode: each person taps to start, answers, and the form resets for the next person
-• Leave kiosk mode only with your 4-digit PIN (press and hold the top bar)
+• Leave kiosk mode only with your own 4-digit PIN (press and hold the top bar). Easy PINs such as 1234 are blocked
 • Answers left half-done are cleared automatically after 60 seconds
 • Step-by-step help to lock the iPad with Guided Access
 
@@ -31,7 +31,7 @@ CLASSROOM QUIZZES
 • Answer keys, points and partial credit, graded instantly
 • Optional time limit with automatic submit
 • Hide scores so the next student can't see them
-• Gradebook across every quiz, ready to copy into a spreadsheet
+• Gradebook across every quiz, saved as a spreadsheet file
 • Present mode: show the hardest questions on a big screen, without names
 
 FEEDBACK, CHECK-IN AND VOTES
@@ -50,12 +50,13 @@ RESULTS THAT ARE READY WHEN YOU ARE
 • Charts for every question, word clouds for written answers
 • Who has answered and who hasn't
 • Hardest questions and the wrong answers picked most
-• Export as a spreadsheet (CSV) or a short written report
+• Save a spreadsheet (CSV) or a PDF report to the Files app, or send it with AirDrop, Mail or Messages
 
 YOURS, AND PRIVATE
 • Everything is stored on your device
 • Optional automatic deletion of named answers after 7, 30, 90 or 365 days
-• Large text and high-contrast options
+• Save a backup file and restore it on another iPad
+• Large text, high contrast and gentle haptic feedback
 • Your logo and a welcome picture on the start screen
 
 Spaces for classrooms, shops and front desks, events, teams and families give you templates to start in seconds.
@@ -67,8 +68,10 @@ First release of AnswerPass.
 ## App Review notes (paste into "Notes" for the reviewer)
 
 AnswerPass works fully offline and needs no sign-in.
-To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk → enter PIN 1234 → Start.
-To leave kiosk mode: press and hold the dark top bar for 2 seconds, then enter 1234.
+To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
+To leave kiosk mode: press and hold the dark top bar for 2 seconds, then enter 2468.
+To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF report". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
+Haptic feedback plays when an answer is chosen, when a form is submitted and when a wrong PIN is entered (Settings → Haptics).
 The starter forms contain demo responses so the charts are not empty; they can be removed from the home screen ("Remove demo data").
 
 ## App Privacy (nutrition label)
@@ -82,6 +85,13 @@ Answer **No, we do not collect data from this app**, provided the released build
 
 All screenshots show the real app with sample content, and a caption above.
 Upload them in the order of their numbers.
+
+Rules these screenshots follow (to avoid a spam or metadata rejection):
+- The first three show what only AnswerPass does: passing one iPad round, a timed quiz in kiosk mode, and who has answered. No form-builder screen in the first three.
+- The iPad set is the real iPad layout captured at iPad size, not stretched iPhone screens.
+- Captions only state what the app does. No "best", "#1", "free", prices, awards or other apps' names.
+- Every feature in a screenshot is also in the description and can be found in the app. If you change a feature, change the screenshot, the description and the review notes together.
+- Before submitting, replace these with captures from a TestFlight build on a real iPad and iPhone if anything looks different there (for example the system font).
 
 | # | Caption |
 |---|---|
