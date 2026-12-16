@@ -338,6 +338,17 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .chipset .pill button{width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
 .chipset .pill svg{width:14px;height:14px}
 .bthumb{width:72px;height:48px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+/* add-question */
+.addbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:2px dashed var(--acc);border-radius:16px;background:var(--acc2);color:var(--accInk);font-weight:800;font-size:17px;margin:4px 0 10px}
+.addrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.addrow button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.addrow svg{width:18px;height:18px}
+.tgroup{margin:14px 0 6px;font-size:14px;font-weight:800;color:var(--mute)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tgrid button{text-align:start;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:64px}
+.tgrid button b{display:block;font-size:15px}
+.tgrid button span{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
+.tgrid button:focus-visible,.tgrid button:hover{border-color:var(--acc)}
 </style>
 
 <script>
@@ -558,6 +569,14 @@ function draft(text){
  if(best){const f=fromTpl(best,false,S.classes[0]?.id);if(nice.length>3&&nice.length<70)f.title=title;return f}
  return fromTpl({title,c:PAL[0],desc:'',qs:()=>[q('faces','How did it go?',[],true),q('mc','How did you hear about us?',['A friend','Social media','Search','Other']),q('para','Any comments?')]});
 }
+const TGROUPS=[['Text',[['short','One line of text'],['para','A longer written answer']]],
+ ['Choice',[['mc','Pick one option'],['cb','Pick several options'],['dd','Pick one from a list'],['yesno','Two big buttons'],['imgchoice','Pick a picture'],['rank','Put options in order']]],
+ ['Rating',[['faces','Five faces, unhappy to happy'],['stars','1 to 5 stars'],['nps','0 to 10, gives an NPS score'],['scale','A number scale you set']]],
+ ['Details',[['number','A number'],['email','Email, checked for typos'],['phone','Phone number, checked'],['date','A calendar date'],['consent','Tick box to agree'],['photo','Take or choose a photo']]]];
+function typePicker(at){modal(`<div class="subrow"><h2>Add a question</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0">Choose a type. You can change it later.</p>
+ ${TGROUPS.map(([g,ts])=>`<div class="tgroup">${g}</div><div class="tgrid">${ts.map(([k,d])=>`<button data-act="addtype" data-t="${k}" data-at="${at||''}"><b>${TYPES[k]}</b><span>${d}</span></button>`).join('')}</div>`).join('')}`)}
+function newQ(type){const base={mc:['Option 1','Option 2'],cb:['Option 1','Option 2'],dd:['Option 1','Option 2','Option 3'],imgchoice:['Option 1','Option 2'],rank:['Option 1','Option 2','Option 3']};
+ const x=q(type,'',base[type]||[]);if(type==='scale'){x.min=1;x.max=5}return x}
 function addForm(f){S.forms.push(f);save();closeModal();go('ed',{fid:f.id,tab:'q',focus:null,pvDone:false,elang:'en'});toast('Form created')}
 
 /* ---------- editor shell ---------- */
@@ -602,8 +621,10 @@ function vQ(f){
  };
  return tool+`<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="Logo">`:''}<input data-ff="title" value="${esc(f.title)}" placeholder="Form title" aria-label="Form title"><textarea data-ff="desc" rows="2" placeholder="Form description" aria-label="Form description">${esc(f.desc)}</textarea></div>
  ${f.qs.some(x=>x.branch)&&f.set.shuffle?'<div class="banner"><span>Question shuffle is ignored because this form uses "Go to" branching.</span></div>':''}
- ${qs.map(card).join('')}${qs.length?'':'<p class="mute" style="text-align:center">No questions yet. Tap + below.</p>'}</div>
- <div class="dock"><button class="ib" data-act="addq" aria-label="Add question">${ic('plus')}</button><button class="ib" data-act="addtxt" aria-label="Add title and description">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="sugq">${ic('spark','style="width:18px;height:18px"')} Suggest</button></div>`;
+ ${qs.map(card).join('')}${qs.length?'':'<p class="mute" style="text-align:center;margin:20px 0 8px">No questions yet. Add your first one.</p>'}
+ <button class="addbig" data-act="addpick" data-at="end">${ic('plus')} Add question</button>
+ <div class="addrow"><button data-act="addsec">${ic('section')} Add section</button><button data-act="addtxt">${ic('text')} Add title and text</button><button data-act="sugq">${ic('spark')} Suggest a question</button></div></div>
+ <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="ib" data-act="addtxt" aria-label="Add title and description">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="sugq">${ic('spark','style="width:18px;height:18px"')} Suggest</button></div>`;
 }
 function vTranslate(f,l){
  const ft=f.tr[l]||{};const miss=f.qs.filter(x=>x.type!=='section'&&!(x.tr&&x.tr[l]&&x.tr[l].title)).length;
@@ -922,6 +943,8 @@ document.addEventListener('click',e=>{
  case 'elang':V.elang=b.dataset.l;render();break;
  case 'rlang':V.rlang=b.dataset.l;try{speechSynthesis.cancel()}catch(_){}render();break;
  case 'theme':{const i=PAL.indexOf(f.c);f.c=PAL[(i+1)%PAL.length];save();render();break}
+ case 'addpick':typePicker(b.dataset.at||'');break;
+ case 'addtype':{const nq=newQ(b.dataset.t);const fi=F();let i=fi.qs.length;if(b.dataset.at!=='end'&&V.focus){const j=fi.qs.findIndex(z=>z.id===V.focus);if(j>=0)i=j+1}fi.qs.splice(i,0,nq);V.focus=nq.id;save();closeModal();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},40);toast(TYPES[nq.type]+' added');break}
  case 'addq':{const nq=q('mc','',['Option 1']);const i=V.focus?f.qs.findIndex(z=>z.id===V.focus)+1:f.qs.length;f.qs.splice(i||f.qs.length,0,nq);V.focus=nq.id;save();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},30);break}
  case 'addtxt':case 'addsec':{const nq={id:uid(),type:'section',title:act==='addsec'?'New section':'Title',desc:''};f.qs.push(nq);V.focus=nq.id;save();render();setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
  case 'sugq':{const ideas=f.set.quiz?[q('mc','Which answer is correct?',['Option A','Option B','Option C','Option D']),q('yesno','True or false: (write a statement)'),q('cb','Select all that apply.',['Option A','Option B','Option C','Option D'],false,{partial:true}),q('faces','How confident do you feel about this topic?')]
