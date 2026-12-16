@@ -95,6 +95,7 @@ Yêu cầu iOS / iPadOS 17.5 trở lên.
 - [ ] Danh sách lớp → **Save table** và Trang chủ → **Save backup file** đều mở bảng chia sẻ.
 - [ ] Bấm chọn đáp án, nộp bài, gõ sai PIN: máy rung nhẹ. Tắt **Haptics** ở trang chủ thì hết rung.
 - [ ] Bắt đầu Kiosk lần đầu: phải tạo PIN, PIN dễ (1234, 1111) bị từ chối.
+- [ ] Sửa một form rồi đóng app (không bấm Save): mở lại thì form vẫn như lúc lưu gần nhất. Bấm **Drafts** thì form nằm ở mục Drafts trên trang chủ.
 - [ ] Chạm đúp và kéo trang: không phóng to, không nảy. Bấm vào ô nhập: bàn phím không che ô.
 
 Nếu mục nào lỗi, chụp màn hình gửi Claude để sửa.

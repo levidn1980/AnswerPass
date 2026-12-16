@@ -50,6 +50,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .sheet{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 28px}
 .sheet h2{margin:0 0 6px;font-size:20px}
 .pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--acc2);color:var(--accInk);white-space:nowrap}
+.pill.draft{background:light-dark(#fff3d6,#3d3010);color:light-dark(#7a5200,#f0c14b)}
 .pill.demo{background:light-dark(#eef0f5,#283044);color:light-dark(#3a4670,#b8c4e6)}
 .field{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px;margin:6px 0}
 textarea.field{padding:10px 14px}
@@ -119,7 +120,9 @@ html.native button,html.native .kbar,html.native .tab{-webkit-user-select:none;u
 /* editor */
 .tool{display:flex;align-items:center;gap:4px;padding:6px 8px;background:var(--card);border-bottom:1px solid var(--line)}
 .tool .sp{flex:1}
-.saved{font-size:13px;color:var(--mute);display:flex;gap:4px;align-items:center;padding-right:8px}
+.saved{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;padding-right:8px;font-weight:600;white-space:nowrap}
+.saved.unsaved{color:light-dark(#8a5a00,#f0c14b)}.saved.unsaved::before{content:"";width:8px;height:8px;border-radius:50%;background:#e6a417}
+.dbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;margin-inline-start:6px;white-space:nowrap}.dbtn svg{width:18px;height:18px}.dbtn.save{background:var(--acc);border-color:var(--acc);color:#fff}
 .fh{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 32%,var(--line))}.sh .fh{background:none}
 .fh input,.fh textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0;outline:none}
 .fh input{font-size:24px;font-weight:700}
@@ -497,13 +500,23 @@ let fresh=false;
 if(!S||!Array.isArray(S.forms)){S={v:3,onboarded:false,space:'cls',forms:[],classes:[],a11y:{text:1,contrast:false},retention:0};fresh=true}
 else if(!S.v){S.forms=S.forms.filter(f=>!(f.sample&&!(f.responses||[]).some(r=>r.mine)));S.forms.forEach(f=>{delete f.sample});Object.assign(S,{classes:[],a11y:{text:1,contrast:false}});seed('cls')}
 S.v=3;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text:1,contrast:false};S.retention=S.retention||0;
-S.forms.forEach(f=>{f.set={...SET0,...(f.set||{})};f.qs=f.qs||[];f.qs.forEach(x=>{if(x.type==='sig')x.type='short';if(x.type==='yesno')x.opts=['Yes','No']});f.responses=f.responses||[];f.langs=f.langs&&f.langs.length?f.langs:['en'];f.tr=f.tr||{};f.brand=f.brand||{}});
+S.forms.forEach(f=>{if(f.title==='Untitled form'||f.title==='New form')f.title='New Form';f.set={...SET0,...(f.set||{})};f.qs=f.qs||[];f.qs.forEach(x=>{if(x.title==='Untitled question'||x.title==='Question')x.title='';if(x.type==='sig')x.type='short';if(x.type==='yesno')x.opts=['Yes','No']});f.responses=f.responses||[];f.langs=f.langs&&f.langs.length?f.langs:['en'];f.tr=f.tr||{};f.brand=f.brand||{}});
 function purgeOld(dry){if(!S.retention)return 0;const cut=Date.now()-S.retention*864e5;let n=0;S.forms.forEach(f=>{const keep=f.responses.filter(r=>!(r.student&&r.t<cut));n+=f.responses.length-keep.length;if(!dry)f.responses=keep});return n}
 purgeOld();
 window.S0=S;
 let V={view:S.onboarded?'home':'ob',fid:null,tab:'q',rtab:'sum',ri:0,focus:null,pvDone:false,student:null,pin:'',pad:'exit',unlocked:{},rlang:'en',elang:'en',kwel:false};
 let saveT,KT,TL,HOLD,lastAct=Date.now();const PH={};
-function save(){window.S0=S;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
+const DEF=['title','desc','c','qs','langs','tr','brand','set','cls'];
+const defOf=f=>JSON.stringify(DEF.map(k=>f[k]===undefined?null:f[k]));
+let ED={id:null,base:null};
+const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||defOf(f)!==ED.base);
+function edRevert(){const f=S.forms.find(z=>z.id===ED.id);if(f&&dirty(f)){if(ED.base===null)S.forms=S.forms.filter(z=>z!==f);else{const d=JSON.parse(ED.base);DEF.forEach((k,i)=>{f[k]=d[i]})}}ED={id:null,base:null}}
+function edOpen(f,isNew){if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNew?null:defOf(f)}}
+function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();render()}
+function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
+ if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
+function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.textContent=d?'Not saved':f.draft?'In Drafts':'Saved'}
+function save(){window.S0=S;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
 const F=()=>S.forms.find(f=>f.id===V.fid);
 const CL=f=>f&&f.cls?S.classes.find(c=>c.id===f.cls):null;
 const T=()=>SPACES[S.space]||SPACES.cls;
@@ -516,7 +529,8 @@ const fmt=n=>Math.round(n*10)/10;
 /* respondent language helpers */
 const L=k=>{const d=DICT[V.rlang]||DICT.en;return d[k]??DICT.en[k]};
 const Ln=(k,n)=>L(k).replace('{n}',n);
-const tx=(o,k)=>(V.rlang!=='en'&&o.tr&&o.tr[V.rlang]&&o.tr[V.rlang][k])||o[k]||'';
+const qn=(x,f0)=>{if(x.title)return x.title;const fo=f0||(F()&&F().qs.includes(x)?F():S.forms.find(ff=>ff.qs.includes(x)));const n=fo?fo.qs.filter(z=>z.type!=='section').indexOf(x)+1:0;return n?'Question '+n:'Question'};
+const tx=(o,k)=>(V.rlang!=='en'&&o.tr&&o.tr[V.rlang]&&o.tr[V.rlang][k])||o[k]||(k==='title'&&o.type&&o.type!=='section'?qn(o):'');
 const txo=(x,j)=>x.type==='yesno'?L(j?'no':'yes'):((V.rlang!=='en'&&x.tr&&x.tr[V.rlang]&&x.tr[V.rlang].opts&&x.tr[V.rlang].opts[j])||x.opts[j]);
 const ftx=(f,k)=>(V.rlang!=='en'&&f.tr[V.rlang]&&f.tr[V.rlang][k])||f[k]||'';
 const fConfirm=f=>(V.rlang!=='en'&&f.tr[V.rlang]&&f.tr[V.rlang].confirm)||(f.set.confirm===SET0.confirm?L('done'):f.set.confirm);
@@ -544,6 +558,7 @@ function vOb(){
 
 /* ---------- home ---------- */
 function tplCard(t,i){return `<button class="card tp" style="--c:${t.c}" data-act="usetpl" data-i="${i}"><div class="th"><span>${esc(t.title)}</span></div><div class="tn">${esc(t.title)}</div></button>`}
+const fcard=f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New Form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CL(f)?' · '+esc(CL(f).name):''}</span></span><span class="pills">${f.draft?'<span class="pill draft">Draft</span>':''}<span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`;
 function vHome(){
  const t=T(),fs=[...S.forms].sort((a,b)=>b.created-a.created);
  const rec=TPL.map((x,i)=>[x,i]).filter(([x])=>x.cat===S.space);
@@ -555,8 +570,9 @@ function vHome(){
  <div class="wrap" style="padding-top:0">
  <div class="sec"><h3>Templates for ${esc(t.name.toLowerCase())}</h3><button class="link" data-act="newsheet">See all</button></div>
  <div class="hrow">${rec.map(([x,i])=>tplCard(x,i)).join('')}</div>
- <div class="sec"><h3>My forms</h3><span class="mute sm">${plural(fs.length,'form')}</span></div>
- <div class="flist">${fs.map(f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CL(f)?' · '+esc(CL(f).name):''}</span></span><span class="pills"><span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`).join('')||'<p class="mute">No forms yet.</p>'}</div>
+ ${fs.some(f=>f.draft)?`<div class="sec"><h3>Drafts</h3><span class="mute sm">${plural(fs.filter(f=>f.draft).length,'draft')}</span></div><div class="flist">${fs.filter(f=>f.draft).map(fcard).join('')}</div>`:''}
+ <div class="sec"><h3>My forms</h3><span class="mute sm">${plural(fs.filter(f=>!f.draft).length,'form')}</span></div>
+ <div class="flist">${fs.filter(f=>!f.draft).map(fcard).join('')||'<p class="mute">No saved forms yet.</p>'}</div>
  ${demoN?`<div class="banner" style="margin-top:12px"><span>${plural(demoN,'demo response')} with made-up answers, so you can explore the charts.</span><button data-act="cleardemo">Remove demo data</button></div>`:''}
  <div class="sec"><h3>${t.lists}</h3><button class="link" data-act="editcls" data-id="">+ ${t.newl}</button></div>
  <div class="flist">${S.classes.map(c=>`<button class="card fi" data-act="opencls" data-id="${c.id}"><span class="plus" style="width:46px;height:46px">${ic('users')}</span><span style="flex:1"><b>${esc(c.name)}</b><span class="mute sm">${plural(c.students.length,'person').replace('persons','people')}</span></span>${c.demo?'<span class="pill demo">Demo</span>':''}</button>`).join('')||`<p class="mute sm">Add a ${t.list.toLowerCase()} so people can pick their name in kiosk mode.</p>`}</div>
@@ -589,7 +605,7 @@ function newSheet(){
 function draft(text){
  const w=text.toLowerCase().split(/\W+/).filter(x=>x.length>2);let best=null,score=0;
  TPL.forEach(t=>{const s=w.filter(x=>t.key.includes(x)||t.title.toLowerCase().includes(x)).length;if(s>score){score=s;best=t}});
- const nice=text.trim();const title=nice?nice[0].toUpperCase()+nice.slice(1):'New form';
+ const nice=text.trim();const title=nice?nice[0].toUpperCase()+nice.slice(1):'New Form';
  if(best){const f=fromTpl(best,false,S.classes[0]?.id);if(nice.length>3&&nice.length<70)f.title=title;return f}
  return fromTpl({title,c:PAL[0],desc:'',qs:()=>[q('faces','How did it go?',[],true),q('mc','How did you hear about us?',['A friend','Social media','Search','Other']),q('para','Any comments?')]});
 }
@@ -597,17 +613,18 @@ const TGROUPS=[['Text',[['short','One line of text'],['para','A longer written a
  ['Choice',[['mc','Pick one option'],['cb','Pick several options'],['dd','Pick one from a list'],['yesno','Two big buttons'],['imgchoice','Pick a picture'],['rank','Put options in order']]],
  ['Rating',[['faces','Five faces, unhappy to happy'],['stars','1 to 5 stars'],['nps','0 to 10, gives an NPS score'],['scale','A number scale you set']]],
  ['Details',[['number','A number'],['email','Email, checked for typos'],['phone','Phone number, checked'],['date','A calendar date'],['consent','Tick box to agree'],['photo','Take or choose a photo']]]];
-function typePicker(at,chg){const cur=chg?(F().qs.find(z=>z.id===chg)||{}).type:'';modal(`<div class="subrow"><h2>${chg?'Change question type':'Add a question'}</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0">${chg?'Your question text stays. Answers you typed are kept where they fit.':'Choose a type. You can change it later.'}</p>
+function typePicker(at,chg){const cur=chg?(F().qs.find(z=>z.id===chg)||{}).type:'';modal(`<div class="subrow"><h2>${chg?'Change question type':'Add a question'}</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0">${chg?'Your question text stays. Answers you typed are kept where they fit.':'Choose a type. You can change it later.'}</p>${chg?'':'<button class="link" data-act="sugq">Or add a ready-made question</button>'}
  ${TGROUPS.map(([g,ts])=>`<div class="tgroup">${g}</div><div class="tgrid">${ts.map(([k,d])=>`<button data-act="${chg?'settype':'addtype'}" data-t="${k}" ${chg?`data-q="${chg}"`:`data-at="${at||''}"`} class="${cur===k?'on':''}" ${cur===k?'aria-current="true"':''}>${ic(TICON[k])}<b>${TYPES[k]}</b><span>${d}</span></button>`).join('')}</div>`).join('')}`)}
 function newQ(type){const base={mc:['Answer 1','Answer 2'],cb:['Answer 1','Answer 2'],dd:['Answer 1','Answer 2','Answer 3'],imgchoice:['Answer 1','Answer 2'],rank:['Answer 1','Answer 2','Answer 3']};
  const x=q(type,'',base[type]||[]);if(type==='scale'){x.min=1;x.max=5}return x}
 function setType(x,ty){const was=x.type;x.type=ty;if(ty==='yesno')x.opts=['Yes','No'];else if(was==='yesno')x.opts=['Answer 1','Answer 2'];if(OPTED.includes(ty)&&!x.opts.length)x.opts=['Answer 1','Answer 2'];if(ty==='scale'&&x.min===undefined){x.min=1;x.max=5}if(!GRAD.includes(ty))delete x.key;if(!BRANCH.includes(ty))x.branch=false;x.jump={}}
-function addForm(f){S.forms.push(f);save();closeModal();go('ed',{fid:f.id,tab:'q',focus:null,pvDone:false,elang:'en'});toast('Form created')}
+function addForm(f){S.forms.push(f);edOpen(f,true);save();closeModal();go('ed',{fid:f.id,tab:'q',focus:null,pvDone:false,elang:'en'});toast('New form. Tap Save when it is ready')}
 
 /* ---------- editor shell ---------- */
 function shell(f,body){
+ if(V.tab==='s')body=`<div class="tool"><span class="sp"></span><span class="saved" id="savedst"></span><button class="dbtn" data-act="fdraft">${ic('file')} Drafts</button><button class="dbtn save" data-act="fsave">${ic('check')} Save</button></div>`+body;
  const n=f.responses.length,on=V.tab==='pv'?'c':V.tab;
- return `<div class="top"><div class="bar"><button class="ib" data-act="home" aria-label="Back to home">${ic('back')}</button><h1>${esc(f.title||'New form')}</h1><button class="ib" data-act="tab" data-t="s" aria-label="Form settings" ${V.tab==='s'?'style="color:var(--accInk)"':''}>${ic('gear')}</button></div>
+ return `<div class="top"><div class="bar"><button class="ib" data-act="home" aria-label="Back to home">${ic('back')}</button><h1>${esc(f.title||'New Form')}</h1><button class="ib" data-act="tab" data-t="s" aria-label="Form settings" ${V.tab==='s'?'style="color:var(--accInk)"':''}>${ic('gear')}</button></div>
  <div class="tabs" role="tablist">${[['q','Build'],['c','Collect'],['r','Results']].map(([k,l])=>`<button role="tab" aria-selected="${on===k}" class="tab ${on===k?'on':''}" data-act="tab" data-t="${k}">${l}${k==='r'?` <span class="badge">${n}</span>`:''}</button>`).join('')}</div></div>${body}`;
 }
 
@@ -615,13 +632,13 @@ function shell(f,body){
 function vQ(f){
  if(!f.langs.includes(V.elang))V.elang='en';
  const chips=f.langs.length>1?`<div class="lchips" role="tablist" aria-label="Editing language">${f.langs.map(l=>`<button role="tab" aria-selected="${V.elang===l}" class="${V.elang===l?'on':''}" data-act="elang" data-l="${l}">${LANGS[l][0]}</button>`).join('')}</div>`:'';
- const tool=`<div class="tool"><button class="ib" data-act="theme" aria-label="Change colour">${ic('palette')}</button><button class="ib" data-act="tab" data-t="pv" aria-label="Preview">${ic('eye')}</button>${chips}<span class="sp"></span>${f.set.quiz?'<span class="pill" style="margin-right:8px">Quiz</span>':''}<span class="saved">${ic('cloud','style="width:18px;height:18px"')} Saved</span></div>`;
+ const tool=`<div class="tool"><button class="ib" data-act="theme" aria-label="Change colour">${ic('palette')}</button><button class="ib" data-act="tab" data-t="pv" aria-label="Preview">${ic('eye')}</button>${chips}<span class="sp"></span>${f.set.quiz?'<span class="pill" style="margin-right:8px">Quiz</span>':''}<span class="saved" id="savedst"></span><button class="dbtn" data-act="fdraft">${ic('file')} Drafts</button></div>`;
  if(V.elang!=='en')return tool+vTranslate(f,V.elang);
  const qs=f.qs;
- const foot=(x,i,sec)=>`<div class="qf">${sec?'':`<label class="tg"><input type="checkbox" class="vh" data-f="req" ${x.req?'checked':''}>${ic('check')}Required</label>${BRANCH.includes(x.type)?`<label class="tg"><input type="checkbox" class="vh" data-f="branch" ${x.branch?'checked':''}>${ic('branch')}Go to</label>`:''}`}<span style="flex:1"></span><button class="ib" data-act="mv" data-d="-1" ${i?'':'disabled style="opacity:.3"'} aria-label="Move up">${ic('up')}</button><button class="ib" data-act="mv" data-d="1" ${i<qs.length-1?'':'disabled style="opacity:.3"'} aria-label="Move down">${ic('down')}</button><button class="ib" data-act="dup" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-act="delq" aria-label="Delete">${ic('trash')}</button></div>`;
+ const foot=(x,i,sec)=>`<div class="qf">${sec?'':`<label class="tg"><input type="checkbox" class="vh" data-f="req" ${x.req?'checked':''}>${ic('check')}Required</label>${BRANCH.includes(x.type)?`<label class="tg"><input type="checkbox" class="vh" data-f="branch" ${x.branch?'checked':''}>${ic('branch')}Skip to</label>`:''}`}<span style="flex:1"></span><button class="ib" data-act="mv" data-d="-1" ${i?'':'disabled style="opacity:.3"'} aria-label="Move up">${ic('up')}</button><button class="ib" data-act="mv" data-d="1" ${i<qs.length-1?'':'disabled style="opacity:.3"'} aria-label="Move down">${ic('down')}</button><button class="ib" data-act="dup" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-act="delq" aria-label="Delete">${ic('trash')}</button></div>`;
  const jumpUI=(x,i)=>{if(!x.branch||!BRANCH.includes(x.type))return '';const later=qs.slice(i+1).filter(z=>z.type!=='section'||true);
   const keys=x.type==='faces'?[1,2,3,4,5].map(v=>[String(v),FACE_L[v-1]]):x.opts.map(o=>[o,o]);
-  return `<div class="jump"><b style="grid-column:1/-1">After this answer, go to:</b>${keys.map(([k,l])=>`<span>${esc(l)}</span><select data-jump="${esc(k)}" aria-label="After ${esc(l)}, go to"><option value="">Next question</option>${later.map(z=>`<option value="${z.id}" ${x.jump&&x.jump[k]===z.id?'selected':''}>${esc((z.title||'Question').slice(0,48))}</option>`).join('')}<option value="__end" ${x.jump&&x.jump[k]==='__end'?'selected':''}>Submit form</option></select>`).join('')}</div>`};
+  return `<div class="jump"><b style="grid-column:1/-1">After this answer, skip to:</b>${keys.map(([k,l])=>`<span>${esc(l)}</span><select data-jump="${esc(k)}" aria-label="After ${esc(l)}, skip to"><option value="">Next question</option>${later.map(z=>`<option value="${z.id}" ${x.jump&&x.jump[k]===z.id?'selected':''}>${esc(qn(z,f).slice(0,48))}</option>`).join('')}<option value="__end" ${x.jump&&x.jump[k]==='__end'?'selected':''}>Submit form</option></select>`).join('')}</div>`};
  const card=(x,i)=>{
   if(x.type==='section')return `<div class="card q sh ${V.focus===x.id?'focus':''}" data-q="${x.id}"><div class="fh" style="border:0;padding:0"><input data-f="title" value="${esc(x.title)}" placeholder="Section title" aria-label="Section title"><textarea data-f="desc" rows="1" placeholder="Description (optional)" aria-label="Section description">${esc(x.desc||'')}</textarea></div>${foot(x,i,true)}</div>`;
   let body='';
@@ -641,13 +658,13 @@ function vQ(f){
   else if(x.type==='consent')body=`<div class="ph"><span class="mk sq"></span>The question text is what people agree to.</div>`;
   else body=`<div class="ph">${{photo:ic('camera')+'Respondents take or choose a photo',para:'Long answer text',date:'Month, day, year',number:'Number',email:'name@example.com',phone:'Phone number'}[x.type]||'Short answer text'}</div>`;
   const num=qs.slice(0,i+1).filter(z=>z.type!=='section').length;
-  return `<div class="card q ${V.focus===x.id?'focus':''}" data-q="${x.id}"><div class="qhead"><span class="qnum" aria-hidden="true">${num}</span><button class="tchip" data-act="chtype" aria-label="Question ${num} type: ${TYPES[x.type]}. Change type">${ic(TICON[x.type])}<span>${TYPES[x.type]}</span>${ic('caret')}</button></div><input class="qt" data-f="title" value="${esc(x.title)}" placeholder="Type your question" aria-label="Question ${num}">
+  return `<div class="card q ${V.focus===x.id?'focus':''}" data-q="${x.id}"><div class="qhead"><span class="qnum" aria-hidden="true">${num}</span><button class="tchip" data-act="chtype" aria-label="Question ${num} type: ${TYPES[x.type]}. Change type">${ic(TICON[x.type])}<span>${TYPES[x.type]}</span>${ic('caret')}</button></div><input class="qt" data-f="title" value="${esc(x.title)}" placeholder="Question ${num}" aria-label="Question ${num}">
   <div style="margin-top:8px">${body}</div>${jumpUI(x,i)}${foot(x,i)}</div>`;
  };
  return tool+`<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="Logo">`:''}<input data-ff="title" value="${esc(f.title)}" placeholder="Name your form" aria-label="Form name"><textarea data-ff="desc" rows="2" placeholder="A short note for people answering (optional)" aria-label="Note for people answering">${esc(f.desc)}</textarea></div>
- ${f.qs.some(x=>x.branch)&&f.set.shuffle?'<div class="banner"><span>Question shuffle is ignored because this form uses "Go to" branching.</span></div>':''}
+ ${f.qs.some(x=>x.branch)&&f.set.shuffle?'<div class="banner"><span>Question shuffle is ignored because this form uses "Skip to" branching.</span></div>':''}
  ${qs.map(card).join('')}${qs.length?'':'<p class="mute" style="text-align:center;margin:20px 0 8px">No questions yet. Tap <b>+ Question</b> below to add your first one.</p>'}</div>
- <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="ib" data-act="addtxt" aria-label="Add a heading and text">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="sugq">${ic('spark','style="width:18px;height:18px"')} Ideas</button></div>`;
+ <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="ib" data-act="addtxt" aria-label="Add a heading and text">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="fsave">${ic('check','style="width:18px;height:18px"')} Save</button></div>`;
 }
 function vTranslate(f,l){
  const ft=f.tr[l]||{};const miss=f.qs.filter(x=>x.type!=='section'&&!(x.tr&&x.tr[l]&&x.tr[l].title)).length;
@@ -714,7 +731,7 @@ function vPv(f){
  const branching=f.qs.some(x=>x.branch);
  let qs=f.qs.slice();if(f.set.shuffle&&!branching)qs=qs.filter(x=>x.type!=='section').sort(()=>Math.random()-.5);
  const real=f.qs.filter(x=>x.type!=='section');const one=real.length===1&&real[0].type==='faces';
- return `<div class="wrap pv ${one?'one':''}" lang="${V.rlang}"><form id="pvform" novalidate>${one?(f.brand.logo?`<img class="blogo" style="margin:0 auto 12px" src="${esc(f.brand.logo)}" alt="">`:''):`<div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<div class="subrow" style="align-items:flex-start"><h2 style="margin:0 0 6px;font-size:26px;line-height:1.15">${esc(ftx(f,'title')||'New form')}</h2>${f.set.timeLimit?`<span class="timer" id="tleft">${ic('clock')}<span>${f.set.timeLimit}:00</span></span>`:''}</div>${V.student?`<p style="margin:0 0 6px;font-weight:700">${esc(L('answering'))} ${esc(V.student)} · <button type="button" class="link" style="min-height:0;padding:0" data-act="notme">${esc(L('notyou'))}</button></p>`:''}${ftx(f,'desc')?`<p class="mute" style="margin:0;white-space:pre-line">${esc(ftx(f,'desc'))}</p>`:''}${f.qs.some(x=>x.req)?`<p class="req sm" style="margin:10px 0 0">* ${esc(L('req'))}</p>`:''}${!k&&f.langs.length>1?langPick(f,0):''}</div>`}
+ return `<div class="wrap pv ${one?'one':''}" lang="${V.rlang}"><form id="pvform" novalidate>${one?(f.brand.logo?`<img class="blogo" style="margin:0 auto 12px" src="${esc(f.brand.logo)}" alt="">`:''):`<div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<div class="subrow" style="align-items:flex-start"><h2 style="margin:0 0 6px;font-size:26px;line-height:1.15">${esc(ftx(f,'title')||'New Form')}</h2>${f.set.timeLimit?`<span class="timer" id="tleft">${ic('clock')}<span>${f.set.timeLimit}:00</span></span>`:''}</div>${V.student?`<p style="margin:0 0 6px;font-weight:700">${esc(L('answering'))} ${esc(V.student)} · <button type="button" class="link" style="min-height:0;padding:0" data-act="notme">${esc(L('notyou'))}</button></p>`:''}${ftx(f,'desc')?`<p class="mute" style="margin:0;white-space:pre-line">${esc(ftx(f,'desc'))}</p>`:''}${f.qs.some(x=>x.req)?`<p class="req sm" style="margin:10px 0 0">* ${esc(L('req'))}</p>`:''}${!k&&f.langs.length>1?langPick(f,0):''}</div>`}
  ${f.set.progress&&!one?'<div class="prog"><i id="pbar" style="width:0"></i></div>':''}
  ${f.set.email&&!one?`<div class="card" data-pq="_email"><div class="qtitle">Email <span class="req">*</span></div><input class="ans" name="a__email" type="email" autocomplete="email" placeholder="name@example.com" aria-label="Email"><div class="req sm" hidden data-err>${esc(L('bad'))}</div></div>`:''}
  ${qs.map(x=>fld(f,x,one)).join('')}
@@ -775,7 +792,7 @@ function cloud(ans){const avg=ans.reduce((s,t)=>s+String(t).split(/\s+/).length,
 const hbars=(rows,col)=>{const mx=Math.max(1,...rows.map(r=>r[1]));const tot=rows.reduce((s,r)=>s+r[1],0)||1;return `<div class="hb" style="margin-top:12px">${rows.map((r,i)=>`<span class="t" title="${esc(typeof r[0]==='string'?r[0]:'')}">${r[2]||esc(r[0])}</span><span class="b"><i style="width:${r[1]/mx*72}%;${col?'background:'+col(i):''}"></i>${r[1]} (${Math.round(r[1]/tot*100)}%)</span>`).join('')}</div>`};
 function summary(f,x){
  const ans=f.responses.map(r=>r.a[x.id]).filter(v=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length));
- const head=`<b style="display:block">${esc(x.title||'Question')}</b><span class="mute sm">${plural(ans.length,'response')}</span>`;
+ const head=`<b style="display:block">${esc(qn(x,f))}</b><span class="mute sm">${plural(ans.length,'response')}</span>`;
  if(!ans.length)return `<div class="card">${head}<p class="mute sm">No responses yet.</p></div>`;
  const avgOf=()=>fmt(ans.reduce((s,v)=>s+ +v,0)/ans.length);
  if(['mc','dd','yesno','imgchoice'].includes(x.type)){const counts=x.opts.map(o=>[o,ans.filter(v=>v===o).length]);
@@ -804,14 +821,14 @@ function quizSum(f){
  const steps=[];for(let v=0;v<=tot;v++)steps.push([v,gs.filter(g=>Math.floor(g.score)===v).length]);const mx=Math.max(1,...steps.map(z=>z[1]));const items=itemStats(f,keyed,gs);
  return `<div class="card"><div class="subrow"><b>Quiz results</b><button class="btn ghost" style="min-height:40px" data-act="present">${ic('eye')} Present</button></div><p class="sm mute" style="margin:2px 0 0">Show the hardest questions on a big screen, without names.</p><div class="stats" style="margin-top:10px"><div><div class="k">Average</div><div class="big">${fmt(avg)}<span class="mute" style="font-size:16px">/${tot}</span></div></div><div><div class="k">Median</div><div class="big">${med}</div></div><div><div class="k">Full marks</div><div class="big">${gs.filter(g=>g.score===tot).length}</div></div></div>
  <div class="cols" role="img" aria-label="Score distribution">${steps.map(([v,c])=>`<div><span>${c||''}</span><i style="height:${c/mx*100}%"></i><span>${v}</span></div>`).join('')}</div><p class="sm mute" style="margin:4px 0 0;text-align:center">Points scored</p></div>
- <div class="card"><b>Question analysis</b><p class="sm mute" style="margin:2px 0 6px">Hardest questions first.</p>${items.map((it,i)=>`<div class="item"><div class="subrow"><b style="font-size:15px">${i===0&&it.avgFr<1?'<span class="pill" style="margin-right:6px">Hardest</span>':''}${esc(it.x.title)}</b><span class="sm" style="white-space:nowrap;font-weight:700">${Math.round(it.right*100)}% right</span></div><div class="bar2"><i style="width:${it.avgFr*100}%"></i></div><span class="sm mute">${it.top?`Most picked wrong answer: <b style="color:var(--ink)">${esc(it.top[0])}</b> (${it.top[1]})`:'No wrong answers picked'}${it.x.partial?' · partial credit on':''}</span></div>`).join('')}</div>`;
+ <div class="card"><b>Question analysis</b><p class="sm mute" style="margin:2px 0 6px">Hardest questions first.</p>${items.map((it,i)=>`<div class="item"><div class="subrow"><b style="font-size:15px">${i===0&&it.avgFr<1?'<span class="pill" style="margin-right:6px">Hardest</span>':''}${esc(qn(it.x,f))}</b><span class="sm" style="white-space:nowrap;font-weight:700">${Math.round(it.right*100)}% right</span></div><div class="bar2"><i style="width:${it.avgFr*100}%"></i></div><span class="sm mute">${it.top?`Most picked wrong answer: <b style="color:var(--ink)">${esc(it.top[0])}</b> (${it.top[1]})`:'No wrong answers picked'}${it.x.partial?' · partial credit on':''}</span></div>`).join('')}</div>`;
 }
 function vPresent(f){
  const gs=f.responses.map(r=>grade(f,r.a));const items=itemStats(f,keyedQs(f),gs);
  if(!items.length)return `<div class="pres"><div class="ph2"><button class="ib" data-act="presx" aria-label="Close">${ic('x')}</button></div><main><h2>No graded questions yet.</h2></main></div>`;
  V.pi=Math.max(0,Math.min(V.pi,items.length-1));const it=items[V.pi],x=it.x,want=x.key.map(i=>x.opts[i]);
  return `<div class="pres" role="dialog" aria-label="Present results"><div class="ph2"><button class="ib" data-act="presx" aria-label="Close presentation">${ic('x')}</button><b style="flex:1">${esc(f.title)}</b><span class="sm" style="opacity:.8">Question ${V.pi+1} of ${items.length} · hardest first</span></div>
- <main><p style="margin:0 0 8px;opacity:.8;font-weight:700">${plural(it.n,'answer')}${x.type==='cb'?' · more than one choice allowed':''}</p><h2>${esc(x.title)}</h2>
+ <main><p style="margin:0 0 8px;opacity:.8;font-weight:700">${plural(it.n,'answer')}${x.type==='cb'?' · more than one choice allowed':''}</p><h2>${esc(qn(x,f))}</h2>
  ${x.opts.map(o=>{const c=it.cnt[o]||0,pc=Math.round(c/it.n*100),ok=V.reveal&&want.includes(o);return `<div class="prow ${ok?'ok':''}"><span class="pl">${ok?ic('check'):''}${esc(o)}</span><span class="pv2">${pc}%</span><span class="pb"><i style="width:${pc}%"></i></span></div>`}).join('')}
  ${V.reveal?`<p style="margin:10px 0 0;font-size:18px;font-weight:700">${Math.round(it.right*100)}% got this right.</p>`:''}</main>
  <div class="pf"><button class="btn ghost" data-act="presnav" data-d="-1" ${V.pi?'':'disabled style="opacity:.4"'}>${ic('back')} Previous</button><button class="btn" data-act="reveal">${V.reveal?'Hide answer':'Show answer'}</button><button class="btn ghost" data-act="presnav" data-d="1" ${V.pi<items.length-1?'':'disabled style="opacity:.4"'}>Next <span style="display:inline-flex;transform:scaleX(-1)">${ic('back')}</span></button></div></div>`;
@@ -850,12 +867,12 @@ function vInsights(f){
  <p class="mute sm">"Times opened" counts each preview and each kiosk turn.</p>`;
 }
 function csvText(f){const qs=f.qs.filter(z=>z.type!=='section');const cell=v=>{if(isImg(v))v='[photo]';if(v===true)v='Agreed';return '"'+String(Array.isArray(v)?v.join('; '):v??'').replace(/"/g,'""')+'"'};
- return [['Timestamp',...(CL(f)?['Name']:[]),...(f.langs.length>1?['Language']:[]),...(f.set.quiz?['Score']:[]),...qs.map(z=>z.title)].map(cell).join(','),...f.responses.map(r=>[new Date(r.t).toLocaleString(),...(CL(f)?[r.student||'']:[]),...(f.langs.length>1?[LANGS[r.lang||'en'][0]]:[]),...(f.set.quiz?[(g=>g.total?g.score+'/'+g.total:'')(grade(f,r.a))]:[]),...qs.map(z=>r.a[z.id])].map(cell).join(','))].join('\n')}
+ return [['Timestamp',...(CL(f)?['Name']:[]),...(f.langs.length>1?['Language']:[]),...(f.set.quiz?['Score']:[]),...qs.map(z=>qn(z,f))].map(cell).join(','),...f.responses.map(r=>[new Date(r.t).toLocaleString(),...(CL(f)?[r.student||'']:[]),...(f.langs.length>1?[LANGS[r.lang||'en'][0]]:[]),...(f.set.quiz?[(g=>g.total?g.score+'/'+g.total:'')(grade(f,r.a))]:[]),...qs.map(z=>r.a[z.id])].map(cell).join(','))].join('\n')}
 function reportText(f){const Lr=[f.title,'Report made '+new Date().toLocaleString(),plural(f.responses.length,'response'),''];
  if(f.set.quiz&&f.responses.length){const gs=f.responses.map(r=>grade(f,r.a));const tot=gs[0].total;if(tot){Lr.push('QUIZ',`Average score: ${fmt(gs.reduce((a,g)=>a+g.score,0)/gs.length)} / ${tot}`,`Full marks: ${gs.filter(g=>g.score===tot).length}`,'','Hardest questions first:');
-  itemStats(f,keyedQs(f),gs).forEach((it,i)=>Lr.push(`${i+1}. ${it.x.title} — ${Math.round(it.right*100)}% right${it.top?`; most picked wrong answer: ${it.top[0]} (${it.top[1]})`:''}`));Lr.push('')}}
+  itemStats(f,keyedQs(f),gs).forEach((it,i)=>Lr.push(`${i+1}. ${qn(it.x,f)} — ${Math.round(it.right*100)}% right${it.top?`; most picked wrong answer: ${it.top[0]} (${it.top[1]})`:''}`));Lr.push('')}}
  const cl=CL(f);if(cl){const done=new Set(f.responses.filter(r=>r.student).map(r=>r.student));Lr.push(`${cl.name.toUpperCase()}: ${done.size} of ${cl.students.length} answered`,'Not yet: '+(cl.students.filter(s=>!done.has(s)).join(', ')||'none'),'')}
- Lr.push('QUESTIONS');f.qs.filter(x=>x.type!=='section').forEach((x,i)=>{const ans=f.responses.map(r=>r.a[x.id]).filter(v=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length));Lr.push(`${i+1}. ${x.title} (${plural(ans.length,'answer')})`);
+ Lr.push('QUESTIONS');f.qs.filter(x=>x.type!=='section').forEach((x,i)=>{const ans=f.responses.map(r=>r.a[x.id]).filter(v=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length));Lr.push(`${i+1}. ${qn(x,f)} (${plural(ans.length,'answer')})`);
   if(['mc','cb','dd','yesno','imgchoice'].includes(x.type))x.opts.forEach(o=>Lr.push(`   ${o}: ${ans.filter(v=>Array.isArray(v)?v.includes(o):v===o).length}`));
   else if(x.type==='nps'&&ans.length){const pr=ans.filter(v=>v>=9).length,de=ans.filter(v=>v<=6).length;Lr.push(`   NPS: ${Math.round((pr-de)/ans.length*100)}`)}
   else if(['faces','scale','stars','number'].includes(x.type)){if(ans.length)Lr.push(`   Average: ${fmt(ans.reduce((s,v)=>s+ +v,0)/ans.length)}`)}
@@ -883,7 +900,7 @@ function vR(f){
  else{const i=Math.min(V.ri,n-1),r=f.responses[i],g=f.set.quiz?grade(f,r.a):null;
   body=`<div class="card subrow"><button class="ib" data-act="ri" data-d="-1" aria-label="Previous response" ${i?'':'disabled style="opacity:.3"'}>${ic('back')}</button><span style="text-align:center"><b>${i+1}</b> of ${n}${r.student?` · <b>${esc(r.student)}</b>`:''}<br><span class="mute sm">${new Date(r.t).toLocaleString()} · ${esc(r.dev||'')}${f.langs.length>1?' · '+LANGS[r.lang||'en'][0]:''}${r.demo?' · Demo':''}</span></span><button class="ib" data-act="ri" data-d="1" aria-label="Next response" ${i<n-1?'':'disabled style="opacity:.3"'} style="transform:scaleX(-1)">${ic('back')}</button></div>
   ${g&&g.total?`<div class="card subrow"><b>Score</b><span class="big" style="font-size:28px">${g.score}/${g.total}</span></div>`:''}${r.a._email?`<div class="card"><b>Email</b><div class="txt">${esc(r.a._email)}</div></div>`:''}
-  ${f.qs.filter(x=>x.type!=='section').map(x=>{const v=r.a[x.id];const none=v===undefined||v===''||(Array.isArray(v)&&!v.length);return `<div class="card">${g&&x.id in g.per?`<span style="float:right">${mark(g.per[x.id])}</span>`:''}<b>${esc(x.title)}</b><div class="txt">${none?'<span class="mute">No answer</span>':x.type==='faces'?`<span style="display:inline-flex;gap:8px;align-items:center">${face(v-1,'style="width:28px;height:28px"')}${FACE_L[v-1]}</span>`:x.type==='stars'?`<span style="color:#e6a417">${'★'.repeat(v)}</span> ${v} / 5`:x.type==='rank'?v.map((o,k)=>`${k+1}. ${esc(o)}`).join('<br>'):show(v)}</div></div>`}).join('')}
+  ${f.qs.filter(x=>x.type!=='section').map(x=>{const v=r.a[x.id];const none=v===undefined||v===''||(Array.isArray(v)&&!v.length);return `<div class="card">${g&&x.id in g.per?`<span style="float:right">${mark(g.per[x.id])}</span>`:''}<b>${esc(qn(x,f))}</b><div class="txt">${none?'<span class="mute">No answer</span>':x.type==='faces'?`<span style="display:inline-flex;gap:8px;align-items:center">${face(v-1,'style="width:28px;height:28px"')}${FACE_L[v-1]}</span>`:x.type==='stars'?`<span style="color:#e6a417">${'★'.repeat(v)}</span> ${v} / 5`:x.type==='rank'?v.map((o,k)=>`${k+1}. ${esc(o)}`).join('<br>'):show(v)}</div></div>`}).join('')}
   <button class="btn ghost wide" data-act="delr">${ic('trash')} Delete this response</button>`}
  return `<div class="tool"><button class="btn ghost" style="min-height:40px" data-act="export">${ic('share')} Export</button><span class="sp"></span><button class="ib" data-act="delall" aria-label="Delete all responses">${ic('trash')}</button></div>
  <div class="wrap">${demo?`<div class="banner"><span>Includes ${plural(demo,'demo response')} with made-up answers.</span><button data-act="cleardemoform">Remove demo</button></div>`:''}
@@ -911,7 +928,7 @@ function vS(f){
  <div class="srow"><div>Welcome picture<small>Background of the "Tap to start" screen in kiosk mode.</small></div>${f.brand.bg?`<img class="bthumb" src="${esc(f.brand.bg)}" alt="Current welcome picture"><button class="ib" data-act="rmbrand" data-k="bg" aria-label="Remove welcome picture">${ic('trash')}</button>`:''}<label class="btn ghost" style="cursor:pointer">${f.brand.bg?'Change':'Add'}<input type="file" accept="image/*" class="vh" data-brand="bg"></label></div>
  <div class="srow"><div>Use this branding on all forms<small>Copies the logo, picture and colour to every form.</small></div><button class="btn ghost" data-act="brandall">Apply</button></div></div>
  <div class="gl">Responses</div><div class="card" style="padding:4px 16px">${row('email','Collect email addresses','People must enter their email.')}${row('limit','Limit to 1 response','Outside kiosk mode, one response from this device.')}${row('edit','Allow response editing')}</div>
- <div class="gl">Presentation</div><div class="card" style="padding:4px 16px">${row('tts','Read questions aloud','Adds a "Read aloud" button to each question, in the chosen language. Helps young children and anyone who finds reading hard.')}${row('progress','Show progress bar')}${row('shuffle','Shuffle question order','Ignored when the form uses "Go to" branching.')}${row('shuffleOpts','Shuffle answer order','Each person sees the choices in a different order.')}
+ <div class="gl">Presentation</div><div class="card" style="padding:4px 16px">${row('tts','Read questions aloud','Adds a "Read aloud" button to each question, in the chosen language. Helps young children and anyone who finds reading hard.')}${row('progress','Show progress bar')}${row('shuffle','Shuffle question order','Ignored when the form uses "Skip to" branching.')}${row('shuffleOpts','Shuffle answer order','Each person sees the choices in a different order.')}
  <div class="srow"><div>Confirmation message<input id="confirm" class="field" value="${esc(f.set.confirm)}" aria-label="Confirmation message"></div></div>
  ${row('another','Show link to submit another response')}${row('summary','Show results summary','Outside kiosk mode, people can see the summary after submitting.')}</div>
  <div class="gl">Form</div><div class="card" style="padding:4px 16px"><div class="srow"><div>Colour</div><div style="display:flex;gap:6px;flex-wrap:wrap">${PAL.map(c=>`<button data-act="color" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${f.c===c}" style="width:34px;height:34px;border-radius:50%;background:${c};outline:${f.c===c?'3px solid var(--ink)':'0'};outline-offset:2px"></button>`).join('')}</div></div>
@@ -949,7 +966,8 @@ function applyA11y(){document.body.style.zoom=S.a11y.text===1?'':S.a11y.text;if(
 function netPill(){const n=$('#net');if(n)n.textContent=navigator.onLine?'Online · saved on device':'Offline · still working'}
 
 /* ---------- render ---------- */
-function render(){
+function render(){render0();updSaved()}
+function render0(){
  clearInterval(TL);const app=$('#app');
  if(V.view==='ob'){app.innerHTML=vOb();return}
  if(V.view==='home'){app.innerHTML=vHome();netPill();return}
@@ -971,15 +989,20 @@ document.addEventListener('click',e=>{
  case 'use':S.space=b.dataset.k;S.onboarded=true;if(fresh&&!S.forms.length)seed(S.space);fresh=false;save();go('home');break;
  case 'space':spaceSheet();break;
  case 'setspace':S.space=b.dataset.k;save();closeModal();render();toast('Space: '+T().name);break;
- case 'home':go('home');break;
+ case 'home':{const cf=F();if(V.view==='ed'&&dirty(cf)){modal(`<h2>Save your changes?</h2><p class="mute">"${esc(cf.title||'New Form')}" has changes that are not saved yet.</p><div style="display:grid;gap:10px;margin-top:14px"><button class="btn wide" data-act="lvsave">${ic('check')} Save</button><button class="btn ghost wide" data-act="lvdraft">${ic('file')} Save to Drafts</button><button class="btn wide" style="background:none;color:var(--red)" data-act="lvdiscard">Discard changes</button><button class="link" data-act="close">Keep editing</button></div>`);return}go('home');break}
+ case 'lvsave':commit(f,false);closeModal();go('home');toast('Form saved');break;
+ case 'lvdraft':commit(f,true);closeModal();go('home');toast('Saved to Drafts');break;
+ case 'lvdiscard':edRevert();save();closeModal();go('home');toast('Changes discarded');break;
+ case 'fsave':commit(f,false);hap('ok');toast('Form saved');break;
+ case 'fdraft':commit(f,true);hap('ok');toast('Saved to Drafts. Find it on the home screen');break;
  case 'newsheet':newSheet();break;
  case 'bg':case 'close':closeModal();pend=null;if(pend0){pend0();pend0=null}break;
  case 'yes':closeModal();pend0=null;pend&&pend();pend=null;break;
- case 'newblank':addForm(fromTpl({title:'New form',c:PAL[0],desc:'',qs:()=>[]}));setTimeout(()=>typePicker('end'),60);break;
+ case 'newblank':addForm(fromTpl({title:'New Form',c:PAL[0],desc:'',qs:()=>[]}));setTimeout(()=>typePicker('end'),60);break;
  case 'usetpl':addForm(fromTpl(TPL[+b.dataset.i],false,S.classes[0]?.id));break;
  case 'chip':$('#aiText').value=b.dataset.s;break;
  case 'draft':{const t=$('#aiText').value.trim();if(!t){toast('Describe your form first');return}addForm(draft(t));break}
- case 'open':V.fid=b.dataset.id;go('ed',{tab:'q',rtab:'sum',focus:null,pvDone:false,ri:0,student:null,elang:'en',rlang:'en'});break;
+ case 'open':V.fid=b.dataset.id;{const of=S.forms.find(z=>z.id===V.fid);if(of)edOpen(of,false)}go('ed',{tab:'q',rtab:'sum',focus:null,pvDone:false,ri:0,student:null,elang:'en',rlang:'en'});break;
  case 'tab':closeModal();if(b.dataset.t==='pv'&&V.tab!=='pv'){f.views++;save()}go('ed',{tab:b.dataset.t,pvDone:false,student:null});break;
  case 'elang':V.elang=b.dataset.l;render();break;
  case 'rlang':V.rlang=b.dataset.l;try{speechSynthesis.cancel()}catch(_){}render();break;
@@ -990,9 +1013,9 @@ document.addEventListener('click',e=>{
  case 'addtype':{hap('tap');const nq=newQ(b.dataset.t);const fi=F();let i=fi.qs.length;if(b.dataset.at!=='end'&&V.focus){const j=fi.qs.findIndex(z=>z.id===V.focus);if(j>=0)i=j+1}fi.qs.splice(i,0,nq);V.focus=nq.id;save();closeModal();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},40);toast(TYPES[nq.type]+' added');break}
  case 'addq':{const nq=q('mc','',['Answer 1','Answer 2']);const i=V.focus?f.qs.findIndex(z=>z.id===V.focus)+1:f.qs.length;f.qs.splice(i||f.qs.length,0,nq);V.focus=nq.id;save();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},30);break}
  case 'addtxt':case 'addsec':{const nq={id:uid(),type:'section',title:act==='addsec'?'New section':'Heading',desc:''};f.qs.push(nq);V.focus=nq.id;save();render();setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
- case 'sugq':{const ideas=f.set.quiz?[q('mc','Which answer is correct?',['Answer A','Answer B','Answer C','Answer D']),q('yesno','True or false: (write a statement)'),q('cb','Select all that apply.',['Answer A','Answer B','Answer C','Answer D'],false,{partial:true}),q('faces','How confident do you feel about this topic?')]
+ case 'sugq':{closeModal();const ideas=f.set.quiz?[q('mc','Which answer is correct?',['Answer A','Answer B','Answer C','Answer D']),q('yesno','True or false: (write a statement)'),q('cb','Select all that apply.',['Answer A','Answer B','Answer C','Answer D'],false,{partial:true}),q('faces','How confident do you feel about this topic?')]
   :[q('faces','How was your experience today?'),q('nps','How likely are you to recommend us to a friend?'),q('stars','How would you rate us?'),q('yesno','Would you come again?'),q('email','What is your email address?'),q('para','Is there anything else you would like to share?')];
-  const used=new Set(f.qs.map(z=>z.title));const nq=ideas.find(z=>!used.has(z.title))||ideas[0];f.qs.push(nq);V.focus=nq.id;save();render();toast('Idea added. Edit it to fit your form');setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
+  const used=new Set(f.qs.map(z=>z.title));const nq=ideas.find(z=>!used.has(z.title))||ideas[0];f.qs.push(nq);V.focus=nq.id;save();render();toast('Ready-made question added. Edit it to fit your form');setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
  case 'addopt':x.opts.push('Answer '+(x.opts.length+1));save();render();setTimeout(()=>{const ins=document.querySelectorAll(`[data-q="${x.id}"] [data-o]`);const el=ins[ins.length-1];el&&(el.focus(),el.select())},20);break;
  case 'delopt':if(x.opts.length>1){const j=+b.dataset.j;const gone=x.opts[j];x.opts.splice(j,1);if(x.imgs)x.imgs.splice(j,1);if(x.key)x.key=x.key.filter(k=>k!==j).map(k=>k>j?k-1:k);if(x.jump)delete x.jump[gone];Object.values(x.tr||{}).forEach(t=>{if(t.opts)t.opts.splice(j,1)});save();render()}else toast('A question needs at least one option');break;
  case 'key':{const j=+b.dataset.j;let k=x.key||[];if(x.type==='cb')k=k.includes(j)?k.filter(z=>z!==j):[...k,j];else k=k[0]===j?[]:[j];x.key=k;save();render();break}
@@ -1006,7 +1029,8 @@ document.addEventListener('click',e=>{
  case 'again':V.pvDone=false;f.views++;save();render();break;
  case 'pickname':V.student=b.dataset.n||'';render();window.scrollTo(0,0);break;
  case 'notme':V.student=null;render();break;
- case 'kiosk':if(!f.qs.some(z=>z.type!=='section')){toast('Add a question first');return}pinSetter('kiosk');break;
+ case 'kiosk':if(!f.qs.some(z=>z.type!=='section')){toast('Add a question first');return}if(dirty(f)||f.draft){modal(`<h2>Save this form first</h2><p class="mute">Kiosk mode uses the saved form. ${f.draft&&!dirty(f)?'This form is in Drafts.':'Some changes are not saved yet.'}</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1" data-act="kgsave">Save and continue</button></div>`);return}pinSetter('kiosk');break;
+ case 'kgsave':commit(f,false);closeModal();pinSetter('kiosk');break;
  case 'setpin':pinSetter(b.dataset.after||'');break;
  case 'kstart':closeModal();startKiosk(f);break;
  case 'savepin':{const p=$('#kpin').value.trim(),p2=$('#kpin2').value.trim();if(!/^\d{4}$/.test(p)){hap('err');toast('Enter exactly 4 digits');return}if(weakPin(p)){hap('err');toast('That PIN is too easy to guess. Try another');return}if(p!==p2){hap('err');toast('The two PINs do not match');$('#kpin2').value='';$('#kpin2').focus();return}f.set.pin=p;save();closeModal();hap('ok');
@@ -1034,13 +1058,13 @@ document.addEventListener('click',e=>{
  case 'exfile':{const nm=fslug(f.title)+'-'+ymd(new Date());if(b.dataset.t==='csv')saveFile(nm+'.csv','\ufeff'+csvText(f),'text/csv');else savePdf(nm+'.pdf',reportHtml(f));break}
  case 'extab':V.ex=b.dataset.t;V.exOpen=1;exportSheet(f);break;
  case 'excopy':copy($('#exTxt').value,'Copied');break;
- case 'copyq':copy([f.title,f.desc,'',...f.qs.filter(z=>z.type!=='section').map((z,i)=>`${i+1}. ${z.title}${z.req?' *':''}${OPTED.includes(z.type)?'\n'+z.opts.map(o=>'   - '+o).join('\n'):''}`)].join('\n'),'Questions copied');break;
+ case 'copyq':copy([f.title,f.desc,'',...f.qs.filter(z=>z.type!=='section').map((z,i)=>`${i+1}. ${qn(z,f)}${z.req?' *':''}${OPTED.includes(z.type)?'\n'+z.opts.map(o=>'   - '+o).join('\n'):''}`)].join('\n'),'Questions copied');break;
  case 'codecopy':copy(formCode(f),'Form code copied');break;
  case 'color':f.c=b.dataset.c;save();render();break;
  case 'rmlang':{const l=b.dataset.l;f.langs=f.langs.filter(z=>z!==l);save();render();toast(LANGS[l][0]+' removed. Translations are kept if you add it again');break}
  case 'rmbrand':delete f.brand[b.dataset.k];save();render();break;
  case 'brandall':confirmBox('Use this branding on all forms?','Apply',()=>{S.forms.forEach(z=>{z.brand={...f.brand};z.c=f.c});save();render();toast('Branding applied to all forms')},'Every form gets this logo, welcome picture and colour.');break;
- case 'dupform':{const c=JSON.parse(JSON.stringify(f));c.id=uid();c.title='Copy of '+f.title;c.responses=[];c.views=0;c.created=Date.now();c.demo=false;S.forms.push(c);save();V.fid=c.id;go('ed',{tab:'q'});toast('Form duplicated');break}
+ case 'dupform':{if(dirty(f)){toast('Save or discard your changes first');return}const c=JSON.parse(JSON.stringify(f));c.id=uid();c.title='Copy of '+f.title;c.responses=[];c.views=0;c.created=Date.now();c.demo=false;c.draft=true;S.forms.push(c);edOpen(c,true);save();V.fid=c.id;go('ed',{tab:'q'});toast('Form duplicated');break}
  case 'delform':confirmBox('Delete this form?','Delete form',()=>{S.forms=S.forms.filter(z=>z.id!==f.id);save();go('home');toast('Form deleted')});break;
  case 'opencls':V.cid=b.dataset.id;go('class');break;
  case 'bookcsv':{const c=S.classes.find(z=>z.id===b.dataset.id);saveFile(fslug(c.name)+'-gradebook-'+ymd(new Date())+'.csv','\ufeff'+bookCsv(c),'text/csv');break}
@@ -1067,7 +1091,7 @@ document.addEventListener('input',e=>{
  const t=e.target;if(t.id==='kpin'||t.id==='kpin2'){t.value=t.value.replace(/\D/g,'').slice(0,4);return}
  if(t.dataset.psearch){const v=t.value.trim().toLowerCase();document.querySelectorAll('.who button').forEach(btn=>btn.hidden=v&&!btn.dataset.name.includes(v));return}
  const f=F();if(!f)return;
- if(t.dataset.ff){f[t.dataset.ff]=t.value;save();if(t.dataset.ff==='title'){const h=$('.bar h1');if(h)h.textContent=t.value||'New form'}return}
+ if(t.dataset.ff){f[t.dataset.ff]=t.value;save();if(t.dataset.ff==='title'){const h=$('.bar h1');if(h)h.textContent=t.value||'New Form'}return}
  if(t.dataset.ftr){const l=V.elang;f.tr[l]=f.tr[l]||{};f.tr[l][t.dataset.ftr]=t.value;save();return}
  if(t.id==='confirm'){f.set.confirm=t.value;save();return}
  if(t.closest('#pvform')){prog();return}
@@ -1085,8 +1109,8 @@ document.addEventListener('change',e=>{
  if(t.dataset.retention){const old=S.retention;S.retention=+t.value;const n=purgeOld(true);if(n){confirmBox(`Delete ${plural(n,'response')} now?`,'Delete',()=>{purgeOld();save();render();toast('Old named answers deleted')},'They are older than the period you chose.');pend0=()=>{S.retention=old;render()}}else{save();toast('Saved')}return}
  const f=F();if(!f)return;
  if(t.dataset.set){const k=t.dataset.set;if(k==='accepting')f.accepting=t.checked;else f.set[k]=t.checked;
-  if(k==='lockResults'&&t.checked&&!f.set.pin){save();pinSetter('');return}save();toast('Saved');if(['quiz','lockResults'].includes(k))render();return}
- if(t.dataset.setsel){const k=t.dataset.setsel;if(k==='cls')f.cls=t.value||null;else f.set[k]=+t.value;save();toast('Saved');render();return}
+  if(k==='lockResults'&&t.checked&&!f.set.pin){save();pinSetter('');return}save();if(k==='accepting')toast('Saved');if(['quiz','lockResults'].includes(k))render();return}
+ if(t.dataset.setsel){const k=t.dataset.setsel;if(k==='cls')f.cls=t.value||null;else f.set[k]=+t.value;save();render();return}
  if(t.dataset.addlang){const l=t.value;if(l&&!f.langs.includes(l)){f.langs.push(l);save();render();toast(LANGS[l][0]+' added. Translate your questions in Build')}return}
  if(t.dataset.brand){const fl=t.files[0];if(!fl)return;const k=t.dataset.brand;readImg(fl,k==='logo'?400:1280,k==='logo'?.85:.72).then(d=>{f.brand[k]=d;save();render();toast(k==='logo'?'Logo added':'Welcome picture added')}).catch(()=>toast('That image could not be opened'));return}
  if(t.dataset.oimg!==undefined){const fl=t.files[0];if(!fl)return;const qe=t.closest('[data-q]');const x=f.qs.find(z=>z.id===qe.dataset.q);readImg(fl,480,.75).then(d=>{x.imgs=x.imgs||[];x.imgs[+t.dataset.oimg]=d;save();render()}).catch(()=>toast('That image could not be opened'));return}

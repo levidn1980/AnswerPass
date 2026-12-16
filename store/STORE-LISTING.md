@@ -39,7 +39,7 @@ FEEDBACK, CHECK-IN AND VOTES
 • Star ratings and 0–10 recommend scores with an automatic NPS
 • Guest lists with name search for event check-in
 • Ranking, picture choice, yes/no, photo, consent and 13 more question types
-• "Go to" branching: unhappy answers can lead to "What went wrong?"
+• "Skip to" branching: unhappy answers can lead to "What went wrong?"
 
 EVERY LANGUAGE AT THE TABLE
 • People choose English, Tiếng Việt, Español, Français, Deutsch, 中文, 日本語 or 한국어 before they start
@@ -59,6 +59,8 @@ YOURS, AND PRIVATE
 • Large text, high contrast and gentle haptic feedback
 • Your logo and a welcome picture on the start screen
 
+Build at your own pace: tap Save when a form is ready, or keep unfinished forms in Drafts.
+
 Spaces for classrooms, shops and front desks, events, teams and families give you templates to start in seconds.
 
 ## What's New (version 1.0)
@@ -68,6 +70,7 @@ First release of AnswerPass.
 ## App Review notes (paste into "Notes" for the reviewer)
 
 AnswerPass works fully offline and needs no sign-in.
+Forms are saved only when you tap Save (bottom bar). "Drafts" (top right of the Build tab) keeps an unfinished form; drafts are listed at the top of the home screen. Leaving a form with unsaved changes asks whether to save, save to Drafts or discard.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
 To leave kiosk mode: press and hold the dark top bar for 2 seconds, then enter 2468.
 To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF report". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
