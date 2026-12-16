@@ -359,6 +359,9 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .exb{margin:0;text-align:start;display:block;border-width:1.5px}.exb svg{color:var(--accInk);width:28px;height:28px;margin-bottom:6px}.exb b{display:block;font-size:17px}.exb span{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
 .exb:hover,.exb:focus-visible{border-color:var(--acc)}
 .exmore{margin-top:14px}.exmore summary{cursor:pointer;font-weight:700;color:var(--accInk);min-height:44px;display:flex;align-items:center}
+.tsearch{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;background:var(--bg);min-height:50px}.tsearch:focus-within{border-color:var(--acc)}.tsearch svg{color:var(--mute)}.tsearch input{flex:1;border:0;background:none;outline:none;font-size:16px;min-height:48px}
+.tour{text-align:center}.tour .subrow{text-align:start}.tico{width:72px;height:72px;border-radius:22px;background:var(--acc2);color:var(--accInk);display:grid;place-items:center;margin:14px auto 12px}.tico svg{width:36px;height:36px}.tour h2{font-size:24px;margin:0 0 6px}
+.tdots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--acc);width:22px;border-radius:9px}
 .tgroup{margin:14px 0 6px;font-size:14px;font-weight:800;color:var(--mute)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .tgrid button{text-align:start;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:64px}
@@ -398,12 +401,12 @@ zh:{start:'轻触开始',submit:'提交',clear:'清除',req:'必填',reqq:'此�
 ja:{start:'タップして開始',submit:'送信',clear:'クリア',req:'必須',reqq:'この質問は必須です',bad:'回答を確認してください',your:'回答を入力',choose:'選択',photo:'写真を撮る・選ぶ',remove:'削除',thanks:'ありがとうございました',next:'次の方へ',nextIn:'{n} 秒後に次の方へ',pick:'自分の名前をタップしてください。',search:'名前を検索',answering:'回答者',notyou:'別の方ですか？',faces:['とても不満','不満','普通','満足','とても満足'],tapface:'顔をタップして評価を送信します。',still:'まだいらっしゃいますか？',stillsub:'この回答は {n} 秒後に消去されます。',keep:'続ける',timeup:'時間切れです。回答を送信しました。',points:'点',correct:'正解：',done:'回答を記録しました。',yes:'はい',no:'いいえ',agree:'同意します',listen:'読み上げ',up:'上へ',down:'下へ',notlikely:'まったく思わない',vlikely:'とてもそう思う',fixreq:'必須の質問に回答してください'},
 ko:{start:'탭하여 시작',submit:'제출',clear:'지우기',req:'필수',reqq:'필수 질문입니다',bad:'답변을 확인해 주세요',your:'답변 입력',choose:'선택',photo:'사진 촬영 또는 선택',remove:'삭제',thanks:'감사합니다',next:'다음 분',nextIn:'{n}초 후 다음 분',pick:'이름을 탭하여 시작하세요.',search:'이름 검색',answering:'응답자',notyou:'본인이 아닌가요?',faces:['매우 불만족','불만족','보통','만족','매우 만족'],tapface:'얼굴을 탭하면 평가가 전송됩니다.',still:'아직 계신가요?',stillsub:'{n}초 후 이 답변이 지워집니다.',keep:'계속하기',timeup:'시간이 끝났습니다. 답변이 제출되었습니다.',points:'점',correct:'정답:',done:'답변이 기록되었습니다.',yes:'예',no:'아니요',agree:'동의합니다',listen:'소리 내어 읽기',up:'위로',down:'아래로',notlikely:'전혀 아니다',vlikely:'매우 그렇다',fixreq:'필수 질문에 답해 주세요'}};
 const SPACES={
- cls:{name:'Classroom',icon:'school',d:'Quizzes and exit tickets on a shared iPad',list:'Class',lists:'Classes',people:'Students',p:'student',newl:'New class',ph:'e.g. Class 5A'},
+ cls:{name:'Classroom',icon:'school',d:'Quizzes and exit tickets for the whole class',list:'Class',lists:'Classes',people:'Students',p:'student',newl:'New class',ph:'e.g. Class 5A'},
  shop:{name:'Shop or front desk',icon:'shop',d:'Customer ratings and visitor check-in',list:'Staff list',lists:'Staff lists',people:'Staff',p:'staff member',newl:'New staff list',ph:'e.g. Morning shift'},
  evt:{name:'Events',icon:'event',d:'Guest check-in and session feedback',list:'Guest list',lists:'Guest lists',people:'Guests',p:'guest',newl:'New guest list',ph:'e.g. Spring workshop'},
  team:{name:'Teams at work',icon:'users',d:'Pulse checks and meeting feedback',list:'Team',lists:'Teams',people:'Members',p:'member',newl:'New team',ph:'e.g. Design team'},
  home:{name:'Family and friends',icon:'home',d:'Votes, check-ins and games at home',list:'Group',lists:'Groups',people:'People',p:'person',newl:'New group',ph:'e.g. Our family'}};
-const I={short:'<path d="M4 15h16M4 9h9"/>',para:'<path d="M4 6h16M4 10h16M4 14h16M4 18h10"/>',radio:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',checks:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/>',list:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 11l3 3 3-3"/>',yesno:'<path d="M3 12l3.5 3.5L13 8"/><path d="M15 9l6 6M21 9l-6 6"/>',rank:'<path d="M10 6h11M10 12h11M10 18h11M4 4v4M3 14h3l-3 4h3"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',gauge:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/>',scale:'<path d="M3 12h18"/><circle cx="9" cy="12" r="3" fill="currentColor"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',agree:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',caret:'<path d="M6 9l6 6 6-6"/>',save:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
+const I={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',short:'<path d="M4 15h16M4 9h9"/>',para:'<path d="M4 6h16M4 10h16M4 14h16M4 18h10"/>',radio:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',checks:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/>',list:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 11l3 3 3-3"/>',yesno:'<path d="M3 12l3.5 3.5L13 8"/><path d="M15 9l6 6M21 9l-6 6"/>',rank:'<path d="M10 6h11M10 12h11M10 18h11M4 4v4M3 14h3l-3 4h3"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',gauge:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/>',scale:'<path d="M3 12h18"/><circle cx="9" cy="12" r="3" fill="currentColor"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',agree:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',caret:'<path d="M6 9l6 6 6-6"/>',save:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
 back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',
 trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',down:'<path d="M12 5v14M19 12l-7 7-7-7"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',
 text:'<path d="M4 7V5h16v2M9 19h6M12 5v14"/>',check:'<path d="M20 6L9 17l-5-5"/>',eye:'<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -500,7 +503,10 @@ let fresh=false;
 if(!S||!Array.isArray(S.forms)){S={v:3,onboarded:false,space:'cls',forms:[],classes:[],a11y:{text:1,contrast:false},retention:0};fresh=true}
 else if(!S.v){S.forms=S.forms.filter(f=>!(f.sample&&!(f.responses||[]).some(r=>r.mine)));S.forms.forEach(f=>{delete f.sample});Object.assign(S,{classes:[],a11y:{text:1,contrast:false}});seed('cls')}
 S.v=3;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text:1,contrast:false};S.retention=S.retention||0;
-S.forms.forEach(f=>{if(f.title==='Untitled form'||f.title==='New form')f.title='New Form';f.set={...SET0,...(f.set||{})};f.qs=f.qs||[];f.qs.forEach(x=>{if(x.title==='Untitled question'||x.title==='Question')x.title='';if(x.type==='sig')x.type='short';if(x.type==='yesno')x.opts=['Yes','No']});f.responses=f.responses||[];f.langs=f.langs&&f.langs.length?f.langs:['en'];f.tr=f.tr||{};f.brand=f.brand||{}});
+S.forms.forEach(f=>{const OPT=/^Option (\d+)$/,ren=o=>typeof o==='string'&&OPT.test(o)?o.replace('Option','Answer'):o;
+ (f.qs||[]).forEach(x=>{if(!Array.isArray(x.opts)||!x.opts.some(o=>OPT.test(o))||x.opts.some(o=>/^Answer \d+$/.test(o)))return;x.opts=x.opts.map(ren);if(x.jump){const j={};for(const k in x.jump)j[ren(k)]=x.jump[k];x.jump=j}
+  (f.responses||[]).forEach(r=>{const v=r.a&&r.a[x.id];if(v===undefined)return;r.a[x.id]=Array.isArray(v)?v.map(ren):ren(v)})});
+ if(f.title==='Untitled form'||f.title==='New form')f.title='New Form';f.set={...SET0,...(f.set||{})};f.qs=f.qs||[];f.qs.forEach(x=>{if(x.title==='Untitled question'||x.title==='Question')x.title='';if(x.type==='sig')x.type='short';if(x.type==='yesno')x.opts=['Yes','No']});f.responses=f.responses||[];f.langs=f.langs&&f.langs.length?f.langs:['en'];f.tr=f.tr||{};f.brand=f.brand||{}});
 function purgeOld(dry){if(!S.retention)return 0;const cut=Date.now()-S.retention*864e5;let n=0;S.forms.forEach(f=>{const keep=f.responses.filter(r=>!(r.student&&r.t<cut));n+=f.responses.length-keep.length;if(!dry)f.responses=keep});return n}
 purgeOld();
 window.S0=S;
@@ -557,6 +563,9 @@ function vOb(){
 }
 
 /* ---------- home ---------- */
+function tplFilter(v){const w=String(v||'').toLowerCase().trim().split(/\s+/).filter(Boolean);let any=0;
+ document.querySelectorAll('.tcat').forEach(sec=>{let n=0;sec.querySelectorAll('[data-act=usetpl]').forEach(btn=>{const t=TPL[+btn.dataset.i];const hay=(t.title+' '+t.key+' '+CATS[t.cat]+' '+(t.quiz?'quiz test':'')).toLowerCase().replace(/-/g,' ');const ok=!w.length||w.every(x=>hay.includes(x.replace(/-/g,' ').replace(/s$/,'')));btn.hidden=!ok;if(ok)n++});sec.hidden=!n;any+=n});
+ const no=$('#tplnone');if(no)no.hidden=!!any}
 function tplCard(t,i){return `<button class="card tp" style="--c:${t.c}" data-act="usetpl" data-i="${i}"><div class="th"><span>${esc(t.title)}</span></div><div class="tn">${esc(t.title)}</div></button>`}
 const fcard=f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New Form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CL(f)?' · '+esc(CL(f).name):''}</span></span><span class="pills">${f.draft?'<span class="pill draft">Draft</span>':''}<span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`;
 function vHome(){
@@ -583,24 +592,32 @@ function vHome(){
  <div class="seg" role="radiogroup" aria-label="Text size">${[[1,'Default'],[1.15,'Large'],[1.3,'Extra large']].map(([v,l])=>`<button role="radio" aria-checked="${S.a11y.text===v}" class="${S.a11y.text===v?'on':''}" data-act="textsize" data-v="${v}">${l}</button>`).join('')}</div>
  <label class="srow"><div>High contrast<small>Darker text and stronger borders.</small></div><input type="checkbox" class="sw" data-a11y="contrast" ${S.a11y.contrast?'checked':''}></label>
  <label class="srow"><div>Haptics<small>Gentle taps when people choose an answer, submit, or type a wrong PIN. iPhone and iPad.</small></div><input type="checkbox" class="sw" data-hap="1" ${S.a11y.hap!==false?'checked':''}></label></div>
+ <p style="text-align:center;margin:4px 0 0"><button class="link" data-act="tourshow">How AnswerPass works (3 steps)</button></p>
  <div class="sec"><h3>Offline &amp; backup</h3></div>
  <div class="card"><p style="margin:0 0 4px">Everything is saved on this device, so AnswerPass keeps working without internet, kiosk mode included.</p><p class="sm mute" style="margin:0 0 12px">Using ${Math.max(1,Math.round(JSON.stringify(S).length/1024))} KB of storage.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="backupfile">${ic('save')} Save backup file</button><button class="btn ghost" data-act="backup">${ic('copy')} Copy backup</button><button class="btn ghost" data-act="restore">${ic('file')} Restore backup</button><button class="btn ghost" data-act="import">Import a form</button></div></div>
  </div>
- <button class="btn fab" data-act="newsheet">${ic('spark')} Create a form</button>`;
+ <button class="btn fab" data-act="newsheet">${ic('plus')} Create a form</button>`;
 }
 function spaceSheet(){modal(`<h2>Choose a space</h2><p class="mute sm">Changes the templates you see first and the words used for lists. Your forms stay the same.</p><div class="obgrid" style="margin-top:10px">${Object.entries(SPACES).map(([k,s])=>`<button class="card use" style="${S.space===k?'border-color:var(--acc);border-width:2px':''}" data-act="setspace" data-k="${k}" aria-pressed="${S.space===k}"><span class="ui">${ic(s.icon)}</span><span><b>${s.name}</b><span class="mute sm">${s.d}</span></span></button>`).join('')}</div>`)}
 
 /* ---------- new form sheet ---------- */
+const TOUR=[['plus','Make a form','Tap <b>Create a form</b>. Start blank, or pick a template and change it.'],
+ ['check','Tap Save','Nothing is kept until you tap <b>Save</b>. Not finished yet? Tap <b>Drafts</b> and come back later.'],
+ ['kiosk','Pass the iPad','On <b>Collect</b>, start kiosk mode. People answer one by one. To leave, hold the top bar and enter your PIN.']];
+function tour(i){i=i||0;V.tourI=i;if(!S.tourDone){S.tourDone=1;save()}const [icn,h,p]=TOUR[i];
+ modal(`<div class="tour"><div class="subrow"><span class="sm mute" style="font-weight:700">Step ${i+1} of ${TOUR.length}</span><button class="link" data-act="close">Skip</button></div>
+ <div class="tico">${ic(icn)}</div><h2>${h}</h2><p class="mute" style="margin:0 0 18px">${p}</p>
+ <div class="tdots" aria-hidden="true">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+ <div style="display:flex;gap:10px">${i?'<button class="btn ghost" style="flex:1" data-act="tourb">Back</button>':''}<button class="btn" style="flex:2" data-act="${i<TOUR.length-1?'tourn':'close'}">${i<TOUR.length-1?'Next':'Get started'}</button></div></div>`)}
 function newSheet(){
  const order=[S.space,...Object.keys(CATS).filter(k=>k!==S.space)];
  modal(`<div class="subrow"><h2>New form</h2><button class="link" data-act="close">Cancel</button></div>
- <div class="ai" style="margin-top:10px"><textarea id="aiText" rows="2" placeholder="Describe it, e.g. guest check-in for my workshop" aria-label="Describe your form"></textarea><button class="ib" style="color:var(--accInk)" data-act="draft" aria-label="Draft form">${ic('spark')}</button></div>
- <div class="chips">${['Fractions quiz','Customer rating','Guest check-in','Movie night vote'].map(s=>`<button class="chip" data-act="chip" data-s="${s}">${s}</button>`).join('')}</div>
- <p class="mute sm" style="margin:4px 2px 0">Quick draft matches your words to the closest starting point. You can edit everything after.</p>
+ <label class="tsearch" style="margin-top:10px">${ic('search')}<input id="tplq" type="search" data-tplq="1" placeholder="Search templates" aria-label="Search templates" autocomplete="off"></label>
+ <div class="chips">${['Quiz','Rating','Check-in','Vote','Feedback'].map(s=>`<button class="chip" data-act="chip" data-s="${s}">${s}</button>`).join('')}</div>
  <button class="card fi" style="margin-top:14px" data-act="newblank"><span class="plus">${ic('plus')}</span><span style="flex:1"><b>Blank form</b><span class="mute sm">Start from scratch</span></span></button>
  <button class="card fi" data-act="import"><span class="plus">${ic('copy')}</span><span style="flex:1"><b>Import a form code</b><span class="mute sm">Paste a code shared from another device</span></span></button>
- ${order.map(k=>`<h3 class="cat">${CATS[k]}</h3><div class="grid2">${TPL.map((x,i)=>x.cat===k?tplCard(x,i):'').join('')}</div>`).join('')}`);
+ ${order.map(k=>`<section class="tcat"><h3 class="cat">${CATS[k]}</h3><div class="grid2">${TPL.map((x,i)=>x.cat===k?tplCard(x,i):'').join('')}</div></section>`).join('')}<p class="mute" id="tplnone" hidden style="text-align:center;margin:18px 0">No templates match. Try another word, or start with a blank form.</p>`);
 }
 function draft(text){
  const w=text.toLowerCase().split(/\W+/).filter(x=>x.length>2);let best=null,score=0;
@@ -986,7 +1003,7 @@ document.addEventListener('click',e=>{
  const act=b.dataset.act;if(act==='bg'&&e.target!==b)return;
  const f=F();const qe=b.closest('[data-q]');const x=qe&&f?f.qs.find(z=>z.id===qe.dataset.q):null;
  switch(act){
- case 'use':S.space=b.dataset.k;S.onboarded=true;if(fresh&&!S.forms.length)seed(S.space);fresh=false;save();go('home');break;
+ case 'use':S.space=b.dataset.k;S.onboarded=true;if(fresh&&!S.forms.length)seed(S.space);fresh=false;save();go('home');if(!S.tourDone)setTimeout(()=>tour(0),250);break;
  case 'space':spaceSheet();break;
  case 'setspace':S.space=b.dataset.k;save();closeModal();render();toast('Space: '+T().name);break;
  case 'home':{const cf=F();if(V.view==='ed'&&dirty(cf)){modal(`<h2>Save your changes?</h2><p class="mute">"${esc(cf.title||'New Form')}" has changes that are not saved yet.</p><div style="display:grid;gap:10px;margin-top:14px"><button class="btn wide" data-act="lvsave">${ic('check')} Save</button><button class="btn ghost wide" data-act="lvdraft">${ic('file')} Save to Drafts</button><button class="btn wide" style="background:none;color:var(--red)" data-act="lvdiscard">Discard changes</button><button class="link" data-act="close">Keep editing</button></div>`);return}go('home');break}
@@ -1000,13 +1017,16 @@ document.addEventListener('click',e=>{
  case 'yes':closeModal();pend0=null;pend&&pend();pend=null;break;
  case 'newblank':addForm(fromTpl({title:'New Form',c:PAL[0],desc:'',qs:()=>[]}));setTimeout(()=>typePicker('end'),60);break;
  case 'usetpl':addForm(fromTpl(TPL[+b.dataset.i],false,S.classes[0]?.id));break;
- case 'chip':$('#aiText').value=b.dataset.s;break;
+ case 'chip':{const el=$('#tplq');el.value=b.dataset.s;tplFilter(el.value);break}
  case 'draft':{const t=$('#aiText').value.trim();if(!t){toast('Describe your form first');return}addForm(draft(t));break}
  case 'open':V.fid=b.dataset.id;{const of=S.forms.find(z=>z.id===V.fid);if(of)edOpen(of,false)}go('ed',{tab:'q',rtab:'sum',focus:null,pvDone:false,ri:0,student:null,elang:'en',rlang:'en'});break;
  case 'tab':closeModal();if(b.dataset.t==='pv'&&V.tab!=='pv'){f.views++;save()}go('ed',{tab:b.dataset.t,pvDone:false,student:null});break;
  case 'elang':V.elang=b.dataset.l;render();break;
  case 'rlang':V.rlang=b.dataset.l;try{speechSynthesis.cancel()}catch(_){}render();break;
  case 'theme':{const i=PAL.indexOf(f.c);f.c=PAL[(i+1)%PAL.length];save();render();break}
+ case 'tourn':tour((V.tourI||0)+1);break;
+ case 'tourb':tour(Math.max(0,(V.tourI||0)-1));break;
+ case 'tourshow':tour(0);break;
  case 'chtype':{const qe=b.closest('[data-q]');if(qe)typePicker('',qe.dataset.q);break}
  case 'settype':{const x=f.qs.find(z=>z.id===b.dataset.q);if(x&&x.type!==b.dataset.t){setType(x,b.dataset.t);save()}closeModal();render();hap('sel');toast('Changed to '+TYPES[b.dataset.t]);break}
  case 'addpick':typePicker(b.dataset.at||'');break;
@@ -1089,6 +1109,7 @@ function toastUndo(fn){const t=$('#toast');t.innerHTML='Question deleted · <but
 document.addEventListener('focusin',e=>{const qe=e.target.closest('.q[data-q]');if(qe&&V.focus!==qe.dataset.q){document.querySelectorAll('.q.focus').forEach(z=>z.classList.remove('focus'));qe.classList.add('focus');V.focus=qe.dataset.q}});
 document.addEventListener('input',e=>{
  const t=e.target;if(t.id==='kpin'||t.id==='kpin2'){t.value=t.value.replace(/\D/g,'').slice(0,4);return}
+ if(t.dataset.tplq){tplFilter(t.value);return}
  if(t.dataset.psearch){const v=t.value.trim().toLowerCase();document.querySelectorAll('.who button').forEach(btn=>btn.hidden=v&&!btn.dataset.name.includes(v));return}
  const f=F();if(!f)return;
  if(t.dataset.ff){f[t.dataset.ff]=t.value;save();if(t.dataset.ff==='title'){const h=$('.bar h1');if(h)h.textContent=t.value||'New Form'}return}
@@ -1137,7 +1158,7 @@ setInterval(()=>{const box=$('#idle');const active=V.view==='kiosk'&&!V.kwel&&!V
  if(el>=60){box.hidden=true;clearInterval(TL);try{speechSynthesis.cancel()}catch(_){}V.student=null;V.kwel=true;V.rlang=F()?.langs[0]||'en';render();window.scrollTo(0,0);return}
  if(el>=45){box.hidden=false;$('#idleT').textContent=L('still');$('#idleC').textContent=Ln('stillsub',Math.ceil(60-el));$('#idle [data-act=stillhere]').textContent=L('keep')}else box.hidden=true},1000);
 addEventListener('online',()=>{netPill();toast('Back online')});addEventListener('offline',()=>{netPill();toast('You are offline. AnswerPass keeps working')});
-applyA11y();save();render();
+applyA11y();save();render();if(S.onboarded&&!S.tourDone&&V.view==="home")setTimeout(()=>tour(0),400);
 }
 
 </script>

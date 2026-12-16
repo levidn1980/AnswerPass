@@ -70,6 +70,7 @@ First release of AnswerPass.
 ## App Review notes (paste into "Notes" for the reviewer)
 
 AnswerPass works fully offline and needs no sign-in.
+On first launch, a short 3-step guide explains the app (it can be opened again from the home screen: "How AnswerPass works"). New forms start from "Create a form", where templates can be searched.
 Forms are saved only when you tap Save (bottom bar). "Drafts" (top right of the Build tab) keeps an unfinished form; drafts are listed at the top of the home screen. Leaving a form with unsaved changes asks whether to save, save to Drafts or discard.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
 To leave kiosk mode: press and hold the dark top bar for 2 seconds, then enter 2468.
