@@ -619,9 +619,7 @@ function vQ(f){
  };
  return tool+`<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="Logo">`:''}<input data-ff="title" value="${esc(f.title)}" placeholder="Form title" aria-label="Form title"><textarea data-ff="desc" rows="2" placeholder="Form description" aria-label="Form description">${esc(f.desc)}</textarea></div>
  ${f.qs.some(x=>x.branch)&&f.set.shuffle?'<div class="banner"><span>Question shuffle is ignored because this form uses "Go to" branching.</span></div>':''}
- ${qs.map(card).join('')}${qs.length?'':'<p class="mute" style="text-align:center;margin:20px 0 8px">No questions yet. Add your first one.</p>'}
- <button class="addbig" data-act="addpick" data-at="end">${ic('plus')} Add question</button>
- <div class="addrow"><button data-act="addsec">${ic('section')} Add section</button><button data-act="addtxt">${ic('text')} Add title and text</button><button data-act="sugq">${ic('spark')} Suggest a question</button></div></div>
+ ${qs.map(card).join('')}${qs.length?'':'<p class="mute" style="text-align:center;margin:20px 0 8px">No questions yet. Tap <b>+ Question</b> below to add your first one.</p>'}</div>
  <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="ib" data-act="addtxt" aria-label="Add title and description">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="sugq">${ic('spark','style="width:18px;height:18px"')} Suggest</button></div>`;
 }
 function vTranslate(f,l){
