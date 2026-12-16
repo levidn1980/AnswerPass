@@ -1,0 +1,9 @@
+node_modules/
+ios/
+android/
+.expo/
+dist/
+*.ipa
+*.p8
+*.mobileprovision
+.DS_Store

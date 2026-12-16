@@ -1,0 +1,55 @@
+# Codemagic: builds TapRound for iOS and uploads it to App Store Connect (TestFlight).
+# Before the first build, change the 3 values marked CHANGE below.
+workflows:
+  ios-app-store:
+    name: TapRound iOS - App Store
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic        # CHANGE if you named your Codemagic API key integration differently
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.yourname.tapround   # CHANGE: same value as ios.bundleIdentifier in app.json
+      vars:
+        APP_STORE_APPLE_ID: 0000000000     # CHANGE: App Store Connect > App Information > Apple ID (numbers only)
+        XCODE_WORKSPACE: TapRound.xcworkspace
+        XCODE_SCHEME: TapRound
+        CI: "true"
+      node: latest
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Install dependencies
+        script: npm install
+      - name: Match package versions to the Expo SDK
+        script: npx expo install --fix
+      - name: Pack the web app into html.js
+        script: node scripts/build-html.js
+      - name: Generate the iOS project
+        script: npx expo prebuild --platform ios --clean
+      - name: Use App Store signing profiles
+        script: xcode-project use-profiles
+      - name: Set the build number
+        script: |
+          cd $CM_BUILD_DIR/ios
+          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          agvtool new-version -all $(($LATEST + 1))
+      - name: Build the .ipa
+        script: |
+          xcode-project build-ipa \
+            --workspace "$CM_BUILD_DIR/ios/$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false        # set to true once the store listing is complete
