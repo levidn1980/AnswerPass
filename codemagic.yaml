@@ -12,7 +12,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.levidn.answerpass   # CHANGE: same value as ios.bundleIdentifier in app.json
       vars:
-        APP_STORE_APPLE_ID: 6846274749     # CHANGE: App Store Connect > App Information > Apple ID (numbers only)
+        APP_STORE_APPLE_ID: 6848029657     # CHANGE: App Store Connect > App Information > Apple ID (numbers only)
         XCODE_WORKSPACE: AnswerPass.xcworkspace
         XCODE_SCHEME: AnswerPass
         CI: "true"
@@ -51,5 +51,5 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false       # true = also send to Apple beta review (needs Test Information filled in TestFlight)
         submit_to_app_store: false        # set to true once the store listing is complete
