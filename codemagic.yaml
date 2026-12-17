@@ -16,7 +16,7 @@ workflows:
         XCODE_WORKSPACE: AnswerPass.xcworkspace
         XCODE_SCHEME: AnswerPass
         CI: "true"
-      node: latest
+      node: 22.20.0          # LTS. Newest Node breaks the icon step (jimp-compact) in expo prebuild
       xcode: latest
       cocoapods: default
     triggering:
