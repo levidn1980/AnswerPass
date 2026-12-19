@@ -6,9 +6,7 @@ It needs the API key from the Codemagic "app_store_connect" integration:
 APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY.
 It only changes screenshots: no text, no build, no submission.
 """
-import glob, hashlib, json, os, sys, time, urllib.error, urllib.request
-
-import jwt  # pip install pyjwt cryptography
+import base64, glob, hashlib, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE_ID = os.environ.get("BUNDLE_ID", "com.levidn.answerpass")
@@ -19,14 +17,44 @@ FOLDER = os.environ.get("SCREENSHOT_FOLDER", "fastlane/screenshots/en-US")
 DISPLAY_TYPES = [t for t in os.environ.get("SCREENSHOT_DISPLAY_TYPES", "APP_IPHONE_63,APP_IPHONE_61").split(",") if t]
 
 
+def b64(b):
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+
+def der_to_raw(der):
+    # ECDSA signature: DER SEQUENCE(INTEGER r, INTEGER s) -> 64 raw bytes
+    i = 2 if der[1] < 0x80 else 2 + (der[1] & 0x7F)
+    out = b""
+    for _ in range(2):
+        n = der[i + 1]
+        v = der[i + 2:i + 2 + n]
+        out += v.lstrip(b"\x00").rjust(32, b"\x00")
+        i += 2 + n
+    return out
+
+
 def token():
+    need = ["APP_STORE_CONNECT_ISSUER_ID", "APP_STORE_CONNECT_KEY_IDENTIFIER", "APP_STORE_CONNECT_PRIVATE_KEY"]
+    missing = [n for n in need if not os.environ.get(n)]
+    if missing:
+        sys.exit("ERROR: the App Store Connect key is not available to this workflow. Missing: " + ", ".join(missing))
+    key = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].replace("\\n", "\n").strip()
+    if "BEGIN" not in key:
+        key = "-----BEGIN PRIVATE KEY-----\n" + key + "\n-----END PRIVATE KEY-----"
     now = int(time.time())
-    return jwt.encode(
-        {"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
-        os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
-        algorithm="ES256",
-        headers={"kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"},
-    )
+    head = b64(json.dumps({"alg": "ES256", "kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"}).encode())
+    body = b64(json.dumps({"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}).encode())
+    msg = (head + "." + body).encode()
+    with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as f:
+        f.write(key + "\n")
+        kp = f.name
+    try:
+        der = subprocess.run(["openssl", "dgst", "-sha256", "-sign", kp], input=msg, capture_output=True, check=True).stdout
+    except subprocess.CalledProcessError as e:
+        sys.exit("ERROR: could not sign with the App Store Connect key: " + e.stderr.decode(errors="replace"))
+    finally:
+        os.unlink(kp)
+    return head + "." + body + "." + b64(der_to_raw(der))
 
 
 TOKEN = None

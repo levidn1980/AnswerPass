@@ -122,5 +122,5 @@ workflows:
       - name: Upload the screenshots to App Store Connect (nothing else)
         script: |
           set -e
-          pip3 install --quiet --break-system-packages pyjwt cryptography || pip3 install --quiet pyjwt cryptography
+          echo "Python: $(python3 --version)"
           python3 scripts/upload_screenshots.py
