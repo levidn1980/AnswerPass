@@ -6,7 +6,7 @@ It needs the API key from the Codemagic "app_store_connect" integration:
 APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY.
 It only changes screenshots: no text, no build, no submission.
 """
-import base64, glob, hashlib, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import base64, re, glob, hashlib, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE_ID = os.environ.get("BUNDLE_ID", "com.levidn.answerpass")
@@ -38,9 +38,15 @@ def token():
     missing = [n for n in need if not os.environ.get(n)]
     if missing:
         sys.exit("ERROR: the App Store Connect key is not available to this workflow. Missing: " + ", ".join(missing))
-    key = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].replace("\\n", "\n").strip()
-    if "BEGIN" not in key:
-        key = "-----BEGIN PRIVATE KEY-----\n" + key + "\n-----END PRIVATE KEY-----"
+    raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"').strip("'")
+    if os.path.isfile(raw):
+        raw = open(raw).read()
+    # Rebuild a clean PEM whatever the value looks like (one line, spaces, \\n, quotes)
+    body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw.replace("\\n", "\n"))
+    body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+    kind = "EC PRIVATE KEY" if "BEGIN EC PRIVATE KEY" in raw else "PRIVATE KEY"
+    print(f"Key check: {len(body)} base64 characters, starts with BEGIN: {raw.lstrip().startswith('-----BEGIN')}")
+    key = f"-----BEGIN {kind}-----\n" + "\n".join(body[i:i + 64] for i in range(0, len(body), 64)) + f"\n-----END {kind}-----"
     now = int(time.time())
     head = b64(json.dumps({"alg": "ES256", "kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"}).encode())
     body = b64(json.dumps({"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}).encode())
