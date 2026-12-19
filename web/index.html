@@ -470,7 +470,7 @@ zh:{start:'轻触开始',submit:'提交',clear:'清除',req:'必填',reqq:'此�
 ja:{start:'タップして開始',submit:'送信',clear:'クリア',req:'必須',reqq:'この質問は必須です',bad:'回答を確認してください',your:'回答を入力',choose:'選択',photo:'写真を撮る・選ぶ',remove:'削除',thanks:'ありがとうございました',next:'次の方へ',nextIn:'{n} 秒後に次の方へ',pick:'自分の名前をタップしてください。',search:'名前を検索',answering:'回答者',notyou:'別の方ですか？',faces:['とても不満','不満','普通','満足','とても満足'],tapface:'顔をタップして評価を送信します。',still:'まだいらっしゃいますか？',stillsub:'この回答は {n} 秒後に消去されます。',keep:'続ける',timeup:'時間切れです。回答を送信しました。',tmin:'分で回答',points:'点',correct:'正解：',done:'回答を記録しました。',yes:'はい',no:'いいえ',agree:'同意します',listen:'読み上げ',up:'上へ',down:'下へ',notlikely:'まったく思わない',vlikely:'とてもそう思う',fixreq:'必須の質問に回答してください'},
 ko:{start:'탭하여 시작',submit:'제출',clear:'지우기',req:'필수',reqq:'필수 질문입니다',bad:'답변을 확인해 주세요',your:'답변 입력',choose:'선택',photo:'사진 촬영 또는 선택',remove:'삭제',thanks:'감사합니다',next:'다음 분',nextIn:'{n}초 후 다음 분',pick:'이름을 탭하여 시작하세요.',search:'이름 검색',answering:'응답자',notyou:'본인이 아닌가요?',faces:['매우 불만족','불만족','보통','만족','매우 만족'],tapface:'얼굴을 탭하면 평가가 전송됩니다.',still:'아직 계신가요?',stillsub:'{n}초 후 이 답변이 지워집니다.',keep:'계속하기',timeup:'시간이 끝났습니다. 답변이 제출되었습니다.',tmin:'분 안에 답하기',points:'점',correct:'정답:',done:'답변이 기록되었습니다.',yes:'예',no:'아니요',agree:'동의합니다',listen:'소리 내어 읽기',up:'위로',down:'아래로',notlikely:'전혀 아니다',vlikely:'매우 그렇다',fixreq:'필수 질문에 답해 주세요'}};
 Object.entries({
- en:{missing:'This form could not be found.',missingsub:'It may have been removed, or the link is not complete. Ask for a new QR code.',offline:'No internet connection.',waking:'The answers server is waking up.',wakingsub:'This can take up to a minute. It will try again by itself.',loading:'Opening the form…',sending:'Sending…',neterr:'Could not send. Check the internet connection and try again.',gone:'This form is not taking answers right now.',retry:'Try again'},
+ en:{missing:'This form could not be found.',missingsub:'It may have been removed, or the link is not complete. Ask for a new QR code.',offline:'No internet connection.',waking:'Sorry, try again in a minute',loading:'Opening the form…',sending:'Sending…',neterr:'Could not send. Check the internet connection and try again.',gone:'This form is not taking answers right now.',retry:'Try again'},
  vi:{loading:'Đang mở biểu mẫu…',sending:'Đang gửi…',neterr:'Không gửi được. Hãy kiểm tra kết nối internet rồi thử lại.',gone:'Biểu mẫu này hiện không nhận câu trả lời.',retry:'Thử lại'},
  es:{loading:'Abriendo el formulario…',sending:'Enviando…',neterr:'No se pudo enviar. Revisa la conexión a internet e inténtalo de nuevo.',gone:'Este formulario no acepta respuestas ahora.',retry:'Reintentar'},
  fr:{loading:'Ouverture du formulaire…',sending:'Envoi…',neterr:'Envoi impossible. Vérifiez la connexion internet et réessayez.',gone:"Ce formulaire n'accepte pas de réponses pour le moment.",retry:'Réessayer'},
@@ -731,7 +731,7 @@ function pubData(f){const set={...f.set};delete set.pin;delete set.lockResults;
 const onLink=f=>AP_ONLINE.page+'#f='+f.online.id;
 const onOpen=f=>f.accepting!==false&&!f.online.paused;
 function apSecret(){const a=new Uint8Array(24);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')}
-const netMsg=(m,e)=>!navigator.onLine||(e&&e.kind==='offline')?'No internet connection':e&&e.kind==='sleep'?'The answers server is waking up. Try again in a minute':m;
+const netMsg=(m,e)=>!navigator.onLine||(e&&e.kind==='offline')?'No internet connection':e&&e.kind==='sleep'?'Sorry, try again in a minute':m;
 async function onPublish(f){if(V.busy)return;V.busy=true;toast('Creating the QR code…');
  try{const sec=apSecret();const id=await api('ap_publish',{p_data:pubData(f),p_secret:sec});f.online={id,s:sec,last:null,at:Date.now()};save();render();hap('ok');toast('QR code ready')}
  catch(e){toast(netMsg('Could not create the QR code. Try again later',e))}V.busy=false}
@@ -757,7 +757,7 @@ function onPubSheet(f){modal(`<div class="subrow"><h2>Create a QR code</h2><butt
  <ul class="steps" style="padding-inline-start:20px"><li>The questions, answer choices${CLS(f).length?' and the names in <b>'+esc(CLS(f).map(c=>c.name).join(', '))+'</b>':''} are stored online so the form can open.</li>${f.set.quiz?'<li>Answer keys stay on this phone. Scores are worked out here.</li>':''}<li>Answers wait online until this phone gets them.</li><li>Stop sharing at any time to delete the online copy.</li></ul>
  <div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1" data-act="onpubyes">Create QR code</button></div>`)}
 function vResp(){const f=F();
- if(!f){const m={gone:L('missing'),offline:L('offline'),sleep:L('waking'),none:'Scan the QR code you were given to open a form.'}[V.rerr]||L('loading');const sub=V.rerr==='sleep'?L('wakingsub'):V.rerr==='gone'?L('missingsub'):'';
+ if(!f){const m={gone:L('missing'),offline:L('offline'),sleep:L('waking'),none:'Scan the QR code you were given to open a form.'}[V.rerr]||L('loading');const sub=V.rerr==='gone'?L('missingsub'):'';
   return `<div class="kwel"><div><h2>${esc(m)}</h2>${sub?`<p style="opacity:.85;max-width:36ch;margin:0 auto">${esc(sub)}</p>`:''}${V.rerr==='offline'||V.rerr==='sleep'?`<button class="tap" data-act="rretry" style="border:0">${esc(L('retry'))}</button>`:''}</div></div>`}
  if(!f.accepting&&!V.pvDone)return `<div class="kwel"><div><h2>${esc(ftx(f,'title'))}</h2><p style="opacity:.88">${esc(L('gone'))}</p></div></div>`;
  return V.kwel?vWelcome(f):vPv(f)}
@@ -775,7 +775,7 @@ async function rSend(f,r){const btn=$('#pvform button[type=submit]');if(btn){btn
  try{await api('ap_submit',{p_id:RESP,p_answer:{a:r.a,lang:r.lang,dev:r.dev,student:r.student||null,cls:r.cls||null,t:r.t}});
   try{localStorage.setItem('ap.sent.'+RESP,'1')}catch(_){}
   f.responses.push(r);V.last=r;V.student=null;hap('ok');V.pvDone=true;render();window.scrollTo(0,0)}
- catch(e){hap('err');if(btn){btn.disabled=false;btn.textContent=L('submit')}if(/closed/i.test(e.message)){f.accepting=false;render();return}toast(e.kind==='sleep'?L('waking')+' '+L('wakingsub'):L('neterr'))}}
+ catch(e){hap('err');if(btn){btn.disabled=false;btn.textContent=L('submit')}if(/closed/i.test(e.message)){f.accepting=false;render();return}toast(e.kind==='sleep'?L('waking'):L('neterr'))}}
 /* name list from .xlsx / .csv / .txt: first column, header row skipped */
 const HDR=/^(names?|students?|guests?|members?|full ?name|first ?name|họ( và)? tên|tên|học sinh|stt)$/i;
 function cleanNames(rows){const out=[];rows.forEach((v,i)=>{v=String(v??'').trim();if(!v||(i===0&&HDR.test(v))||/^\d+$/.test(v))return;out.push(v.slice(0,80))});return [...new Set(out)].slice(0,500)}
