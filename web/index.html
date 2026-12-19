@@ -120,9 +120,13 @@ html.native button,html.native .kbar,html.native .tab{-webkit-user-select:none;u
 /* editor */
 .tool{display:flex;align-items:center;gap:4px;padding:6px 8px;background:var(--card);border-bottom:1px solid var(--line)}
 .tool .sp{flex:1}
-.saved{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;padding-right:8px;font-weight:600;white-space:nowrap}
+.saved{font-size:14px;color:var(--mute);display:inline-flex;gap:6px;align-items:center;font-weight:700;white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-inline-end:4px}.saved:empty{display:none}
 .saved.unsaved{color:light-dark(#8a5a00,#f0c14b)}.saved.unsaved::before{content:"";width:8px;height:8px;border-radius:50%;background:#e6a417}
-.dbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;margin-inline-start:6px;white-space:nowrap}.dbtn svg{width:18px;height:18px}.dbtn.save{background:var(--acc);border-color:var(--acc);color:#fff}
+.dbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;margin-inline-start:6px;white-space:nowrap}.dbtn svg{width:18px;height:18px}.dock .dbtn.dk{margin:0;min-height:44px;border-radius:14px;background:var(--card)}
+.addrow2{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}.addrow2 .dbtn{margin:0;flex:1;justify-content:center;min-height:44px}
+.saved.issaved{color:light-dark(#1d7a3e,#6fd28f)}.saved.issaved::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fa35a}
+.saved.isdraft{color:light-dark(#7a5200,#f0c14b)}.saved.isdraft::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9a227}
+.dbtn.save{background:var(--acc);border-color:var(--acc);color:#fff}
 .fh{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 32%,var(--line))}.sh .fh{background:none}
 .fh input,.fh textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0;outline:none}
 .fh input{font-size:24px;font-weight:700}
@@ -522,7 +526,7 @@ function edOpen(f,isNew){if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNe
 function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();render()}
 function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
  if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
-function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.textContent=d?'Not saved':f.draft?'In Drafts':'Saved'}
+function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved'}
 function save(){window.S0=S;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
 const F=()=>S.forms.find(f=>f.id===V.fid);
 const CL=f=>f&&f.cls?S.classes.find(c=>c.id===f.cls):null;
@@ -640,7 +644,7 @@ const TGROUPS=[['Text',[['short','One line of text'],['para','A longer written a
  ['Choice',[['mc','Pick one option'],['cb','Pick several options'],['dd','Pick one from a list'],['yesno','Two big buttons'],['imgchoice','Pick a picture'],['rank','Put options in order']]],
  ['Rating',[['faces','Five faces, unhappy to happy'],['stars','1 to 5 stars'],['nps','0 to 10, gives an NPS score'],['scale','A number scale you set']]],
  ['Details',[['number','A number'],['email','Email, checked for typos'],['phone','Phone number, checked'],['date','A calendar date'],['consent','Tick box to agree'],['photo','Take or choose a photo']]]];
-function typePicker(at,chg){const cur=chg?(F().qs.find(z=>z.id===chg)||{}).type:'';modal(`<div class="subrow"><h2>${chg?'Change question type':'Add a question'}</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0">${chg?'Your question text stays. Answers you typed are kept where they fit.':'Choose a type. You can change it later.'}</p>${chg?'':'<button class="link" data-act="sugq">Or add a ready-made question</button>'}
+function typePicker(at,chg){const cur=chg?(F().qs.find(z=>z.id===chg)||{}).type:'';modal(`<div class="subrow"><h2>${chg?'Change question type':'Add a question'}</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0">${chg?'Your question text stays. Answers you typed are kept where they fit.':'Choose a type. You can change it later.'}</p>${chg?'':`<div class="addrow2"><button class="dbtn" data-act="addtxt">${ic('text')} Heading and text</button><button class="dbtn" data-act="addsec">${ic('section')} New section</button></div><button class="link" data-act="sugq">Or add a ready-made question</button>`}
  ${TGROUPS.map(([g,ts])=>`<div class="tgroup">${g}</div><div class="tgrid">${ts.map(([k,d])=>`<button data-act="${chg?'settype':'addtype'}" data-t="${k}" ${chg?`data-q="${chg}"`:`data-at="${at||''}"`} class="${cur===k?'on':''}" ${cur===k?'aria-current="true"':''}>${ic(TICON[k])}<b>${TYPES[k]}</b><span>${d}</span></button>`).join('')}</div>`).join('')}`)}
 function newQ(type){const base={mc:['Answer 1','Answer 2'],cb:['Answer 1','Answer 2'],dd:['Answer 1','Answer 2','Answer 3'],imgchoice:['Answer 1','Answer 2'],rank:['Answer 1','Answer 2','Answer 3']};
  const x=q(type,'',base[type]||[]);if(type==='scale'){x.min=1;x.max=5}return x}
@@ -659,7 +663,7 @@ function shell(f,body){
 function vQ(f){
  if(!f.langs.includes(V.elang))V.elang='en';
  const chips=f.langs.length>1?`<div class="lchips" role="tablist" aria-label="Editing language">${f.langs.map(l=>`<button role="tab" aria-selected="${V.elang===l}" class="${V.elang===l?'on':''}" data-act="elang" data-l="${l}">${LANGS[l][0]}</button>`).join('')}</div>`:'';
- const tool=`<div class="tool"><button class="ib" data-act="theme" aria-label="Change colour">${ic('palette')}</button><button class="ib" data-act="tab" data-t="pv" aria-label="Preview">${ic('eye')}</button>${chips}<span class="sp"></span>${f.set.quiz?'<span class="pill" style="margin-right:8px">Quiz</span>':''}<span class="saved" id="savedst"></span><button class="dbtn" data-act="fdraft">${ic('file')} Drafts</button></div>`;
+ const tool=`<div class="tool"><button class="ib" data-act="theme" aria-label="Change colour">${ic('palette')}</button><button class="ib" data-act="tab" data-t="pv" aria-label="Preview">${ic('eye')}</button>${chips}<span class="sp"></span>${f.set.quiz?'<span class="pill" style="margin-right:8px">Quiz</span>':''}<span class="saved" id="savedst"></span></div>`;
  if(V.elang!=='en')return tool+vTranslate(f,V.elang);
  const qs=f.qs;
  const foot=(x,i,sec)=>`<div class="qf">${sec?'':`<label class="tg"><input type="checkbox" class="vh" data-f="req" ${x.req?'checked':''}>${ic('check')}Required</label>${BRANCH.includes(x.type)?`<label class="tg"><input type="checkbox" class="vh" data-f="branch" ${x.branch?'checked':''}>${ic('branch')}Skip to</label>`:''}`}<span style="flex:1"></span><button class="ib" data-act="mv" data-d="-1" ${i?'':'disabled style="opacity:.3"'} aria-label="Move up">${ic('up')}</button><button class="ib" data-act="mv" data-d="1" ${i<qs.length-1?'':'disabled style="opacity:.3"'} aria-label="Move down">${ic('down')}</button><button class="ib" data-act="dup" aria-label="Duplicate">${ic('copy')}</button><button class="ib" data-act="delq" aria-label="Delete">${ic('trash')}</button></div>`;
@@ -691,7 +695,7 @@ function vQ(f){
  return tool+`<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="Logo">`:''}<input data-ff="title" value="${esc(f.title)}" placeholder="Name your form" aria-label="Form name"><textarea data-ff="desc" rows="2" placeholder="A short note for people answering (optional)" aria-label="Note for people answering">${esc(f.desc)}</textarea></div>
  ${f.qs.some(x=>x.branch)&&f.set.shuffle?'<div class="banner"><span>Question shuffle is ignored because this form uses "Skip to" branching.</span></div>':''}
  ${qs.map(card).join('')}${qs.length?'':'<p class="mute" style="text-align:center;margin:20px 0 8px">No questions yet. Tap <b>+ Question</b> below to add your first one.</p>'}</div>
- <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="ib" data-act="addtxt" aria-label="Add a heading and text">${ic('text')}</button><button class="ib" data-act="addsec" aria-label="Add section">${ic('section')}</button><button class="sug" data-act="fsave">${ic('check','style="width:18px;height:18px"')} Save</button></div>`;
+ <div class="dock"><button class="sug" style="background:var(--navy)" data-act="addpick">${ic('plus','style="width:18px;height:18px"')} Question</button><button class="dbtn dk" data-act="fdraft">${ic('file')} Drafts</button><button class="sug" data-act="fsave">${ic('check','style="width:18px;height:18px"')} Save</button></div>`;
 }
 function vTranslate(f,l){
  const ft=f.tr[l]||{};const miss=f.qs.filter(x=>x.type!=='section'&&!(x.tr&&x.tr[l]&&x.tr[l].title)).length;
@@ -1021,7 +1025,7 @@ document.addEventListener('click',e=>{
  case 'lvdraft':commit(f,true);closeModal();go('home');toast('Saved to Drafts');break;
  case 'lvdiscard':edRevert();save();closeModal();go('home');toast('Changes discarded');break;
  case 'fsave':commit(f,false);hap('ok');toast('Form saved');break;
- case 'fdraft':commit(f,true);hap('ok');toast('Saved to Drafts. Find it on the home screen');break;
+ case 'fdraft':commit(f,true);hap('ok');toast('Saved as a draft. Find it under Drafts on the home screen');break;
  case 'newsheet':newSheet();break;
  case 'bg':case 'close':closeModal();pend=null;if(pend0){pend0();pend0=null}break;
  case 'yes':closeModal();pend0=null;pend&&pend();pend=null;break;
@@ -1042,7 +1046,7 @@ document.addEventListener('click',e=>{
  case 'addpick':typePicker(b.dataset.at||'');break;
  case 'addtype':{hap('tap');const nq=newQ(b.dataset.t);const fi=F();let i=fi.qs.length;if(b.dataset.at!=='end'&&V.focus){const j=fi.qs.findIndex(z=>z.id===V.focus);if(j>=0)i=j+1}fi.qs.splice(i,0,nq);V.focus=nq.id;save();closeModal();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},40);toast(TYPES[nq.type]+' added');break}
  case 'addq':{const nq=q('mc','',['Answer 1','Answer 2']);const i=V.focus?f.qs.findIndex(z=>z.id===V.focus)+1:f.qs.length;f.qs.splice(i||f.qs.length,0,nq);V.focus=nq.id;save();render();setTimeout(()=>{const el=document.querySelector(`[data-q="${nq.id}"] .qt`);el&&(el.scrollIntoView({block:'center'}),el.focus())},30);break}
- case 'addtxt':case 'addsec':{const nq={id:uid(),type:'section',title:act==='addsec'?'New section':'Heading',desc:''};f.qs.push(nq);V.focus=nq.id;save();render();setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
+ case 'addtxt':case 'addsec':{closeModal();const nq={id:uid(),type:'section',title:act==='addsec'?'New section':'Heading',desc:''};f.qs.push(nq);V.focus=nq.id;save();render();setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
  case 'sugq':{closeModal();const ideas=f.set.quiz?[q('mc','Which answer is correct?',['Answer A','Answer B','Answer C','Answer D']),q('yesno','True or false: (write a statement)'),q('cb','Select all that apply.',['Answer A','Answer B','Answer C','Answer D'],false,{partial:true}),q('faces','How confident do you feel about this topic?')]
   :[q('faces','How was your experience today?'),q('nps','How likely are you to recommend us to a friend?'),q('stars','How would you rate us?'),q('yesno','Would you come again?'),q('email','What is your email address?'),q('para','Is there anything else you would like to share?')];
   const used=new Set(f.qs.map(z=>z.title));const nq=ideas.find(z=>!used.has(z.title))||ideas[0];f.qs.push(nq);V.focus=nq.id;save();render();toast('Ready-made question added. Edit it to fit your form');setTimeout(()=>document.querySelector(`[data-q="${nq.id}"]`)?.scrollIntoView({block:'center'}),30);break}
