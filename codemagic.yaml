@@ -91,7 +91,7 @@ workflows:
           [ -n "$COPYRIGHT_NAME" ] && echo "$(date +%Y) $COPYRIGHT_NAME" > fastlane/metadata/copyright.txt || echo "Skipped copyright"
       - name: Upload the store listing (no build, no submit)
         script: |
-          command -v fastlane >/dev/null || gem install fastlane --no-document
+          gem install fastlane --no-document   # newest version, so it knows Apple's newest screenshot sizes
           fastlane deliver \
             --api_key_path asc_key.json \
             --app_identifier "$BUNDLE_ID" \
@@ -129,7 +129,7 @@ workflows:
           PY
       - name: Upload the screenshots (nothing else)
         script: |
-          command -v fastlane >/dev/null || gem install fastlane --no-document
+          gem install fastlane --no-document   # newest version, so it knows Apple's newest screenshot sizes
           fastlane deliver \
             --api_key_path asc_key.json \
             --app_identifier "$BUNDLE_ID" \
