@@ -603,13 +603,17 @@ const defOf=f=>JSON.stringify(DEF.map(k=>f[k]===undefined?null:f[k]));
 let ED={id:null,base:null};
 const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||defOf(f)!==ED.base);
 function edRevert(){const f=S.forms.find(z=>z.id===ED.id);if(f&&dirty(f)){if(ED.base===null)S.forms=S.forms.filter(z=>z!==f);else{const d=JSON.parse(ED.base);DEF.forEach((k,i)=>{f[k]=d[i]})}}ED={id:null,base:null}}
-function edOpen(f,isNew){if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNew?null:defOf(f)}}
+function edOpen(f,isNew){if(!isNew&&ED.id===f.id)return;if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNew?null:defOf(f)}}
 function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();render();if(f.online&&!asDraft)onPush(f)}
+/* unsaved changes from last time (the app was closed or reloaded before Save): open them again, still marked Not saved */
+if(!RMODE)try{const ue=JSON.parse(localStorage.getItem(KEY+'.edit')||'null');if(ue&&ue.form&&ue.id){let f=S.forms.find(z=>z.id===ue.id);
+ if(!f&&ue.base===null){f=ue.form;S.forms.push(f)}else if(f)DEF.forEach(k=>{f[k]=ue.form[k]});
+ if(f){ED={id:f.id,base:ue.base};V.view='ed';V.fid=f.id;V.tab=['q','s'].includes(ue.tab)?ue.tab:'q';V.restoredEdit=true}}}catch(_){}
 function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
  if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
 function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved';const e2=document.getElementById('savedst2');if(e2){e2.className=el.className;e2.textContent=el.textContent}
  if(d&&V.tab==='s'&&V.saveHint!==f.id){V.saveHint=f.id;setTimeout(()=>toast('Tap Save to keep your changes'),50)}}
-function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
+function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()));const ef=ED.id&&S.forms.find(z=>z.id===ED.id);if(ef&&dirty(ef))localStorage.setItem(KEY+'.edit',JSON.stringify({id:ED.id,base:ED.base,form:ef,tab:V.view==='ed'?V.tab:'q'}));else localStorage.removeItem(KEY+'.edit')}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
 const F=()=>S.forms.find(f=>f.id===V.fid);
 const clsIds=f=>!f||!f.cls?[]:Array.isArray(f.cls)?f.cls:[f.cls];
 const CLS=f=>clsIds(f).map(id=>S.classes.find(c=>c.id===id)).filter(Boolean);
@@ -1429,7 +1433,7 @@ setInterval(()=>{const box=$('#idle');const active=V.view==='kiosk'&&!V.kwel&&!V
 /* live results: while Results or Collect is open, fetch new QR answers every 10 seconds */
 setInterval(()=>{if(RMODE||!ONLINE_ON||V.view!=='ed'||!['r','c'].includes(V.tab)||document.visibilityState!=='visible'||$('#modal').innerHTML)return;const f=F();if(f&&f.online&&navigator.onLine)onPull(f,true)},10000);
 addEventListener('online',()=>{netPill();toast('Back online')});addEventListener('offline',()=>{netPill();toast('You are offline. AnswerPass keeps working')});
-applyA11y();save();render();if(RMODE){rLoad();addEventListener("hashchange",()=>location.reload())}if(S.onboarded&&!S.tourDone&&V.view==="home")setTimeout(()=>tour(0),400);
+applyA11y();save();render();if(V.restoredEdit)setTimeout(()=>toast('Your unsaved changes are back. Tap Save to keep them'),400);if(RMODE){rLoad();addEventListener("hashchange",()=>location.reload())}if(S.onboarded&&!S.tourDone&&V.view==="home")setTimeout(()=>tour(0),400);
 }
 
 </script>
