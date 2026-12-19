@@ -1269,10 +1269,12 @@ document.addEventListener('click',e=>{
  case 'bg':case 'close':closeModal();pend=null;if(pend0){pend0();pend0=null}break;
  case 'yes':closeModal();pend0=null;pend&&pend();pend=null;break;
  case 'newblank':addForm(fromTpl({title:'New Form',c:PAL[0],desc:'',qs:()=>[]}));setTimeout(()=>typePicker('end'),60);break;
- case 'usetpl':addForm(fromTpl(TPL[+b.dataset.i],false,S.classes[0]?.id));break;
+ case 'usetpl':{const t=TPL[+b.dataset.i];const mine=S.forms.filter(z=>z.title===t.title).sort((a,b)=>(b.created||0)-(a.created||0));
+  if(mine.length&&!b.dataset.force){modal(`<h2>You already have “${esc(t.title)}”</h2><p class="mute">Open the form you made before, with its answers, or start a new copy of the template.</p><div style="display:grid;gap:10px;margin-top:14px"><button class="btn wide" data-act="open" data-id="${mine[0].id}">Open my form</button><button class="btn ghost wide" data-act="usetpl" data-i="${b.dataset.i}" data-force="1">Make a new copy</button><button class="link" data-act="close">Cancel</button></div>`);break}
+  closeModal();addForm(fromTpl(t,false,S.classes[0]?.id));break}
  case 'chip':{const el=$('#tplq');el.value=b.dataset.s;tplFilter(el.value);break}
  case 'draft':{const t=$('#aiText').value.trim();if(!t){toast('Describe your form first');return}addForm(draft(t));break}
- case 'open':V.fid=b.dataset.id;{const of=S.forms.find(z=>z.id===V.fid);if(of)edOpen(of,false)}go('ed',{tab:'q',rtab:'sum',focus:null,pvDone:false,ri:0,student:null,elang:'en',rlang:'en'});break;
+ case 'open':closeModal();V.fid=b.dataset.id;{const of=S.forms.find(z=>z.id===V.fid);if(of)edOpen(of,false)}go('ed',{tab:'q',rtab:'sum',focus:null,pvDone:false,ri:0,student:null,elang:'en',rlang:'en'});break;
  case 'tab':closeModal();if(b.dataset.t==='pv'&&V.tab!=='pv'){f.views++;save()}go('ed',{tab:b.dataset.t,pvDone:false,student:null,tEnd:null});break;
  case 'elang':V.elang=b.dataset.l;render();break;
  case 'rlang':V.rlang=b.dataset.l;try{speechSynthesis.cancel()}catch(_){}render();break;
@@ -1315,7 +1317,7 @@ document.addEventListener('click',e=>{
  case 'addopt':x.opts.push('Answer '+(x.opts.length+1));save();render();setTimeout(()=>{const ins=document.querySelectorAll(`[data-q="${x.id}"] [data-o]`);const el=ins[ins.length-1];el&&(el.focus(),el.select())},20);break;
  case 'delopt':if(x.opts.length>1){const j=+b.dataset.j;const gone=x.opts[j];x.opts.splice(j,1);if(x.imgs)x.imgs.splice(j,1);if(x.key)x.key=x.key.filter(k=>k!==j).map(k=>k>j?k-1:k);if(x.jump)delete x.jump[gone];Object.values(x.tr||{}).forEach(t=>{if(t.opts)t.opts.splice(j,1)});save();render()}else toast('A question needs at least one option');break;
  case 'key':{const j=+b.dataset.j;let k=x.key||[];if(x.type==='cb')k=k.includes(j)?k.filter(z=>z!==j):[...k,j];else k=k[0]===j?[]:[j];x.key=k;save();render();break}
- case 'mv':{const i=f.qs.indexOf(x),j=i+ +b.dataset.d;if(j<0||j>=f.qs.length)return;[f.qs[i],f.qs[j]]=[f.qs[j],f.qs[i]];V.focus=x.id;save();render();break}
+ case 'mv':{const i=f.qs.indexOf(x),j=i+ +b.dataset.d;if(j<0||j>=f.qs.length)return;[f.qs[i],f.qs[j]]=[f.qs[j],f.qs[i]];V.focus=x.id;save();render();toast('Question moved '+(j<i?'up':'down'));break}
  case 'dup':{const c=JSON.parse(JSON.stringify(x));c.id=uid();f.qs.splice(f.qs.indexOf(x)+1,0,c);V.focus=c.id;save();render();toast('Question duplicated');break}
  case 'delq':{const i=f.qs.indexOf(x);const old=f.qs.splice(i,1)[0];f.qs.forEach(z=>{if(z.jump)for(const k in z.jump)if(z.jump[k]===old.id)delete z.jump[k]});save();render();toastUndo(()=>{f.qs.splice(i,0,old);save();render()});break}
  case 'clearpv':$('#pvform').reset();document.querySelectorAll('[data-thumb]').forEach(z=>z.innerHTML='');for(const k in PH)delete PH[k];prog();break;
