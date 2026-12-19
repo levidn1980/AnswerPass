@@ -3,7 +3,8 @@
 //   {t:'haptic', k:'sel'|'tap'|'ok'|'err'}      -> iOS haptic feedback
 //   {t:'file', name, mime, data}                 -> writes a file and opens the iOS share sheet
 //   {t:'pdf', name, html}                        -> renders a PDF and opens the iOS share sheet
-import { useRef } from 'react';
+//   {t:'store', data}                            -> keeps the app's data in a file (read back at the next launch)
+import { useRef, useState } from 'react';
 import { Linking, StatusBar, useColorScheme } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
@@ -35,6 +36,24 @@ async function share(uri, mime, title) {
   await Sharing.shareAsync(uri, { mimeType: mime, UTI: UTI[mime], dialogTitle: title });
 }
 
+// The web app's data also lives in a file of the app's own, because the WebView's storage can lose
+// the last change when the app is closed right after it.
+const storeFile = () => new File(Paths.document, 'answerpass-data.json');
+function readStore() {
+  try {
+    const f = storeFile();
+    return f.exists ? f.textSync() : null;
+  } catch {
+    return null;
+  }
+}
+async function writeStore(data) {
+  const f = storeFile();
+  if (!f.exists) f.create();
+  if (typeof f.writeSync === 'function') f.writeSync(String(data));
+  else await f.write(String(data));
+}
+
 function haptic(k) {
   if (k === 'ok') return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   if (k === 'err') return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
@@ -44,6 +63,7 @@ function haptic(k) {
 
 export default function App() {
   const web = useRef(null);
+  const [saved] = useState(readStore);
   const dark = useColorScheme() === 'dark';
   const bg = dark ? '#14110f' : '#f6f3ef';
 
@@ -60,7 +80,9 @@ export default function App() {
       return;
     }
     try {
-      if (m.t === 'haptic') {
+      if (m.t === 'store') {
+        await writeStore(m.data);
+      } else if (m.t === 'haptic') {
         await haptic(m.k);
       } else if (m.t === 'file') {
         const f = freshFile(m.name);
@@ -80,7 +102,8 @@ export default function App() {
         await share(out, 'application/pdf', m.name);
       }
     } catch (err) {
-      if (m.t !== 'haptic') toast('Could not save the file. Please try again.');
+      if (m.t === 'store') toast('Could not save your data on this iPhone.');
+      else if (m.t !== 'haptic') toast('Could not save the file. Please try again.');
     }
   };
 
@@ -93,7 +116,7 @@ export default function App() {
           originWhitelist={['*']}
           source={{ html, baseUrl: BASE }}
           style={{ flex: 1, backgroundColor: bg }}
-          injectedJavaScriptBeforeContentLoaded="window.AP_NATIVE=true;true;"
+          injectedJavaScriptBeforeContentLoaded={`window.AP_NATIVE=true;window.AP_STORE=${JSON.stringify(saved)};true;`}
           onMessage={onMessage}
           javaScriptEnabled
           domStorageEnabled

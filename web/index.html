@@ -582,7 +582,11 @@ const ONLINE_ON=!!(AP_ONLINE.url&&AP_ONLINE.key);
 const RESP=(location.hash.match(/^#f=([0-9a-f-]{36})$/i)||[])[1]||null;
 const RMODE=!!(RESP||window.AP_PAGE);
 let S=null;
-if(!RMODE)try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
+/* where the data was saved last: the browser's storage, or (in the iPhone app) a file that the app keeps, which survives the app being closed right after Save */
+let EDIT_SLOT=null;
+if(!RMODE)try{let main=null,edit=null;try{main=JSON.parse(localStorage.getItem(KEY)||'null');edit=JSON.parse(localStorage.getItem(KEY+'.edit')||'null')}catch(_){}
+ if(window.AP_STORE){try{const n=JSON.parse(window.AP_STORE);if(n&&n.main&&(!main||(n.main._at||0)>=(main._at||0))){main=n.main;edit=n.edit||null}}catch(_){}}
+ if(main)S=main;if(edit&&main&&(edit.at||0)>=(main._at||0))EDIT_SLOT=edit}catch(e){}
 function seed(space){const c={id:uid(),name:DEMO_LIST[space],students:DEMO_PEOPLE[space].slice(),demo:true};S.classes.push(c);
  TPL.forEach(t=>{if(t.cat===space)S.forms.push(fromTpl(t,true,c.id))})}
 let fresh=false;
@@ -606,16 +610,21 @@ let ED={id:null,base:null};
 const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||defOf(f)!==ED.base);
 function edRevert(){const f=S.forms.find(z=>z.id===ED.id);if(f&&dirty(f)){if(ED.base===null)S.forms=S.forms.filter(z=>z!==f);else{const d=JSON.parse(ED.base);DEF.forEach((k,i)=>{f[k]=d[i]})}}ED={id:null,base:null}}
 function edOpen(f,isNew){if(!isNew&&ED.id===f.id)return;if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNew?null:defOf(f)}}
-function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();render();if(f.online&&!asDraft)onPush(f)}
+function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();writeNow();render();if(f.online&&!asDraft)onPush(f)}
 /* unsaved changes from last time (the app was closed or reloaded before Save): open them again, still marked Not saved */
-if(!RMODE)try{const ue=JSON.parse(localStorage.getItem(KEY+'.edit')||'null');if(ue&&ue.form&&ue.id){let f=S.forms.find(z=>z.id===ue.id);
+if(!RMODE)try{const ue=EDIT_SLOT;if(ue&&ue.form&&ue.id){let f=S.forms.find(z=>z.id===ue.id);
  if(!f&&ue.base===null){f=ue.form;S.forms.push(f)}else if(f)DEF.forEach(k=>{f[k]=ue.form[k]});
  if(f){ED={id:f.id,base:ue.base};V.view='ed';V.fid=f.id;V.tab=['q','s'].includes(ue.tab)?ue.tab:'q';V.restoredEdit=true}}}catch(_){}
 function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
  if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
 function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved';const e2=document.getElementById('savedst2');if(e2){e2.className=el.className;e2.textContent=el.textContent}
  if(d&&V.tab==='s'&&V.saveHint!==f.id){V.saveHint=f.id;setTimeout(()=>toast('Tap Save to keep your changes'),50)}}
-function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()));const ef=ED.id&&S.forms.find(z=>z.id===ED.id);if(ef&&dirty(ef))localStorage.setItem(KEY+'.edit',JSON.stringify({id:ED.id,base:ED.base,form:ef,tab:V.view==='ed'?V.tab:'q'}));else localStorage.removeItem(KEY+'.edit')}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
+function writeNow(){clearTimeout(saveT);if(RMODE)return;const at=Date.now();const main=stored();main._at=at;
+ const ef=ED.id&&S.forms.find(z=>z.id===ED.id);const edit=ef&&dirty(ef)?{id:ED.id,base:ED.base,form:ef,tab:V.view==='ed'?V.tab:'q',at}:null;
+ try{if(!edit)localStorage.removeItem(KEY+'.edit');localStorage.setItem(KEY,JSON.stringify(main));if(edit)localStorage.setItem(KEY+'.edit',JSON.stringify(edit))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}
+ if(window.AP_NATIVE&&window.ReactNativeWebView)try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'store',data:JSON.stringify({main,edit})}))}catch(_){}}
+function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(writeNow,250)}
+addEventListener('pagehide',()=>{if(saveT)writeNow()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&!RMODE)writeNow()});
 const F=()=>S.forms.find(f=>f.id===V.fid);
 const clsIds=f=>!f||!f.cls?[]:Array.isArray(f.cls)?f.cls:[f.cls];
 const CLS=f=>clsIds(f).map(id=>S.classes.find(c=>c.id===id)).filter(Boolean);
