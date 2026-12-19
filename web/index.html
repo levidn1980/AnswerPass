@@ -359,6 +359,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .exb{margin:0;text-align:start;display:block;border-width:1.5px}.exb svg{color:var(--accInk);width:28px;height:28px;margin-bottom:6px}.exb b{display:block;font-size:17px}.exb span{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
 .exb:hover,.exb:focus-visible{border-color:var(--acc)}
 .exmore{margin-top:14px}.exmore summary{cursor:pointer;font-weight:700;color:var(--accInk);min-height:44px;display:flex;align-items:center}
+[hidden]{display:none!important}
 .tsearch{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;background:var(--bg);min-height:50px}.tsearch:focus-within{border-color:var(--acc)}.tsearch svg{color:var(--mute)}.tsearch input{flex:1;border:0;background:none;outline:none;font-size:16px;min-height:48px}
 .tour{text-align:center}.tour .subrow{text-align:start}.tico{width:72px;height:72px;border-radius:22px;background:var(--acc2);color:var(--accInk);display:grid;place-items:center;margin:14px auto 12px}.tico svg{width:36px;height:36px}.tour h2{font-size:24px;margin:0 0 6px}
 .tdots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--acc);width:22px;border-radius:9px}
@@ -565,7 +566,15 @@ function vOb(){
 /* ---------- home ---------- */
 function tplFilter(v){const w=String(v||'').toLowerCase().trim().split(/\s+/).filter(Boolean);let any=0;
  document.querySelectorAll('.tcat').forEach(sec=>{let n=0;sec.querySelectorAll('[data-act=usetpl]').forEach(btn=>{const t=TPL[+btn.dataset.i];const hay=(t.title+' '+t.key+' '+CATS[t.cat]+' '+(t.quiz?'quiz test':'')).toLowerCase().replace(/-/g,' ');const ok=!w.length||w.every(x=>hay.includes(x.replace(/-/g,' ').replace(/s$/,'')));btn.hidden=!ok;if(ok)n++});sec.hidden=!n;any+=n});
- const no=$('#tplnone');if(no)no.hidden=!!any}
+ const no=$('#tplnone');if(no)no.hidden=!!any;
+ document.querySelectorAll('.nsfix').forEach(b=>{b.hidden=!!w.length});
+ const ct=$('#tplcount');if(ct){ct.hidden=!w.length||!any;ct.textContent=any===1?'1 template found':any+' templates found'}
+ V.tplq=String(v||'')}
+let tplPoll=null;
+document.addEventListener('focusin',e=>{if(e.target.id!=='tplq')return;clearInterval(tplPoll);let last=null;tplPoll=setInterval(()=>{const el=$('#tplq');if(!el){clearInterval(tplPoll);return}if(el.value!==last){last=el.value;tplFilter(last)}},250)});
+document.addEventListener('focusout',e=>{if(e.target.id==='tplq'){clearInterval(tplPoll);tplFilter(e.target.value)}});
+['keyup','compositionend','search'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==='tplq')tplFilter(e.target.value)}));
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='tplq'&&e.key==='Enter'){e.preventDefault();tplFilter(e.target.value);e.target.blur()}});
 function tplCard(t,i){return `<button class="card tp" style="--c:${t.c}" data-act="usetpl" data-i="${i}"><div class="th"><span>${esc(t.title)}</span></div><div class="tn">${esc(t.title)}</div></button>`}
 const fcard=f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New Form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CL(f)?' · '+esc(CL(f).name):''}</span></span><span class="pills">${f.draft?'<span class="pill draft">Draft</span>':''}<span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`;
 function vHome(){
@@ -613,10 +622,11 @@ function tour(i){i=i||0;V.tourI=i;if(!S.tourDone){S.tourDone=1;save()}const [icn
 function newSheet(){
  const order=[S.space,...Object.keys(CATS).filter(k=>k!==S.space)];
  modal(`<div class="subrow"><h2>New form</h2><button class="link" data-act="close">Cancel</button></div>
- <label class="tsearch" style="margin-top:10px">${ic('search')}<input id="tplq" type="search" data-tplq="1" placeholder="Search templates" aria-label="Search templates" autocomplete="off"></label>
+ <label class="tsearch" style="margin-top:10px">${ic('search')}<input id="tplq" type="search" data-tplq="1" placeholder="Search templates" aria-label="Search templates" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
  <div class="chips">${['Quiz','Rating','Check-in','Vote','Feedback'].map(s=>`<button class="chip" data-act="chip" data-s="${s}">${s}</button>`).join('')}</div>
- <button class="card fi" style="margin-top:14px" data-act="newblank"><span class="plus">${ic('plus')}</span><span style="flex:1"><b>Blank form</b><span class="mute sm">Start from scratch</span></span></button>
- <button class="card fi" data-act="import"><span class="plus">${ic('copy')}</span><span style="flex:1"><b>Import a form code</b><span class="mute sm">Paste a code shared from another device</span></span></button>
+ <p class="sm mute" id="tplcount" hidden style="margin:12px 2px 0;font-weight:700"></p>
+ <button class="card fi nsfix" style="margin-top:14px" data-act="newblank"><span class="plus">${ic('plus')}</span><span style="flex:1"><b>Blank form</b><span class="mute sm">Start from scratch</span></span></button>
+ <button class="card fi nsfix" data-act="import"><span class="plus">${ic('copy')}</span><span style="flex:1"><b>Import a form code</b><span class="mute sm">Paste a code shared from another device</span></span></button>
  ${order.map(k=>`<section class="tcat"><h3 class="cat">${CATS[k]}</h3><div class="grid2">${TPL.map((x,i)=>x.cat===k?tplCard(x,i):'').join('')}</div></section>`).join('')}<p class="mute" id="tplnone" hidden style="text-align:center;margin:18px 0">No templates match. Try another word, or start with a blank form.</p>`);
 }
 function draft(text){
