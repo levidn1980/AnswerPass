@@ -39,8 +39,23 @@ def token():
     if missing:
         sys.exit("ERROR: the App Store Connect key is not available to this workflow. Missing: " + ", ".join(missing))
     raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"').strip("'")
-    if os.path.isfile(raw):
-        raw = open(raw).read()
+    # Codemagic may give a pointer instead of the key itself: "@file:<path>" or "@env:<NAME>"
+    for _ in range(3):
+        if raw.startswith("@env:"):
+            print("Key is a pointer to another variable")
+            raw = os.environ.get(raw[5:], "").strip()
+        elif raw.startswith("@file:") or os.path.isfile(os.path.expanduser(raw)):
+            path = os.path.expanduser(raw[6:] if raw.startswith("@file:") else raw)
+            print("Key is a pointer to a file; found: " + str(os.path.isfile(path)))
+            raw = open(path).read() if os.path.isfile(path) else ""
+    if "PRIVATE KEY" not in raw:
+        kid = os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"]
+        for d in ["~/private_keys", "~/.private_keys", "~/.appstoreconnect/private_keys", "./private_keys"]:
+            for f in glob.glob(os.path.expanduser(d) + "/AuthKey_*.p8"):
+                if kid in f or len(glob.glob(os.path.expanduser(d) + "/AuthKey_*.p8")) == 1:
+                    print("Using the key file Codemagic saved on the build machine")
+                    raw = open(f).read()
+                    break
     # Rebuild a clean PEM whatever the value looks like (one line, spaces, \\n, quotes)
     body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw.replace("\\n", "\n"))
     body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
