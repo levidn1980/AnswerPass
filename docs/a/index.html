@@ -357,6 +357,7 @@ html:has(.kwel),body:has(.kwel){background:var(--navy)}
 .psearch{margin:0 0 12px}
 .spacebtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;background:#ffffff1f;color:#fff;font-weight:700;font-size:14px}
 .spacebtn svg{width:18px;height:18px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chipset{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chipset .pill{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:6px 6px 6px 12px}
 .chipset .pill button{width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
@@ -565,10 +566,10 @@ function fakeResponse(f){const a={};let i=0;while(i<f.qs.length){const x=f.qs[i]
  if(x.branch&&x.jump&&v!==undefined){const t=x.jump[String(v)];if(t==='__end')break;if(t){const j=f.qs.findIndex(z=>z.id===t);if(j>i){i=j;continue}}}i++}return a}
 function fromTpl(t,demo,listId){
  const f={id:uid(),title:t.title,desc:t.desc,c:t.c,qs:t.qs(),responses:[],views:0,created:Date.now(),accepting:true,demo:!!demo,cls:null,langs:['en'],tr:{},brand:{},set:{...SET0,quiz:!!t.quiz,timeLimit:t.time||0,tts:!!t.tts}};
- if(t.roster&&listId)f.cls=listId;
- if(demo){const cl=f.cls&&S.classes.find(c=>c.id===f.cls);const who=cl?cl.students.filter(()=>Math.random()<.8):null;const n=who?who.length:14+Math.floor(Math.random()*14);
+ if(t.roster&&listId)f.cls=[listId];
+ if(demo){const cl=CLS(f)[0];const who=cl?cl.students.filter(()=>Math.random()<.8):null;const n=who?who.length:14+Math.floor(Math.random()*14);
   f.views=Math.round(n*(1.3+Math.random()*.6));
-  for(let i=0;i<n;i++)f.responses.push({id:uid(),t:Date.now()-Math.floor(Math.random()*6*864e5),dev:pick(['Tablet','Tablet','Phone','Computer']),a:fakeResponse(f),demo:true,student:who?who[i]:undefined,lang:f.langs.length>1?pick(f.langs):'en'})}
+  for(let i=0;i<n;i++)f.responses.push({id:uid(),t:Date.now()-Math.floor(Math.random()*6*864e5),dev:pick(['Tablet','Tablet','Phone','Computer']),a:fakeResponse(f),demo:true,student:who?who[i]:undefined,cls:who?cl.id:undefined,lang:f.langs.length>1?pick(f.langs):'en'})}
  return f;
 }
 
@@ -591,7 +592,7 @@ S.v=3;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text
 S.forms.forEach(f=>{const OPT=/^Option (\d+)$/,ren=o=>typeof o==='string'&&OPT.test(o)?o.replace('Option','Answer'):o;
  (f.qs||[]).forEach(x=>{if(!Array.isArray(x.opts)||!x.opts.some(o=>OPT.test(o))||x.opts.some(o=>/^Answer \d+$/.test(o)))return;x.opts=x.opts.map(ren);if(x.jump){const j={};for(const k in x.jump)j[ren(k)]=x.jump[k];x.jump=j}
   (f.responses||[]).forEach(r=>{const v=r.a&&r.a[x.id];if(v===undefined)return;r.a[x.id]=Array.isArray(v)?v.map(ren):ren(v)})});
- if(f.title==='Untitled form'||f.title==='New form')f.title='New Form';if(f.desc==='Five quick questions. You have 5 minutes. Pick your name first.')f.desc='Five quick questions. Pick your name first.';f.set={...SET0,...(f.set||{})};f.qs=f.qs||[];f.qs.forEach(x=>{if(x.title==='Untitled question'||x.title==='Question')x.title='';if(x.type==='sig')x.type='short';if(x.type==='yesno')x.opts=['Yes','No']});f.responses=f.responses||[];f.langs=['en'];f.tr=f.tr||{};f.brand=f.brand||{}});
+ if(f.title==='Untitled form'||f.title==='New form')f.title='New Form';if(f.desc==='Five quick questions. You have 5 minutes. Pick your name first.')f.desc='Five quick questions. Pick your name first.';f.set={...SET0,...(f.set||{})};f.qs=f.qs||[];f.qs.forEach(x=>{if(x.title==='Untitled question'||x.title==='Question')x.title='';if(x.type==='sig')x.type='short';if(x.type==='yesno')x.opts=['Yes','No']});f.responses=f.responses||[];f.langs=['en'];if(typeof f.cls==='string'){const id=f.cls;(f.responses||[]).forEach(r=>{if(r.student&&!r.cls)r.cls=id});f.cls=[id]};f.tr=f.tr||{};f.brand=f.brand||{}});
 function purgeOld(dry){if(!S.retention)return 0;const cut=Date.now()-S.retention*864e5;let n=0;S.forms.forEach(f=>{const keep=f.responses.filter(r=>!(r.student&&r.t<cut));n+=f.responses.length-keep.length;if(!dry)f.responses=keep});return n}
 purgeOld();
 window.S0=S;
@@ -610,7 +611,12 @@ function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f
 function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved'}
 function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
 const F=()=>S.forms.find(f=>f.id===V.fid);
-const CL=f=>f&&f.cls?S.classes.find(c=>c.id===f.cls):null;
+const clsIds=f=>!f||!f.cls?[]:Array.isArray(f.cls)?f.cls:[f.cls];
+const CLS=f=>clsIds(f).map(id=>S.classes.find(c=>c.id===id)).filter(Boolean);
+const inCls=(r,c)=>!!r.student&&(r.cls?r.cls===c.id:c.students.includes(r.student));
+const clsOf=(f,r)=>CLS(f).find(c=>inCls(r,c));
+/* the list people answer from: the one they picked, or the only one */
+const CL=f=>{const a=CLS(f);return a.find(c=>c.id===V.pcls)||(a.length===1?a[0]:null)};
 const T=()=>SPACES[S.space]||SPACES.cls;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
 function go(v,extra={}){Object.assign(V,{view:v},extra);render();window.scrollTo(0,0)}
@@ -663,7 +669,7 @@ document.addEventListener('click',e=>{const fs=$('#qrfs');if(fs&&!fs.hidden&&fs.
 document.addEventListener('keydown',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('qt')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.key==='Escape'){const fs=$('#qrfs');if(fs&&!fs.hidden){fs.hidden=true;return}}if(e.target&&e.target.id==='qrlink'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='tplq'&&e.key==='Enter'){e.preventDefault();tplFilter(e.target.value);e.target.blur()}});
 function tplCard(t,i){return `<button class="card tp" style="--c:${t.c}" data-act="usetpl" data-i="${i}"><div class="th"><span>${esc(t.title)}</span></div><div class="tn">${esc(t.title)}</div></button>`}
-const fcard=f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New Form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CL(f)?' · '+esc(CL(f).name):''}</span></span><span class="pills">${f.draft?'<span class="pill draft">Draft</span>':''}<span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`;
+const fcard=f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New Form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CLS(f).length?' · '+esc(CLS(f).map(c=>c.name).join(', ')):''}</span></span><span class="pills">${f.draft?'<span class="pill draft">Draft</span>':''}<span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`;
 function vHome(){
  const t=T(),fs=[...S.forms].sort((a,b)=>b.created-a.created);
  const rec=TPL.map((x,i)=>[x,i]).filter(([x])=>x.cat===S.space);
@@ -718,8 +724,8 @@ function qrFull(link){const f=F();const v=link||qrNorm(($('#qrlink')||{}).value|
 async function api(fn,body){const h={'Content-Type':'application/json',apikey:AP_ONLINE.key};if(/^eyJ/.test(AP_ONLINE.key))h.Authorization='Bearer '+AP_ONLINE.key;
  const r=await fetch(AP_ONLINE.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body)});
  const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(_){}throw new Error(String(m).slice(0,200))}return t?JSON.parse(t):null}
-function pubData(f){const cl=CL(f);const set={...f.set};delete set.pin;delete set.lockResults;
- return {title:f.title,desc:f.desc,c:f.c,langs:f.langs,tr:f.tr,brand:f.brand,set,qs:f.qs.map(x=>{const y={...x};delete y.key;return y}),people:cl?{name:cl.name,students:cl.students}:null}}
+function pubData(f){const set={...f.set};delete set.pin;delete set.lockResults;
+ return {title:f.title,desc:f.desc,c:f.c,langs:f.langs,tr:f.tr,brand:f.brand,set,qs:f.qs.map(x=>{const y={...x};delete y.key;return y}),classes:CLS(f).map(c=>({id:c.id,name:c.name,students:c.students}))}}
 const onLink=f=>AP_ONLINE.page+'#f='+f.online.id;
 const onOpen=f=>f.accepting!==false&&!f.online.paused;
 function apSecret(){const a=new Uint8Array(24);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -732,7 +738,7 @@ async function onPull(f,quiet){if(!f.online||!ONLINE_ON||V.pulling)return 0;V.pu
  try{for(let k=0;k<20;k++){const rows=await api('ap_pull',{p_id:f.online.id,p_secret:f.online.s,p_after:f.online.last})||[];
    rows.forEach(row=>{f.online.last=row.created_at;if(f.responses.some(r=>r.id===row.id))return;const a=row.answer||{};
     const r={id:row.id,t:Date.parse(row.created_at)||Date.now(),dev:['Phone','Tablet','Computer'].includes(a.dev)?a.dev:'Phone',a:a.a&&typeof a.a==='object'?a.a:{},lang:LANGS[a.lang]?a.lang:'en',online:true};
-    if(typeof a.student==='string'&&a.student)r.student=a.student;f.responses.push(r);n++});
+    if(typeof a.student==='string'&&a.student){r.student=a.student;if(typeof a.cls==='string'&&clsIds(f).includes(a.cls))r.cls=a.cls}f.responses.push(r);n++});
    if(rows.length<500)break}
   f.online.checked=Date.now();save();if(n||(V.view==='ed'&&V.tab==='c'))render();if(!quiet||n)toast(n?plural(n,'new answer')+' received':'No new answers yet')}
  catch(e){if(!quiet)toast(netMsg('Could not get answers. Try again later'))}V.pulling=false;return n}
@@ -746,7 +752,7 @@ function onCard(f){const o=f.online;const h=`<span class="ui">${ic('qr')}</span>
  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px"><button class="link" data-act="onpause">${op?'Pause answers':'Open again'}</button><button class="link" data-act="onstop" style="color:var(--red)">Stop sharing online</button></div></div></div>`}
 function onPubSheet(f){modal(`<div class="subrow"><h2>Create a QR code</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div>
  <p>People scan the code with their phone camera and answer in the browser. No app or account needed.</p>
- <ul class="steps" style="padding-inline-start:20px"><li>The questions, answer choices${CL(f)?' and the names in <b>'+esc(CL(f).name)+'</b>':''} are stored online so the form can open.</li>${f.set.quiz?'<li>Answer keys stay on this phone. Scores are worked out here.</li>':''}<li>Answers wait online until this phone gets them.</li><li>Stop sharing at any time to delete the online copy.</li></ul>
+ <ul class="steps" style="padding-inline-start:20px"><li>The questions, answer choices${CLS(f).length?' and the names in <b>'+esc(CLS(f).map(c=>c.name).join(', '))+'</b>':''} are stored online so the form can open.</li>${f.set.quiz?'<li>Answer keys stay on this phone. Scores are worked out here.</li>':''}<li>Answers wait online until this phone gets them.</li><li>Stop sharing at any time to delete the online copy.</li></ul>
  <div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1" data-act="onpubyes">Create QR code</button></div>`)}
 function vResp(){const f=F();
  if(!f){const m=V.rerr==='gone'?L('gone'):V.rerr==='net'?L('neterr'):V.rerr==='none'?'Scan the QR code you were given to open a form.':L('loading');
@@ -757,12 +763,12 @@ async function rLoad(){if(!RESP){V.rerr='none';render();return}if(!ONLINE_ON){V.
  V.rerr=null;render();
  try{const d=await api('ap_get',{p_id:RESP});if(!d||!d.data){V.rerr='gone';render();return}const x=d.data;
   const f={id:'r_'+RESP,title:x.title||'',desc:x.desc||'',c:x.c||'#c8431f',langs:['en'],tr:x.tr||{},brand:x.brand||{},set:x.set||{},qs:Array.isArray(x.qs)?x.qs:[],responses:[],accepting:!!d.open,views:0};
-  if(x.people&&Array.isArray(x.people.students)){S.classes=[{id:'rc',name:String(x.people.name||''),students:x.people.students.map(String)}];f.cls='rc'}
+  if(Array.isArray(x.classes)){S.classes=x.classes.filter(c=>c&&Array.isArray(c.students)).map(c=>({id:String(c.id),name:String(c.name||''),students:c.students.map(String)}));f.cls=S.classes.map(c=>c.id)}
   try{if(localStorage.getItem('ap.sent.'+RESP))f.responses.push({id:'sent',t:0,a:{},mine:true})}catch(_){}
   S.forms=[f];fixState();V.fid=f.id;V.kwel=true;const nl=(navigator.language||'en').slice(0,2).toLowerCase();V.rlang=f.langs.includes(nl)?nl:(f.langs[0]||'en');render()}
  catch(e){V.rerr='net';render()}}
 async function rSend(f,r){const btn=$('#pvform button[type=submit]');if(btn){btn.disabled=true;btn.textContent=L('sending')}
- try{await api('ap_submit',{p_id:RESP,p_answer:{a:r.a,lang:r.lang,dev:r.dev,student:r.student||null,t:r.t}});
+ try{await api('ap_submit',{p_id:RESP,p_answer:{a:r.a,lang:r.lang,dev:r.dev,student:r.student||null,cls:r.cls||null,t:r.t}});
   try{localStorage.setItem('ap.sent.'+RESP,'1')}catch(_){}
   f.responses.push(r);V.last=r;V.student=null;hap('ok');V.pvDone=true;render();window.scrollTo(0,0)}
  catch(e){hap('err');if(btn){btn.disabled=false;btn.textContent=L('submit')}if(/closed/i.test(e.message)){f.accepting=false;render();return}toast(L('neterr'))}}
@@ -859,7 +865,7 @@ function vTranslate(f,l){
 
 /* ---------- collect ---------- */
 function vC(f){
- const cl=CL(f),t=T();const facts=[f.set.pin?'PIN set':'PIN not set yet',cl?esc(cl.name):'No '+t.list.toLowerCase(),f.set.timeLimit?f.set.timeLimit+' min limit':'No time limit',f.langs.length>1?f.langs.length+' languages':'',f.set.tts?'Read aloud on':'',f.set.quiz?(f.set.kScore?'Score shown':'Score hidden'):''].filter(Boolean);
+ const cl=CL(f),t=T();const facts=[f.set.pin?'PIN set':'PIN not set yet',CLS(f).length?esc(CLS(f).map(c=>c.name).join(', ')):'No '+t.list.toLowerCase(),f.set.timeLimit?f.set.timeLimit+' min limit':'No time limit',f.langs.length>1?f.langs.length+' languages':'',f.set.tts?'Read aloud on':'',f.set.quiz?(f.set.kScore?'Score shown':'Score hidden'):''].filter(Boolean);
  return `<div class="wrap"><div class="cgrid">
  <div class="card ccard"><span class="ui">${ic('kiosk')}</span><div><h3>Kiosk mode</h3><p>Hand this device round. Each person taps to start${f.langs.length>1?' and picks a language':''}, and the form resets after them or after 60 seconds without a touch. To leave, tap Exit at the top right and enter the PIN.</p><div class="facts">${facts.map(x=>`<span class="pill demo">${x}</span>`).join('')}</div><button class="btn" data-act="kiosk">${ic('kiosk')} Start kiosk</button> <button class="link" data-act="tab" data-t="s" style="margin-inline-start:10px">Change settings</button></div></div>
  ${ONLINE_ON?onCard(f):''}
@@ -874,9 +880,12 @@ function vC(f){
 function langPick(f,dark){if(f.langs.length<2)return '';return `<div class="langs" role="radiogroup" aria-label="Language" style="margin-top:18px">${f.langs.map(l=>`<button role="radio" aria-checked="${V.rlang===l}" class="${V.rlang===l?'on':''}" data-act="rlang" data-l="${l}" lang="${l}" ${dark?'':'style="color:var(--ink);border-color:var(--line);background:var(--card)"'}>${LANGS[l][0]}</button>`).join('')}</div>`}
 function vWelcome(f){const bg=f.brand.bg?`background-image:linear-gradient(#000a,#000a),url('${esc(f.brand.bg)}');background-size:cover;background-position:center`:'';
  return `<div class="kwel" style="${bg}"><div>${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<h2 lang="${V.rlang}">${esc(ftx(f,'title'))}</h2>${ftx(f,'desc')?`<p style="opacity:.88;margin:0 auto;max-width:44ch" lang="${V.rlang}">${esc(ftx(f,'desc'))}</p>`:''}${f.set.timeLimit?`<p class="kwtime">${ic('clock')}<span>${f.set.timeLimit} ${esc(L('tmin'))}</span></p>`:''}${langPick(f,1)}<button class="tap" data-act="kgo" lang="${V.rlang}" style="border:0">${esc(L('start'))}</button></div></div>`}
+function vClsPick(f){const t=T();
+ return `<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<h2 style="margin:0 0 4px;font-size:26px;line-height:1.15">${esc(ftx(f,'title'))}</h2><p class="mute" style="margin:0">Tap your ${esc(t.list.toLowerCase())} to begin.</p></div>
+ <div class="who" role="list">${CLS(f).map(c=>`<button role="listitem" data-act="pickcls" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div></div>`}
 function vPicker(f,k){
- const cl=CL(f);const done=new Set(f.responses.filter(r=>r.student).map(r=>r.student));
- return `<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<h2 style="margin:0 0 4px;font-size:26px;line-height:1.15">${esc(ftx(f,'title'))}</h2><p class="mute" style="margin:0">${esc(L('pick'))}</p></div>
+ const cl=CL(f);const done=new Set(f.responses.filter(r=>inCls(r,cl)).map(r=>r.student));const many=CLS(f).length>1;
+ return `<div class="wrap"><div class="card fh" style="--c:${f.c}">${f.brand.logo?`<img class="blogo" src="${esc(f.brand.logo)}" alt="">`:''}<h2 style="margin:0 0 4px;font-size:26px;line-height:1.15">${esc(ftx(f,'title'))}</h2><p class="mute" style="margin:0">${many?`<b>${esc(cl.name)}</b> · <button class="link" data-act="pickcls" data-id="" style="display:inline;min-height:0;padding:0">Change</button><br>`:''}${esc(L('pick'))}</p></div>
  ${cl.students.length>12?`<input class="field psearch" type="search" data-psearch="1" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}">`:''}
  <div class="who" role="list">${cl.students.map(n=>`<button role="listitem" data-act="pickname" data-n="${esc(n)}" data-name="${esc(n.toLowerCase())}" ${done.has(n)?'disabled aria-label="'+esc(n)+', already answered"':''}>${esc(n)}</button>`).join('')}</div>
  ${k?'':`<button class="link" data-act="pickname" data-n="" style="margin-top:12px">Preview without a name</button>`}</div>`;
@@ -910,7 +919,7 @@ function vPv(f){
   return `<div class="wrap" lang="${V.rlang}"><div class="card fh done" style="--c:${f.c}"><div class="ck">${ic('check')}</div><h2 style="margin:0 0 6px">${r&&r.student?esc(L('thanks'))+', '+esc(r.student)+'!':esc(L('thanks'))}</h2>${V.timeUp?`<p class="timeupmsg">${ic('clock')}<span>${esc(L('timeup'))}</span></p>`:''}<p class="mute">${esc(fConfirm(f))}</p>${sc}${k?`<p class="sm mute" id="kcount">${esc(Ln('nextIn',6))}</p><button class="btn" data-act="knext">${esc(L('next'))}</button>`:`${f.set.another&&!f.set.limit?`<button class="link" data-act="again">Submit another response</button>`:''}${f.set.summary&&!RMODE?`<br><button class="link" data-act="tab" data-t="r">See summary of results</button>`:''}`}</div></div>`}
  if(!f.accepting)return `<div class="wrap"><div class="card fh" style="--c:${f.c}"><h2 style="margin:0">${esc(f.title)}</h2><p class="mute">This form is no longer accepting responses.</p></div></div>`;
  if(!k&&f.set.limit&&f.responses.some(r=>r.mine))return `<div class="wrap"><div class="card fh" style="--c:${f.c}"><h2 style="margin:0">${esc(f.title)}</h2><p class="mute">You've already responded. This form allows one response per device.</p></div></div>`;
- if(CL(f)&&V.student===null)return vPicker(f,k);
+ if(CLS(f).length&&V.student===null)return CL(f)?vPicker(f,k):vClsPick(f);
  const branching=f.qs.some(x=>x.branch);
  let qs=f.qs.slice();if(f.set.shuffle&&!branching)qs=qs.filter(x=>x.type!=='section').sort(()=>Math.random()-.5);
  const real=f.qs.filter(x=>x.type!=='section');const one=real.length===1&&real[0].type==='faces';
@@ -945,7 +954,7 @@ function submitPv(f,force){
  if(!ok){hap('err');toast(L('fixreq'));fm.querySelector('[data-err]:not([hidden])')?.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});return}
  clearInterval(TL);try{speechSynthesis.cancel()}catch(_){}
  const ua=navigator.userAgent;const r={id:uid(),t:Date.now(),dev:/iPad|Tablet/i.test(ua)?'Tablet':/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer',a,mine:true,lang:V.rlang};
- if(V.student)r.student=V.student;
+ if(V.student){r.student=V.student;const c=CL(f);if(c)r.cls=c.id}
  if(V.view==='respond'){rSend(f,r);return}
  f.responses.push(r);V.last=r;V.student=null;save();hap('ok');V.pvDone=true;render();window.scrollTo(0,0);if(V.view==='kiosk')kioskTimer();
 }
@@ -1018,23 +1027,23 @@ function vPresent(f){
  <div class="pf"><button class="btn ghost" data-act="presnav" data-d="-1" ${V.pi?'':'disabled style="opacity:.4"'}>${ic('back')} Previous</button><button class="btn" data-act="reveal">${V.reveal?'Hide answer':'Show answer'}</button><button class="btn ghost" data-act="presnav" data-d="1" ${V.pi<items.length-1?'':'disabled style="opacity:.4"'}>Next <span style="display:inline-flex;transform:scaleX(-1)">${ic('back')}</span></button></div></div>`;
 }
 function vBook(c){
- const fs=S.forms.filter(f=>f.cls===c.id).sort((a,b)=>a.created-b.created);const anyQuiz=fs.some(f=>f.set.quiz);
- const cell=(f,s)=>{const rs=f.responses.filter(r=>r.student===s);if(!rs.length)return null;const r=rs.reduce((a,b)=>b.t>a.t?b:a);if(!f.set.quiz)return {t:'Done'};const g=grade(f,r.a);return g.total?{t:g.score+'/'+g.total,p:g.score/g.total}:{t:'Done'}};
+ const fs=S.forms.filter(f=>clsIds(f).includes(c.id)).sort((a,b)=>a.created-b.created);const anyQuiz=fs.some(f=>f.set.quiz);
+ const cell=(f,s)=>{const rs=f.responses.filter(r=>r.student===s&&inCls(r,c));if(!rs.length)return null;const r=rs.reduce((a,b)=>b.t>a.t?b:a);if(!f.set.quiz)return {t:'Done'};const g=grade(f,r.a);return g.total?{t:g.score+'/'+g.total,p:g.score/g.total}:{t:'Done'}};
  const rows=c.students.map(s=>{const cs=fs.map(f=>cell(f,s));const ps=cs.filter(z=>z&&z.p!==undefined).map(z=>z.p);return {s,cs,avg:ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length*100):null}});
  return `<div class="top"><div class="bar"><button class="ib" data-act="home" aria-label="Back to home">${ic('back')}</button><h1>${esc(c.name)}</h1><button class="ib" data-act="editcls" data-id="${c.id}" aria-label="Edit list">${ic('users')}</button></div></div>
  <div class="tool"><button class="btn ghost" style="min-height:40px" data-act="bookcsv" data-id="${c.id}">${ic('save')} Save table</button></div>
  <div class="wrap"><div class="card subrow"><span><span class="big">${c.students.length}</span> <b>${c.students.length===1?'person':'people'}</b></span><span class="pill">${plural(fs.length,'form')}</span></div>
  ${fs.length?`<div class="card scroll"><table class="book"><thead><tr><th>Name</th>${fs.map(f=>`<th title="${esc(f.title)}">${esc(f.title)}</th>`).join('')}${anyQuiz?'<th>Quiz average</th>':''}</tr></thead><tbody>
  ${rows.map(r=>`<tr><td><b>${esc(r.s)}</b></td>${r.cs.map(z=>`<td class="${z?'n':'mute'}">${z?esc(z.t):'–'}</td>`).join('')}${anyQuiz?`<td class="n">${r.avg===null?'–':r.avg+'%'}</td>`:''}</tr>`).join('')}</tbody></table></div>
- <p class="mute sm">Shows each person's latest answer. Open a form to see details.</p><div class="flist">${fs.map(f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title)}</b><span class="mute sm">${new Set(f.responses.filter(r=>r.student).map(r=>r.student)).size} of ${c.students.length} answered</span></span></button>`).join('')}</div>`
+ <p class="mute sm">Shows each person's latest answer. Open a form to see details.</p><div class="flist">${fs.map(f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title)}</b><span class="mute sm">${new Set(f.responses.filter(r=>inCls(r,c)).map(r=>r.student)).size} of ${c.students.length} answered</span></span></button>`).join('')}</div>`
  :`<div class="card"><p class="mute" style="margin:0">No forms use this list yet. Open a form, go to Settings and choose this list.</p></div>`}</div>`;
 }
-function bookCsv(c){const fs=S.forms.filter(f=>f.cls===c.id).sort((a,b)=>a.created-b.created);const qq=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- return [['Name',...fs.map(f=>f.title)].map(qq).join(','),...c.students.map(s=>[s,...fs.map(f=>{const rs=f.responses.filter(r=>r.student===s);if(!rs.length)return '';const r=rs.reduce((a,b)=>b.t>a.t?b:a);if(!f.set.quiz)return 'Done';const g=grade(f,r.a);return g.total?g.score+'/'+g.total:'Done'})].map(qq).join(','))].join('\n')}
+function bookCsv(c){const fs=S.forms.filter(f=>clsIds(f).includes(c.id)).sort((a,b)=>a.created-b.created);const qq=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ return [['Name',...fs.map(f=>f.title)].map(qq).join(','),...c.students.map(s=>[s,...fs.map(f=>{const rs=f.responses.filter(r=>r.student===s&&inCls(r,c));if(!rs.length)return '';const r=rs.reduce((a,b)=>b.t>a.t?b:a);if(!f.set.quiz)return 'Done';const g=grade(f,r.a);return g.total?g.score+'/'+g.total:'Done'})].map(qq).join(','))].join('\n')}
 function vClass(f){
- const cl=CL(f),t=T();if(!cl)return `<div class="card"><p class="mute" style="margin:0 0 10px">Choose a ${t.list.toLowerCase()} in Settings to see who has answered.</p><button class="btn ghost" data-act="tab" data-t="s">Open settings</button></div>`;
- const last={};f.responses.forEach(r=>{if(r.student&&(!last[r.student]||r.t>last[r.student].t))last[r.student]=r});const n=Object.keys(last).length;
- return `<div class="card"><div class="subrow"><b>${esc(cl.name)}</b><span class="pill">${n} of ${cl.students.length} answered</span></div><div style="overflow-x:auto"><table class="roster" style="margin-top:8px"><thead><tr><th>Name</th>${f.set.quiz?'<th>Score</th>':''}<th>Status</th></tr></thead><tbody>
+ const all=CLS(f),t=T();const cl=all.find(c=>c.id===V.rcls)||all[0];if(!cl)return `<div class="card"><p class="mute" style="margin:0 0 10px">Choose a ${t.list.toLowerCase()} in Settings to see who has answered.</p><button class="btn ghost" data-act="tab" data-t="s">Open settings</button></div>`;
+ const last={};f.responses.forEach(r=>{if(inCls(r,cl)&&(!last[r.student]||r.t>last[r.student].t))last[r.student]=r});const n=Object.keys(last).length;
+ return `${all.length>1?`<div class="chips" style="margin:0 0 10px">${all.map(c=>`<button class="chip ${c===cl?'on':''}" data-act="rcls" data-id="${c.id}" aria-pressed="${c===cl}">${esc(c.name)}</button>`).join('')}</div>`:''}<div class="card"><div class="subrow"><b>${esc(cl.name)}</b><span class="pill">${n} of ${cl.students.length} answered</span></div><div style="overflow-x:auto"><table class="roster" style="margin-top:8px"><thead><tr><th>Name</th>${f.set.quiz?'<th>Score</th>':''}<th>Status</th></tr></thead><tbody>
  ${cl.students.map(s=>{const r=last[s];const g=r&&f.set.quiz?grade(f,r.a):null;return `<tr><td>${esc(s)}</td>${f.set.quiz?`<td class="sc">${g&&g.total?g.score+' / '+g.total:'–'}</td>`:''}<td class="sm ${r?'':'mute'}">${r?'Done · '+new Date(r.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Not yet'}</td></tr>`}).join('')}</tbody></table></div></div>`;
 }
 function vInsights(f){
@@ -1051,14 +1060,14 @@ function vInsights(f){
  <p class="mute sm">"Times opened" counts each preview and each kiosk turn.</p>`;
 }
 function respTable(f){const qs=f.qs.filter(z=>z.type!=='section');const val=v=>{if(isImg(v))v='[photo]';if(v===true)v='Agreed';return String(Array.isArray(v)?v.join('; '):v??'')};
- const head=['Timestamp',...(CL(f)?['Name']:[]),...(f.langs.length>1?['Language']:[]),...(f.set.quiz?['Score']:[]),...qs.map(z=>qn(z,f))];
- const rows=f.responses.map(r=>[new Date(r.t).toLocaleString(),...(CL(f)?[r.student||'']:[]),...(f.langs.length>1?[LANGS[r.lang||'en'][0]]:[]),...(f.set.quiz?[(g=>g.total?g.score+'/'+g.total:'')(grade(f,r.a))]:[]),...qs.map(z=>r.a[z.id])].map(val));
+ const many=CLS(f).length>1;const head=['Timestamp',...(CLS(f).length?['Name']:[]),...(many?[T().list]:[]),...(f.langs.length>1?['Language']:[]),...(f.set.quiz?['Score']:[]),...qs.map(z=>qn(z,f))];
+ const rows=f.responses.map(r=>[new Date(r.t).toLocaleString(),...(CLS(f).length?[r.student||'']:[]),...(many?[(clsOf(f,r)||{}).name||'']:[]),...(f.langs.length>1?[LANGS[r.lang||'en'][0]]:[]),...(f.set.quiz?[(g=>g.total?g.score+'/'+g.total:'')(grade(f,r.a))]:[]),...qs.map(z=>r.a[z.id])].map(val));
  return {head,rows}}
 function csvText(f){const {head,rows}=respTable(f);const cell=v=>'"'+String(v).replace(/"/g,'""')+'"';return [head,...rows].map(r=>r.map(cell).join(',')).join('\n')}
 function reportText(f){const Lr=[f.title,'Report made '+new Date().toLocaleString(),plural(f.responses.length,'response'),''];
  if(f.set.quiz&&f.responses.length){const gs=f.responses.map(r=>grade(f,r.a));const tot=gs[0].total;if(tot){Lr.push('QUIZ',`Average score: ${fmt(gs.reduce((a,g)=>a+g.score,0)/gs.length)} / ${tot}`,`Full marks: ${gs.filter(g=>g.score===tot).length}`,'','Hardest questions first:');
   itemStats(f,keyedQs(f),gs).forEach((it,i)=>Lr.push(`${i+1}. ${qn(it.x,f)} — ${Math.round(it.right*100)}% right${it.top?`; most picked wrong answer: ${it.top[0]} (${it.top[1]})`:''}`));Lr.push('')}}
- const cl=CL(f);if(cl){const done=new Set(f.responses.filter(r=>r.student).map(r=>r.student));Lr.push(`${cl.name.toUpperCase()}: ${done.size} of ${cl.students.length} answered`,'Not yet: '+(cl.students.filter(s=>!done.has(s)).join(', ')||'none'),'')}
+ CLS(f).forEach(cl=>{const done=new Set(f.responses.filter(r=>inCls(r,cl)).map(r=>r.student));Lr.push(`${cl.name.toUpperCase()}: ${done.size} of ${cl.students.length} answered`,'Not yet: '+(cl.students.filter(s=>!done.has(s)).join(', ')||'none'),'')});
  Lr.push('QUESTIONS');f.qs.filter(x=>x.type!=='section').forEach((x,i)=>{const ans=f.responses.map(r=>r.a[x.id]).filter(v=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length));Lr.push(`${i+1}. ${qn(x,f)} (${plural(ans.length,'answer')})`);
   if(['mc','cb','dd','yesno','imgchoice'].includes(x.type))x.opts.forEach(o=>Lr.push(`   ${o}: ${ans.filter(v=>Array.isArray(v)?v.includes(o):v===o).length}`));
   else if(x.type==='nps'&&ans.length){const pr=ans.filter(v=>v>=9).length,de=ans.filter(v=>v<=6).length;Lr.push(`   NPS: ${Math.round((pr-de)/ans.length*100)}`)}
@@ -1077,7 +1086,7 @@ function exportSheet(f){const t=V.ex||'csv';const txt=t==='csv'?csvText(f):repor
  <button class="btn ghost wide" style="margin-top:8px" data-act="excopy">${ic('copy')} Copy</button></details>`)}
 function vR(f){
  if(f.set.lockResults&&f.set.pin&&!V.unlocked[f.id])return `<div class="wrap"><div class="card" style="text-align:center;padding:36px 18px"><div class="plus" style="margin:0 auto 12px">${ic('lock')}</div><h2 style="margin:0 0 6px">Results are locked</h2><p class="mute">Enter the form's PIN to see responses.</p><button class="btn" data-act="unlock">Unlock</button></div></div>`;
- const n=f.responses.length,demo=f.responses.filter(r=>r.demo).length,cl=CL(f);
+ const n=f.responses.length,demo=f.responses.filter(r=>r.demo).length,cl=CLS(f).length;
  const segs=[['sum','Summary'],...(cl?[['cls','People']]:[]),['ind','Individual'],['ins','Insights']];if(!segs.some(s=>s[0]===V.rtab))V.rtab='sum';
  let body='';
  if(!n&&V.rtab!=='cls')body=`<div class="card" style="text-align:center"><p class="mute">No responses yet. Start kiosk mode or open the preview to collect some.</p><button class="btn ghost" data-act="tab" data-t="c">Go to Collect</button></div>`;
@@ -1102,7 +1111,9 @@ function vS(f){
  return `<div class="wrap">
  <div class="gl">Quiz</div><div class="card" style="padding:4px 16px">${row('quiz','Make this a quiz','Mark correct answers and points on choice and yes/no questions. Responses are graded automatically.')}${f.set.quiz?row('showAns','Show score and correct answers','People see their result after submitting.')+row('kScore','Show scores in kiosk mode','Off keeps each result private from the next person in line.'):''}</div>
  <div class="gl">Kiosk &amp; people</div><div class="card" style="padding:4px 16px">
- <div class="srow"><div>${t.list}<small>People pick their name before answering.</small></div><select data-setsel="cls" aria-label="${t.list}"><option value="">None</option>${S.classes.map(c=>`<option value="${c.id}" ${f.cls===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+ <div class="srow" style="display:block"><div>${t.lists}<small>People pick their ${esc(t.list.toLowerCase())}${'' }, then their name, before answering. Tick one or more.</small></div>
+ ${S.classes.length?S.classes.map(c=>`<label class="subrow" style="padding:8px 0;cursor:pointer"><span><b>${esc(c.name)}</b> <span class="mute sm">${plural(c.students.length,t.p)}</span></span><input type="checkbox" class="sw" data-setcls="${c.id}" ${clsIds(f).includes(c.id)?'checked':''} aria-label="${esc(c.name)}"></label>`).join(''):`<p class="mute sm" style="margin:6px 0">No ${esc(t.lists.toLowerCase())} yet.</p>`}
+ <button class="link" data-act="editcls" data-id="" style="margin:4px 0 6px">+ ${esc(t.newl)}</button></div>
  <div class="srow"><div>Time limit per person<small>Answers are submitted automatically when time runs out.</small></div><select data-setsel="timeLimit" aria-label="Time limit">${[0,1,2,3,5,10,15,20,30].map(m=>`<option value="${m}" ${f.set.timeLimit==m?'selected':''}>${m?m+' min':'Off'}</option>`).join('')}</select></div>
  <div class="srow"><div>Kiosk PIN<small>${f.set.pin?'A PIN is set.':'Not set yet. You will choose one when kiosk mode starts.'}</small></div><button class="btn ghost" data-act="setpin">${f.set.pin?'Change':'Set PIN'}</button></div>
  ${row('lockResults','Lock results with the PIN','Hide responses until the PIN is entered.')}</div>
@@ -1133,7 +1144,7 @@ async function saveFile(name,text,mime){hap('tap');if(NATIVE&&nat({t:'file',name
 function savePdf(name,html){hap('tap');if(NATIVE&&nat({t:'pdf',name,html}))return;
  if(DL){const n2=name.replace(/\.pdf$/,'.html');DL.save({filename:n2,data:html}).then(()=>toast('Saved as a web page. The app saves a real PDF')).catch(()=>toast('The file was not saved'));return}
  try{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);const d=fr.contentDocument;d.open();d.write(html);d.close();setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(_){toast('Printing is blocked here')}setTimeout(()=>fr.remove(),3000)},250)}catch(_){toast('Printing is blocked here')}}
-function reportHtml(f){const {head,rows}=respTable(f);const many=head.length>7;const meta=1+(CL(f)?1:0)+(f.langs.length>1?1:0)+(f.set.quiz?1:0);
+function reportHtml(f){const {head,rows}=respTable(f);const many=head.length>7;const meta=1+(CLS(f).length?1:0)+(CLS(f).length>1?1:0)+(f.langs.length>1?1:0)+(f.set.quiz?1:0);
  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(f.title)}</title><style>@page{size:A4 ${many?'landscape':'portrait'};margin:12mm}body{font:${many?'9.5px':'11px'}/1.4 -apple-system,Helvetica,Arial,sans-serif;color:#1c1a19;margin:0}h1{font-size:18px;margin:0 0 2px}.m{color:#686260;margin:0 0 12px}table{width:100%;border-collapse:collapse;table-layout:auto}thead{display:table-header-group}th,td{border:1px solid #d9d3cc;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#f3efea;font-weight:700}tr{page-break-inside:avoid}tbody tr:nth-child(even) td{background:#faf8f5}th.nw,td.nw{white-space:nowrap}footer{margin-top:14px;color:#686260;font-size:9.5px}</style></head><body><h1>${esc(f.title)}</h1><p class="m">${esc(plural(rows.length,'response'))} · Exported ${esc(new Date().toLocaleString())}</p>${rows.length?`<table><thead><tr>${head.map((h,k)=>`<th${k<meta?' class="nw"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,k)=>`<td${k<meta?' class="nw"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>No responses yet.</p>'}<footer>Made with AnswerPass</footer></body></html>`}
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){modal(`<h2>Copy this text</h2><p class="mute sm">Copying was blocked here. Select the text and copy it yourself.</p><textarea class="field" style="height:160px;font-size:13px" readonly>${esc(t)}</textarea><button class="btn wide" data-act="close" style="margin-top:8px">Done</button>`)}}
 const formCode=f=>'FF1:'+b64(JSON.stringify({title:f.title,desc:f.desc,c:f.c,qs:f.qs,langs:f.langs,tr:f.tr,set:{...f.set,pin:'',lockResults:false}}));
@@ -1142,8 +1153,8 @@ function pinSetter(after){const has=!!F().set.pin;const tip='<p class="sm mute" 
  if(after==='kiosk'&&has){modal(`<h2>Start kiosk mode</h2><p class="mute">People can only answer this form. To leave, tap <b>Exit</b> at the top right and enter your PIN.</p><button class="btn wide" data-act="kstart">${ic('kiosk')} Start</button><button class="link" style="display:block;margin:6px auto 0" data-act="setpin" data-after="kiosk">Change PIN first</button>${tip}`);return}
  const pf=(id,l)=>`<label class="sm" style="display:block;font-weight:700;margin-top:10px">${l}<input id="${id}" class="field pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••"></label>`;
  modal(`<h2>${has?'Change your PIN':'Create your PIN'}</h2><p class="mute" style="margin:0">${after==='kiosk'?'You need your own PIN to leave kiosk mode. Pick 4 digits that only you know.':'Pick 4 digits that only you know. The PIN ends kiosk mode and unlocks locked results.'}</p>${pf('kpin','New PIN')}${pf('kpin2','Type it again')}<p class="sm mute" style="margin:6px 0 0">Easy PINs such as 1234, 1111 or 1212 are not allowed.</p><button class="btn wide" style="margin-top:12px" data-act="savepin" data-after="${after||''}">${after==='kiosk'?ic('kiosk')+' Save and start':'Save PIN'}</button>${after==='kiosk'?tip:''}`);setTimeout(()=>$('#kpin')?.focus(),80)}
-function startKiosk(f){f.views++;save();V.view='kiosk';V.kwel=true;V.pvDone=false;V.student=null;V.rlang='en';try{const fp=document.documentElement.requestFullscreen?.();fp&&fp.catch(()=>{})}catch(_){}render();window.scrollTo(0,0)}
-function fixState(){S.v=3;S.onboarded=true;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text:1,contrast:false};S.retention=S.retention||0;S.forms.forEach(f=>{f.set={...SET0,...(f.set||{})};f.langs=['en'];f.tr=f.tr||{};f.brand=f.brand||{};f.responses=f.responses||[]})}
+function startKiosk(f){V.pcls=null;f.views++;save();V.view='kiosk';V.kwel=true;V.pvDone=false;V.student=null;V.rlang='en';try{const fp=document.documentElement.requestFullscreen?.();fp&&fp.catch(()=>{})}catch(_){}render();window.scrollTo(0,0)}
+function fixState(){S.v=3;S.onboarded=true;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text:1,contrast:false};S.retention=S.retention||0;S.forms.forEach(f=>{f.set={...SET0,...(f.set||{})};f.langs=['en'];if(typeof f.cls==='string'){const id=f.cls;(f.responses||[]).forEach(r=>{if(r.student&&!r.cls)r.cls=id});f.cls=[id]};f.tr=f.tr||{};f.brand=f.brand||{};f.responses=f.responses||[]})}
 function restoreFrom(v){let d;try{v=v.trim();if(!v.startsWith('FFB:'))throw 0;d=JSON.parse(unb64(v.slice(4)));if(!Array.isArray(d.forms))throw 0}catch(e){toast('That is not a valid backup');return}
  confirmBox('Replace everything on this device?','Restore',()=>{S=d;fixState();save();applyA11y();go('home');toast('Backup restored')},'Your current forms, lists and responses will be replaced by the backup.')}
 function applyA11y(){document.body.style.zoom=S.a11y.text===1?'':S.a11y.text;document.documentElement.classList.toggle('tx-big',S.a11y.text>1);document.documentElement.style.setProperty('--z',String(S.a11y.text||1));if(S.a11y.contrast)document.documentElement.dataset.contrast='1';else delete document.documentElement.dataset.contrast}
@@ -1229,13 +1240,15 @@ document.addEventListener('click',e=>{
  case 'rk':{const li=b.closest('li'),ol=li.parentElement;const d=+b.dataset.d;if(d<0&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);else if(d>0&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);[...ol.children].forEach((z,k)=>z.querySelector('.num').textContent=k+1);ol.closest('[data-pq]').dataset.touched=1;b.focus();prog();break}
  case 'speak':speakQ(f,b.dataset.q);break;
  case 'again':V.timeUp=false;V.pvDone=false;f.views++;save();render();break;
+ case 'rcls':V.rcls=b.dataset.id;render();break;
+ case 'pickcls':V.pcls=b.dataset.id||null;V.student=null;render();window.scrollTo(0,0);break;
  case 'pickname':V.student=b.dataset.n||'';render();window.scrollTo(0,0);break;
  case 'notme':V.student=null;render();break;
  case 'kiosk':if(!f.qs.some(z=>z.type!=='section')){toast('Add a question first');return}if(dirty(f)||f.draft){modal(`<h2>Save this form first</h2><p class="mute">Kiosk mode uses the saved form. ${f.draft&&!dirty(f)?'This form is in Drafts.':'Some changes are not saved yet.'}</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1" data-act="kgsave">Save and continue</button></div>`);return}pinSetter('kiosk');break;
  case 'kgsave':commit(f,false);closeModal();pinSetter('kiosk');break;
  case 'setpin':pinSetter(b.dataset.after||'');break;
  case 'kstart':closeModal();startKiosk(f);break;
- case 'savepin':{const p=$('#kpin').value.trim(),p2=$('#kpin2').value.trim();if(!/^\d{4}$/.test(p)){hap('err');toast('Enter exactly 4 digits');return}if(weakPin(p)){hap('err');toast('That PIN is too easy to guess. Try another');return}if(p!==p2){hap('err');toast('The two PINs do not match');$('#kpin2').value='';$('#kpin2').focus();return}f.set.pin=p;save();closeModal();hap('ok');
+ case 'savepin':{const p=$('#kpin').value.trim(),p2=$('#kpin2').value.trim();if(!/^\d{4}$/.test(p)){hap('err');toast('Enter exactly 4 digits');return}if(weakPin(p)){hap('err');toast('That PIN is too easy to guess. Try another');return}if(p!==p2){hap('err');toast('The two PINs do not match');$('#kpin2').value='';$('#kpin2').focus();return}f.set.pin=p;if(ED.id===f.id&&ED.base){const d=JSON.parse(ED.base),i=DEF.indexOf('set');d[i]={...(d[i]||{}),pin:p};ED.base=JSON.stringify(d)}save();closeModal();hap('ok');
   if(b.dataset.after==='kiosk')startKiosk(f);else{render();toast('PIN saved')}break}
  case 'knext':kNext();break;
  case 'kgo':V.timeUp=false;V.kwel=false;render();window.scrollTo(0,0);break;
@@ -1275,8 +1288,8 @@ document.addEventListener('click',e=>{
   <div style="display:flex;gap:10px;margin-top:10px">${c?`<button class="btn ghost" style="flex:1;color:var(--red)" data-act="delcls" data-id="${c.id}">Delete</button>`:''}<button class="btn" style="flex:2" data-act="savecls" data-id="${c?c.id:''}">Save</button></div>`);break}
  case 'savecls':{const name=$('#cname').value.trim();const st=[...new Set($('#cstud').value.split('\n').map(z=>z.trim()).filter(Boolean))];if(!name||!st.length){toast('Add a name and at least one person');return}
   let c=S.classes.find(z=>z.id===b.dataset.id);if(c){c.name=name;c.students=st;delete c.demo}else S.classes.push({id:uid(),name,students:st});save();closeModal();render();toast('List saved');break}
- case 'delcls':{const id=b.dataset.id;closeModal();confirmBox('Delete this list?','Delete',()=>{S.classes=S.classes.filter(z=>z.id!==id);S.forms.forEach(z=>{if(z.cls===id)z.cls=null});save();go('home')},'Forms using it will no longer ask for names. Responses keep their names.');break}
- case 'wipestud':confirmBox('Delete all people data?','Delete',()=>{S.classes=[];S.forms.forEach(z=>{z.cls=null;z.responses.forEach(r=>delete r.student)});save();render();toast('People data deleted')},'Every list is removed and names are taken off every response.');break;
+ case 'delcls':{const id=b.dataset.id;closeModal();confirmBox('Delete this list?','Delete',()=>{S.classes=S.classes.filter(z=>z.id!==id);S.forms.forEach(z=>{z.cls=clsIds(z).filter(x=>x!==id)});save();go('home')},'Forms using it will no longer ask for names. Responses keep their names.');break}
+ case 'wipestud':confirmBox('Delete all people data?','Delete',()=>{S.classes=[];S.forms.forEach(z=>{z.cls=[];z.responses.forEach(r=>delete r.student)});save();render();toast('People data deleted')},'Every list is removed and names are taken off every response.');break;
  case 'textsize':S.a11y.text=+b.dataset.v;save();applyA11y();render();break;
  case 'import':modal(`<h2>Import a form</h2><p class="mute sm">Paste a form code. It starts with FF1:</p><textarea id="impTxt" class="field" style="height:120px;font-size:13px" aria-label="Form code"></textarea><button class="btn wide" style="margin-top:10px" data-act="doimport">Import</button>`);break;
  case 'doimport':{const v=$('#impTxt').value.trim();try{if(!v.startsWith('FF1:'))throw 0;const d=JSON.parse(unb64(v.slice(4)));if(!Array.isArray(d.qs))throw 0;const map={};const qs2=d.qs.map(z=>{const n={...z,id:uid()};map[z.id]=n.id;return n});qs2.forEach(z=>{if(z.jump)for(const k in z.jump)if(map[z.jump[k]])z.jump[k]=map[z.jump[k]]});
@@ -1315,6 +1328,7 @@ document.addEventListener('change',e=>{
  const f=F();if(!f)return;
  if(t.dataset.set){const k=t.dataset.set;if(k==='accepting')f.accepting=t.checked;else f.set[k]=t.checked;
   if(k==='lockResults'&&t.checked&&!f.set.pin){save();pinSetter('');return}save();if(k==='accepting'){toast('Saved');if(f.online)onPush(f)}if(['quiz','lockResults'].includes(k))render();return}
+ if(t.dataset.setcls){const id=t.dataset.setcls;const a=clsIds(f).filter(z=>z!==id&&S.classes.some(c=>c.id===z));if(t.checked)a.push(id);f.cls=a;save();render();return}
  if(t.dataset.setsel){const k=t.dataset.setsel;if(k==='cls')f.cls=t.value||null;else f.set[k]=+t.value;save();render();return}
  if(t.dataset.addlang){const l=t.value;if(l&&!f.langs.includes(l)){f.langs.push(l);save();render();toast(LANGS[l][0]+' added. Translate your questions in Build')}return}
  if(t.dataset.brand){const fl=t.files[0];if(!fl)return;const k=t.dataset.brand;readImg(fl,k==='logo'?400:1280,k==='logo'?.85:.72).then(d=>{f.brand[k]=d;save();render();toast(k==='logo'?'Logo added':'Welcome picture added')}).catch(()=>toast('That image could not be opened'));return}
