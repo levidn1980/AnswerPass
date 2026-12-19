@@ -118,5 +118,8 @@ do $$ begin
     execute 'grant execute on function public.ap_publish(jsonb, text), public.ap_update(uuid, text, jsonb, boolean),
       public.ap_get(uuid), public.ap_submit(uuid, jsonb), public.ap_pull(uuid, text, timestamptz),
       public.ap_delr(uuid, text, uuid), public.ap_clear(uuid, text), public.ap_delete(uuid, text) to anon';
+    execute 'revoke execute on function public.ap_publish(jsonb, text), public.ap_update(uuid, text, jsonb, boolean),
+      public.ap_get(uuid), public.ap_submit(uuid, jsonb), public.ap_pull(uuid, text, timestamptz),
+      public.ap_delr(uuid, text, uuid), public.ap_clear(uuid, text), public.ap_delete(uuid, text) from authenticated, public';
   end if;
 end $$;
