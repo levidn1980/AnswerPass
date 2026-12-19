@@ -50,6 +50,8 @@ RESULTS THAT ARE READY WHEN YOU ARE
 • Charts for every question, word clouds for written answers
 • Who has answered and who hasn't
 • Hardest questions and the wrong answers picked most
+• Turn any link into a QR code and show it full screen for people to scan
+• Copy a form code to open the same form on another iPhone
 • Save every response as a spreadsheet (CSV) or a printable PDF table to the Files app, or send it with AirDrop, Mail or Messages
 
 YOURS, AND PRIVATE
@@ -76,6 +78,7 @@ AnswerPass is designed for iPhone. On iPad it runs in iPhone compatibility mode.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
 To leave kiosk mode: tap "Exit" (lock icon) at the top right, then enter 2468.
 To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF file". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
+QR code: open any form → Collect → "QR code & form code" → paste a link (for example https://apple.com) → the QR code appears → "Full screen".
 Haptic feedback plays when an answer is chosen, when a form is submitted and when a wrong PIN is entered (Settings → Haptics).
 The starter forms contain demo responses so the charts are not empty; they can be removed from the home screen ("Remove demo data").
 
