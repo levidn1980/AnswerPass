@@ -1,0 +1,1 @@
+quiz,kiosk,classroom,exit ticket,survey,feedback,check-in,poll,form,teacher,nps,offline,grading

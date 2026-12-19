@@ -54,3 +54,55 @@ workflows:
         auth: integration
         submit_to_testflight: false       # true = also send to Apple beta review (needs Test Information filled in TestFlight)
         submit_to_app_store: false        # set to true once the store listing is complete
+
+  # Sends the store listing (text, links, screenshots, review notes) to App Store Connect.
+  # It does NOT build the app, does NOT upload a build and does NOT submit for review.
+  # Start it by hand: Start new build → choose "AnswerPass - Store listing".
+  app-store-metadata:
+    name: AnswerPass - Store listing
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic        # same API key integration as the build workflow
+    environment:
+      groups:
+        - review_contact                  # your name, email, phone: kept on Codemagic, never in this public repo
+      vars:
+        BUNDLE_ID: com.levidn.answerpass
+        APP_VERSION: "1.0.0"
+    scripts:
+      - name: Write the API key file for fastlane (temporary, not saved)
+        script: |
+          python3 - <<'PY'
+          import json, os
+          json.dump({"key_id": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"],
+                     "issuer_id": os.environ["APP_STORE_CONNECT_ISSUER_ID"],
+                     "key": os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
+                     "in_house": False}, open("asc_key.json", "w"))
+          PY
+      - name: Add your contact details from the review_contact group
+        script: |
+          R=fastlane/metadata/review_information
+          put() { if [ -n "$2" ]; then printf '%s\n' "$2" > "$1"; else echo "Skipped $1 (variable is empty)"; fi; }
+          put $R/first_name.txt     "$REVIEW_FIRST_NAME"
+          put $R/last_name.txt      "$REVIEW_LAST_NAME"
+          put $R/email_address.txt  "$REVIEW_EMAIL"
+          put $R/phone_number.txt   "$REVIEW_PHONE"
+          [ -n "$COPYRIGHT_NAME" ] && echo "$(date +%Y) $COPYRIGHT_NAME" > fastlane/metadata/copyright.txt || echo "Skipped copyright"
+      - name: Upload the store listing (no build, no submit)
+        script: |
+          command -v fastlane >/dev/null || gem install fastlane --no-document
+          fastlane deliver \
+            --api_key_path asc_key.json \
+            --app_identifier "$BUNDLE_ID" \
+            --app_version "$APP_VERSION" \
+            --platform ios \
+            --metadata_path fastlane/metadata \
+            --screenshots_path fastlane/screenshots \
+            --skip_binary_upload true \
+            --overwrite_screenshots true \
+            --submit_for_review false \
+            --automatic_release false \
+            --run_precheck_before_submit false \
+            --force true
+          rm -f asc_key.json

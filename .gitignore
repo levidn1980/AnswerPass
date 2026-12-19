@@ -7,3 +7,11 @@ dist/
 *.p8
 *.mobileprovision
 .DS_Store
+# filled in on Codemagic from the review_contact variables (personal, never committed)
+fastlane/metadata/review_information/first_name.txt
+fastlane/metadata/review_information/last_name.txt
+fastlane/metadata/review_information/phone_number.txt
+fastlane/metadata/review_information/email_address.txt
+fastlane/metadata/copyright.txt
+fastlane/report.xml
+asc_key.json

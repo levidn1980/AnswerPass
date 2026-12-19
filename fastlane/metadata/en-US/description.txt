@@ -1,0 +1,46 @@
+AnswerPass turns one iPhone into a quiz, check-in and feedback station that people pass from hand to hand. No accounts, no sign-up for anyone answering, and it keeps working without internet.
+
+BUILT FOR ONE SHARED DEVICE
+• Kiosk mode: each person taps to start, answers, and the form resets for the next person
+• Leave kiosk mode only with your own 4-digit PIN (tap Exit at the top). Easy PINs such as 1234 are blocked
+• Answers left half-done are cleared automatically after 60 seconds
+• Step-by-step help to lock the phone with Guided Access
+
+CLASSROOM QUIZZES
+• Students pick their name from your class list, then take their turn
+• Answer keys, points and partial credit, graded instantly
+• Optional time limit with automatic submit
+• Hide scores so the next student can't see them
+• Gradebook across every quiz, saved as a spreadsheet file
+• Present mode: show the hardest questions on a big screen, without names
+
+FEEDBACK, CHECK-IN AND VOTES
+• One-tap face ratings for the counter or the classroom door
+• Star ratings and 0–10 recommend scores with an automatic NPS
+• Guest lists with name search for event check-in
+• Ranking, picture choice, yes/no, photo, consent and 13 more question types
+• "Skip to" branching: unhappy answers can lead to "What went wrong?"
+
+EVERY LANGUAGE AT THE TABLE
+• People choose English, Tiếng Việt, Español, Français, Deutsch, 中文, 日本語 or 한국어 before they start
+• Buttons and labels are translated for you; you translate your own questions
+• Optional "Read aloud" for each question, in the chosen language
+
+RESULTS THAT ARE READY WHEN YOU ARE
+• Charts for every question, word clouds for written answers
+• Who has answered and who hasn't
+• Hardest questions and the wrong answers picked most
+• Turn any link into a QR code and show it full screen for people to scan
+• Copy a form code to open the same form on another iPhone
+• Save every response as a spreadsheet (CSV) or a printable PDF table to the Files app, or send it with AirDrop, Mail or Messages
+
+YOURS, AND PRIVATE
+• Everything is stored on your device
+• Optional automatic deletion of named answers after 7, 30, 90 or 365 days
+• Save a backup file and restore it on another iPhone
+• Large text, high contrast and gentle haptic feedback
+• Your logo and a welcome picture on the start screen
+
+Build at your own pace: tap Save when a form is ready, or keep unfinished forms in Drafts.
+
+Spaces for classrooms, shops and front desks, events, teams and families give you templates to start in seconds.
