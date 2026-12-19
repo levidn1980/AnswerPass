@@ -815,6 +815,9 @@ async function xlsxFirstCol(buf){const dp=new DOMParser();const ss=await unzipEn
  [...doc.getElementsByTagName('row')].forEach(r=>{const cells=[...r.getElementsByTagName('c')].map(c=>{const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];const txt=t==='s'?strs[+(v&&v.textContent)]:t==='inlineStr'?[...c.getElementsByTagName('t')].map(z=>z.textContent).join(''):(v?v.textContent:'');return {col:(c.getAttribute('r')||'').replace(/\d+/g,''),txt:txt??''}}).filter(c=>String(c.txt).trim());
   if(!cells.length)return;let v=cells[0].txt;if(/^\d+$/.test(String(v).trim())&&cells[1])v=cells[1].txt;out.push(v)});return out}
 async function readNames(fl){if(/\.xlsx$/i.test(fl.name)){return cleanNames(await xlsxFirstCol(await fl.arrayBuffer()))}return cleanNames(csvFirstCol(await fl.text()))}
+/* combine two copies of a form: answers are matched question by question (same type and same wording) */
+function qMap(dst,src){const used=new Set(),m={};const key=x=>x.type+'|'+String(x.title||'').trim().toLowerCase();
+ src.qs.forEach(x=>{if(x.type==='section')return;const y=dst.qs.find(z=>z.type!=='section'&&!used.has(z.id)&&key(z)===key(x));if(y){used.add(y.id);m[x.id]=y.id}});return m}
 function shareSheet(f){modal(`<div class="subrow"><h2>Share</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div>
  <h3 class="cat" style="margin-top:6px">QR code from a link</h3><p class="sm mute" style="margin:0 0 10px">Paste any link, such as a website, a sign-up page or your social page. People point their camera at the code to open it.</p>
  <label class="tsearch">${ic('link')}<input id="qrlink" data-qrlink="1" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste a link, e.g. https://…" value="${esc(f.qrLink||'')}" aria-label="Link for the QR code"></label>
@@ -1172,7 +1175,7 @@ function vS(f){
  <div class="srow"><div>Confirmation message<input id="confirm" class="field" value="${esc(f.set.confirm)}" aria-label="Confirmation message"></div></div>
  ${row('another','Show link to submit another response')}${row('summary','Show results summary','Outside kiosk mode, people can see the summary after submitting.')}</div>
  <div class="gl">Form</div><div class="card" style="padding:4px 16px"><div class="srow"><div>Colour</div><div style="display:flex;gap:6px;flex-wrap:wrap">${PAL.map(c=>`<button data-act="color" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${f.c===c}" style="width:34px;height:34px;border-radius:50%;background:${c};outline:${f.c===c?'3px solid var(--ink)':'0'};outline-offset:2px"></button>`).join('')}</div></div>
- <div class="srow"><div>Duplicate form</div><button class="btn ghost" data-act="dupform">Duplicate</button></div><div class="srow"><div>Delete form<small>Removes the form and all its responses.</small></div><button class="btn" style="background:var(--red)" data-act="delform">Delete</button></div></div></div>`;
+ <div class="srow"><div>Duplicate form</div><button class="btn ghost" data-act="dupform">Duplicate</button></div><div class="srow"><div>Combine with another form<small>Made the same form twice? Move the other copy's answers in here, then delete that copy.</small></div><button class="btn ghost" data-act="mergepick">Combine</button></div><div class="srow"><div>Delete form<small>Removes the form and all its responses.</small></div><button class="btn" style="background:var(--red)" data-act="delform">Delete</button></div></div></div>`;
 }
 
 /* ---------- modal & helpers ---------- */
@@ -1336,6 +1339,18 @@ document.addEventListener('click',e=>{
  case 'rmlang':{const l=b.dataset.l;f.langs=f.langs.filter(z=>z!==l);save();render();toast(LANGS[l][0]+' removed. Translations are kept if you add it again');break}
  case 'rmbrand':delete f.brand[b.dataset.k];save();render();break;
  case 'brandall':confirmBox('Use this branding on all forms?','Apply',()=>{S.forms.forEach(z=>{z.brand={...f.brand};z.c=f.c});save();render();toast('Branding applied to all forms')},'Every form gets this logo, welcome picture and colour.');break;
+ case 'mergepick':{if(dirty(f)){toast('Save or discard your changes first');break}
+  const others=S.forms.filter(z=>z!==f).map(z=>({z,n:Object.keys(qMap(f,z)).length,tot:z.qs.filter(x=>x.type!=='section').length})).filter(o=>o.n>0).sort((a,b)=>b.n-a.n);
+  if(!others.length){toast('No other form has the same questions');break}
+  modal(`<div class="subrow"><h2>Combine with…</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div><p class="mute sm" style="margin:0 0 10px">Choose the copy whose answers should move into “${esc(f.title||'New Form')}”.</p><div class="flist">${others.map(({z,n,tot})=>`<button class="card fi" style="--c:${z.c}" data-act="mergeform" data-id="${z.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(z.title||'New Form')}</b><span class="mute sm">${n} of ${tot} questions match · ${plural(z.responses.length,'response')}${CLS(z).length?' · '+esc(CLS(z).map(c=>c.name).join(', ')):''}</span></span></button>`).join('')}</div>`);break}
+ case 'mergeform':{const src=S.forms.find(z=>z.id===b.dataset.id);if(!src)break;const m=qMap(f,src);const tot=src.qs.filter(x=>x.type!=='section').length,miss=tot-Object.keys(m).length;
+  modal(`<h2>Combine the two forms?</h2><p>${plural(src.responses.length,'response')} from “${esc(src.title||'New Form')}” move into this form${CLS(src).length?', with its '+esc(T().lists.toLowerCase())+' ('+esc(CLS(src).map(c=>c.name).join(', '))+')':''}. Then “${esc(src.title||'New Form')}” is deleted${src.online?', and its QR code stops working':''}.</p>${miss?`<p class="mute sm">${plural(miss,'question')} in that copy ${miss===1?'is':'are'} not in this form, so ${miss===1?'its answers are':'their answers are'} left out.</p>`:''}<div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1" data-act="mergeyes" data-id="${src.id}">Combine</button></div>`);break}
+ case 'mergeyes':{const src=S.forms.find(z=>z.id===b.dataset.id);if(!src)break;closeModal();(async()=>{
+  if(src.online&&ONLINE_ON){await onPull(src,true);try{await api('ap_delete',{p_id:src.online.id,p_secret:src.online.s})}catch(e){toast(netMsg('Could not reach the server. Try again later',e));return}}
+  const m=qMap(f,src);let n=0;src.responses.forEach(r=>{const a={};for(const k in r.a){if(k==='_email')a[k]=r.a[k];else if(m[k])a[m[k]]=r.a[k]}const r2={...r,a};if(f.responses.some(z=>z.id===r2.id))r2.id=uid();f.responses.push(r2);n++});
+  f.responses.sort((x,y)=>x.t-y.t);f.views=(f.views||0)+(src.views||0);
+  const ids=[...new Set([...clsIds(f),...clsIds(src)])];if(ids.length!==clsIds(f).length)f.cls=ids;
+  S.forms=S.forms.filter(z=>z!==src);commit(f,f.draft);hap('ok');toast(plural(n,'response')+' moved into this form')})();break}
  case 'dupform':{if(dirty(f)){toast('Save or discard your changes first');return}const c=JSON.parse(JSON.stringify(f));c.id=uid();c.title='Copy of '+f.title;c.responses=[];c.views=0;c.created=Date.now();c.demo=false;c.draft=true;S.forms.push(c);edOpen(c,true);save();V.fid=c.id;go('ed',{tab:'q'});toast('Form duplicated');break}
  case 'delform':confirmBox('Delete this form?','Delete form',()=>{if(f.online&&ONLINE_ON)api('ap_delete',{p_id:f.online.id,p_secret:f.online.s}).catch(()=>{});S.forms=S.forms.filter(z=>z.id!==f.id);save();go('home');toast('Form deleted')});break;
  case 'opencls':V.cid=b.dataset.id;go('class');break;
