@@ -47,11 +47,6 @@ FEEDBACK, CHECK-IN AND VOTES
 • Ranking, picture choice, yes/no, photo, consent and 13 more question types
 • "Skip to" branching: unhappy answers can lead to "What went wrong?"
 
-EVERY LANGUAGE AT THE TABLE
-• People choose English, Tiếng Việt, Español, Français, Deutsch, 中文, 日本語 or 한국어 before they start
-• Buttons and labels are translated for you; you translate your own questions
-• Optional "Read aloud" for each question, in the chosen language
-
 RESULTS THAT ARE READY WHEN YOU ARE
 • Charts for every question, word clouds for written answers
 • Who has answered and who hasn't
@@ -64,7 +59,7 @@ YOURS, AND PRIVATE
 • Everything is stored on your device, unless you share a form with a QR code
 • Optional automatic deletion of named answers after 7, 30, 90 or 365 days
 • Save a backup file and restore it on another iPhone
-• Large text, high contrast and gentle haptic feedback
+• Read questions aloud, large text, high contrast and gentle haptic feedback
 • Your logo and a welcome picture on the start screen
 
 Build at your own pace: tap Save when a form is ready, or keep unfinished forms in Drafts.
@@ -122,6 +117,6 @@ Rules these screenshots follow (to avoid a spam or metadata rejection):
 | 2 | Timed quizzes, graded instantly. |
 | 3 | See who's done at a glance. |
 | 4 | Find the question everyone missed. |
-| 5 | Ask in their language. |
+| 5 | Or on their own phones. |
 | 6 | One tap to answer. |
 | 7 | 18 question types, with branching. |
