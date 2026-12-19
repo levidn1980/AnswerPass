@@ -9,11 +9,14 @@ BUILT FOR ONE SHARED DEVICE
 OR ON THEIR OWN PHONES
 • Create a QR code for any form and show it full screen
 • People scan it and answer in the browser, with no app or account
-• Answers come back to your iPhone; answer keys never leave it
+• Answers come back to your iPhone by themselves while Results is open; answer keys never leave it
 • Pause answers or stop sharing at any time
 
 CLASSROOM QUIZZES
 • Students pick their name from your class list, then take their turn
+• Use one quiz with several classes: each class gets its own results
+• Import a class list from Excel or a CSV file
+• Copy questions from one form into another
 • Answer keys, points and partial credit, graded instantly
 • Optional time limit with automatic submit
 • Hide scores so the next student can't see them

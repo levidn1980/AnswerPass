@@ -29,11 +29,14 @@ BUILT FOR ONE SHARED DEVICE
 OR ON THEIR OWN PHONES
 • Create a QR code for any form and show it full screen
 • People scan it and answer in the browser, with no app or account
-• Answers come back to your iPhone; answer keys never leave it
+• Answers come back to your iPhone by themselves while Results is open; answer keys never leave it
 • Pause answers or stop sharing at any time
 
 CLASSROOM QUIZZES
 • Students pick their name from your class list, then take their turn
+• Use one quiz with several classes: each class gets its own results
+• Import a class list from Excel or a CSV file
+• Copy questions from one form into another
 • Answer keys, points and partial credit, graded instantly
 • Optional time limit with automatic submit
 • Hide scores so the next student can't see them
@@ -72,6 +75,7 @@ First release of AnswerPass.
 
 ## App Review notes (paste into "Notes" for the reviewer)
 
+What makes AnswerPass different: it is built for ONE shared iPhone that is passed from person to person (a classroom, a shop counter, an event desk). There are no accounts for the teacher or for the people answering, it works offline, and it is protected by the teacher's own kiosk PIN. Survey apps in the store need an online account and a separate device per person; AnswerPass does not.
 AnswerPass needs no sign-in. Everything works offline except the optional QR code that lets people answer on their own phones.
 On first launch, a short 3-step guide explains the app (it can be opened again from the home screen: "How AnswerPass works"). New forms start from "Create a form", where templates can be searched.
 Forms are saved only when you tap Save (bottom bar). "Drafts" (next to Save) keeps an unfinished form; drafts are listed at the top of the home screen. Leaving a form with unsaved changes asks whether to save, save to Drafts or discard.
@@ -79,7 +83,8 @@ AnswerPass is designed for iPhone. On iPad it runs in iPhone compatibility mode.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
 To leave kiosk mode: tap "Exit" (lock icon) at the top right, then enter 2468.
 To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF file". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
-Answering on another phone: open "5-Minute Check: Fractions" → Collect → "Answer on their own phones" → "Create QR code" → "Create QR code". Scan the code with a second device (or tap "Copy link" and open it in Safari), answer the form, then tap "Get new answers": the answer appears in Results.
+Answering on another phone: open "5-Minute Check: Fractions" → Collect → "Answer on their own phones" → "Create QR code" → "Create QR code". Scan the code with a second device (or tap "Copy link" and open it in Safari), answer the form, then open Results: the answer appears within 10 seconds (or tap "Get new answers").
+Several classes: open "5-Minute Check: Fractions" → gear icon → Kiosk & people → tick a second class → Save. In kiosk mode people first pick their class, then their name; Results → People shows each class on its own.
 QR code from a link: open any form → Collect → "QR code & form code" → paste a link (for example https://apple.com) → the QR code appears → "Full screen".
 Haptic feedback plays when an answer is chosen, when a form is submitted and when a wrong PIN is entered (Settings → Haptics).
 The starter forms contain demo responses so the charts are not empty; they can be removed from the home screen ("Remove demo data").
@@ -119,4 +124,4 @@ Rules these screenshots follow (to avoid a spam or metadata rejection):
 | 4 | Find the question everyone missed. |
 | 5 | Or on their own phones. |
 | 6 | One tap to answer. |
-| 7 | 18 question types, with branching. |
+| 7 | One quiz for every class. |

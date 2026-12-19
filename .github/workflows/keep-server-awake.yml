@@ -1,0 +1,21 @@
+# Calls the AnswerPass answers server once a day so the free Supabase project is not paused for inactivity.
+# It only reads a form id that does not exist: no data is created or changed.
+name: Keep the answers server awake
+on:
+  schedule:
+    - cron: '23 1 * * *'   # every day, 08:23 Vietnam time
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -o "https://[a-z0-9]*\.supabase\.co" docs/a/config.js | head -n 1)
+          KEY=$(grep -o "sb_publishable_[A-Za-z0-9_-]*" docs/a/config.js | head -n 1)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "docs/a/config.js has no Supabase URL or key yet"; exit 0; fi
+          curl -fsS -X POST "$URL/rest/v1/rpc/ap_get" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" \
+            -d '{"p_id":"00000000-0000-0000-0000-000000000000"}'
+          echo " - server is awake"
