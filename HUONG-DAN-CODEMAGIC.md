@@ -90,7 +90,7 @@ Yêu cầu iOS 17.5 trở lên. AnswerPass là app cho iPhone; trên iPad app v�
 **Kiểm tra trên máy thật trước khi nộp** (đây là phần không thử được trên Artifact):
 
 - [ ] Mở một form mẫu → Results → Export → **Spreadsheet file**: bảng chia sẻ iOS hiện ra, chọn "Save to Files" được file `.csv`.
-- [ ] Export → **PDF report**: bảng chia sẻ hiện ra với file `.pdf`, mở xem được.
+- [ ] Export → **PDF file**: bảng chia sẻ hiện ra với file `.pdf`, mở xem được.
 - [ ] Nếu có iPad: mở app (chế độ phóng to), xuất file và bật Kiosk vẫn chạy, không văng app.
 - [ ] Danh sách lớp → **Save table** và Trang chủ → **Save backup file** đều mở bảng chia sẻ.
 - [ ] Bấm chọn đáp án, nộp bài, gõ sai PIN: máy rung nhẹ. Tắt **Haptics** ở trang chủ thì hết rung.
