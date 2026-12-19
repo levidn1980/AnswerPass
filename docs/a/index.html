@@ -607,9 +607,17 @@ let V={view:S.onboarded?'home':'ob',fid:null,tab:'q',rtab:'sum',ri:0,focus:null,
 if(RMODE)V.view='respond';
 let saveT,KT,TL,HOLD,lastAct=Date.now();const PH={};
 const DEF=['title','desc','c','qs','langs','tr','brand','set','cls'];
+/* the saved-or-not check compares content only: key order, empty values and the order of ticked lists do not count */
+const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>{const c=canon(v[k]);if(c!==undefined&&c!==null&&c!=='')o[k]=c;return o},{}):v;
 const defOf=f=>JSON.stringify(DEF.map(k=>f[k]===undefined?null:f[k]));
+const sigArr=a=>JSON.stringify(DEF.map((k,i)=>{let v=a[i];if(k==='cls')v=(v?[].concat(v):[]).slice().sort();return v===undefined?null:canon(v)}));
+let SIGC={b:null,s:null};const baseSig=()=>{if(SIGC.b!==ED.base){SIGC={b:ED.base,s:sigArr(JSON.parse(ED.base))}}return SIGC.s};
+const sigOf=f=>sigArr(DEF.map(k=>f[k]));
+/* which parts differ from the saved copy (shown when "Not saved" is tapped) */
+function whatChanged(f){if(!ED.base||ED.id!==f.id)return ['new form'];const a=JSON.parse(baseSig()),b=JSON.parse(sigOf(f));const nm={title:'title',desc:'description',c:'colour',qs:'questions',langs:'languages',tr:'translations',brand:'branding',set:'settings',cls:'lists'};
+ const out=[];DEF.forEach((k,i)=>{if(JSON.stringify(a[i])===JSON.stringify(b[i]))return;if(k==='set'){const x=a[i]||{},y=b[i]||{};const ks=[...new Set([...Object.keys(x),...Object.keys(y)])].filter(z=>JSON.stringify(x[z])!==JSON.stringify(y[z]));out.push('settings ('+ks.join(', ')+')')}else out.push(nm[k]||k)});return out}
 let ED={id:null,base:null};
-const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||defOf(f)!==ED.base);
+const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||(defOf(f)!==ED.base&&sigOf(f)!==baseSig()));
 function edRevert(){const f=S.forms.find(z=>z.id===ED.id);if(f&&dirty(f)){if(ED.base===null)S.forms=S.forms.filter(z=>z!==f);else{const d=JSON.parse(ED.base);DEF.forEach((k,i)=>{f[k]=d[i]})}}ED={id:null,base:null}}
 function edOpen(f,isNew){if(!isNew&&ED.id===f.id)return;if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNew?null:defOf(f)}}
 function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();writeNow();render();if(f.online&&!asDraft)onPush(f)}
@@ -619,7 +627,7 @@ if(!RMODE)try{const ue=EDIT_SLOT;if(ue&&ue.form&&ue.id){let f=S.forms.find(z=>z.
  if(f){ED={id:f.id,base:ue.base};V.view='ed';V.fid=f.id;V.tab=['q','s'].includes(ue.tab)?ue.tab:'q';V.restoredEdit=true}}}catch(_){}
 function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
  if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
-function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved';const e2=document.getElementById('savedst2');if(e2){e2.className=el.className;e2.textContent=el.textContent}
+function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved';el.dataset.act=d?'whatchg':'';const e2=document.getElementById('savedst2');if(e2){e2.className=el.className;e2.textContent=el.textContent}
  if(d&&V.tab==='s'&&V.saveHint!==f.id){V.saveHint=f.id;setTimeout(()=>toast('Tap Save to keep your changes'),50)}}
 function writeNow(){clearTimeout(saveT);if(RMODE)return;const at=Date.now();const main=stored();main._at=at;
  const ef=ED.id&&S.forms.find(z=>z.id===ED.id);const edit=ef&&dirty(ef)?{id:ED.id,base:ED.base,form:ef,tab:V.view==='ed'?V.tab:'q',at}:null;
@@ -1251,6 +1259,7 @@ document.addEventListener('click',e=>{
  switch(act){
  case 'use':S.space=b.dataset.k;S.onboarded=true;if(fresh&&!S.forms.length)seed(S.space);fresh=false;save();go('home');if(!S.tourDone)setTimeout(()=>tour(0),250);break;
  case 'space':spaceSheet();break;
+ case 'whatchg':{const w=whatChanged(f);toast(w.length?'Changed: '+w.join(', ')+'. Tap Save to keep it':'No changes');break}
  case 'setspace':S.space=b.dataset.k;save();closeModal();render();toast('Space: '+T().name);break;
  case 'home':{const cf=F();if(V.view==='ed'&&dirty(cf)){modal(`<h2>Save your changes?</h2><p class="mute">"${esc(cf.title||'New Form')}" has changes that are not saved yet.</p><div style="display:grid;gap:10px;margin-top:14px"><button class="btn wide" data-act="lvsave">${ic('check')} Save</button><button class="btn ghost wide" data-act="lvdraft">${ic('file')} Save to Drafts</button><button class="btn wide" style="background:none;color:var(--red)" data-act="lvdiscard">Discard changes</button><button class="link" data-act="close">Keep editing</button></div>`);return}go('home');break}
  case 'lvsave':commit(f,false);closeModal();go('home');toast('Form saved');break;
