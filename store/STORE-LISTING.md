@@ -6,7 +6,7 @@ All lengths are checked against Apple's limits.
 | Field | Text | Length |
 |---|---|---|
 | Name | AnswerPass | 10 / 30 |
-| Subtitle | Quizzes & feedback, one iPad | 28 / 30 |
+| Subtitle | Quizzes & feedback, one phone | 29 / 30 |
 | Primary category | Productivity | |
 | Secondary category | Education | |
 | Age rating | 4+ (answer "None" to every content question) | |
@@ -14,17 +14,17 @@ All lengths are checked against Apple's limits.
 
 ## Promotional text (163 / 170)
 
-Hand one iPad around the room: students, customers or guests tap to start, answer, and pass it on. Scores and charts are ready the moment the last person finishes.
+Hand one phone around the room: students, customers or guests tap to start, answer, and pass it on. Scores and charts are ready the moment the last person finishes.
 
 ## Description
 
-AnswerPass turns one iPad or iPhone into a quiz, check-in and feedback station that people pass from hand to hand. No accounts, no sign-up for anyone answering, and it keeps working without internet.
+AnswerPass turns one iPhone into a quiz, check-in and feedback station that people pass from hand to hand. No accounts, no sign-up for anyone answering, and it keeps working without internet.
 
 BUILT FOR ONE SHARED DEVICE
 • Kiosk mode: each person taps to start, answers, and the form resets for the next person
 • Leave kiosk mode only with your own 4-digit PIN (press and hold the top bar). Easy PINs such as 1234 are blocked
 • Answers left half-done are cleared automatically after 60 seconds
-• Step-by-step help to lock the iPad with Guided Access
+• Step-by-step help to lock the phone with Guided Access
 
 CLASSROOM QUIZZES
 • Students pick their name from your class list, then take their turn
@@ -55,7 +55,7 @@ RESULTS THAT ARE READY WHEN YOU ARE
 YOURS, AND PRIVATE
 • Everything is stored on your device
 • Optional automatic deletion of named answers after 7, 30, 90 or 365 days
-• Save a backup file and restore it on another iPad
+• Save a backup file and restore it on another iPhone
 • Large text, high contrast and gentle haptic feedback
 • Your logo and a welcome picture on the start screen
 
@@ -72,6 +72,7 @@ First release of AnswerPass.
 AnswerPass works fully offline and needs no sign-in.
 On first launch, a short 3-step guide explains the app (it can be opened again from the home screen: "How AnswerPass works"). New forms start from "Create a form", where templates can be searched.
 Forms are saved only when you tap Save (bottom bar). "Drafts" (top right of the Build tab) keeps an unfinished form; drafts are listed at the top of the home screen. Leaving a form with unsaved changes asks whether to save, save to Drafts or discard.
+AnswerPass is designed for iPhone. On iPad it runs in iPhone compatibility mode.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
 To leave kiosk mode: press and hold the dark top bar for 2 seconds, then enter 2468.
 To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF report". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
@@ -85,21 +86,20 @@ Answer **No, we do not collect data from this app**, provided the released build
 ## Screenshots
 
 `screenshots/iphone-1.jpg` … `iphone-7.jpg` → iPhone 6.9" display (1320 × 2868)
-`screenshots/ipad-1.jpg` … `ipad-7.jpg` → iPad 13" display (2064 × 2752)
+AnswerPass is an iPhone app (no iPad version), so only the iPhone set is needed. Leave the iPad screenshot slots empty.
 
 All screenshots show the real app with sample content, and a caption above.
 Upload them in the order of their numbers.
 
 Rules these screenshots follow (to avoid a spam or metadata rejection):
-- The first three show what only AnswerPass does: passing one iPad round, a timed quiz in kiosk mode, and who has answered. No form-builder screen in the first three.
-- The iPad set is the real iPad layout captured at iPad size, not stretched iPhone screens.
+- The first three show what only AnswerPass does: passing one phone round, a timed quiz in kiosk mode, and who has answered. No form-builder screen in the first three.
 - Captions only state what the app does. No "best", "#1", "free", prices, awards or other apps' names.
 - Every feature in a screenshot is also in the description and can be found in the app. If you change a feature, change the screenshot, the description and the review notes together.
-- Before submitting, replace these with captures from a TestFlight build on a real iPad and iPhone if anything looks different there (for example the system font).
+- Before submitting, replace these with captures from a TestFlight build on a real iPhone if anything looks different there (for example the system font).
 
 | # | Caption |
 |---|---|
-| 1 | One iPad. The whole class. |
+| 1 | One phone. The whole class. |
 | 2 | Timed quizzes, graded instantly. |
 | 3 | See who's done at a glance. |
 | 4 | Find the question everyone missed. |

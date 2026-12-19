@@ -83,15 +83,15 @@ Nếu build lỗi: mở bước bị đỏ, chụp màn hình phần log cuối 
 
 1. App Store Connect → AnswerPass → **TestFlight** → chờ bản build hết trạng thái "Processing".
 2. **Internal Testing** → tạo nhóm → thêm email Apple ID của bạn.
-3. Trên iPhone/iPad: cài app **TestFlight**, mở lời mời → **Install**.
+3. Trên iPhone: cài app **TestFlight**, mở lời mời → **Install**.
 
-Yêu cầu iOS / iPadOS 17.5 trở lên.
+Yêu cầu iOS 17.5 trở lên. AnswerPass là app cho iPhone; trên iPad app vẫn mở được ở chế độ phóng to của iPhone.
 
 **Kiểm tra trên máy thật trước khi nộp** (đây là phần không thử được trên Artifact):
 
 - [ ] Mở một form mẫu → Results → Export → **Spreadsheet file**: bảng chia sẻ iOS hiện ra, chọn "Save to Files" được file `.csv`.
 - [ ] Export → **PDF report**: bảng chia sẻ hiện ra với file `.pdf`, mở xem được.
-- [ ] Trên iPad, bảng chia sẻ hiện đúng chỗ, không bị lỗi hay đóng app.
+- [ ] Nếu có iPad: mở app (chế độ phóng to), xuất file và bật Kiosk vẫn chạy, không văng app.
 - [ ] Danh sách lớp → **Save table** và Trang chủ → **Save backup file** đều mở bảng chia sẻ.
 - [ ] Bấm chọn đáp án, nộp bài, gõ sai PIN: máy rung nhẹ. Tắt **Haptics** ở trang chủ thì hết rung.
 - [ ] Bắt đầu Kiosk lần đầu: phải tạo PIN, PIN dễ (1234, 1111) bị từ chối.
@@ -106,7 +106,7 @@ Nếu mục nào lỗi, chụp màn hình gửi Claude để sửa.
 
 Trong App Store Connect → AnswerPass → phiên bản 1.0, điền. Toàn bộ chữ và ảnh có sẵn trong thư mục `store/` (`STORE-LISTING.md`, `PRIVACY.md`, `screenshots/`):
 
-- **Screenshots**: ít nhất 1 ảnh iPhone và 1 ảnh iPad 13 inch, chụp từ app thật.
+- **Screenshots**: 7 ảnh iPhone 6.9 inch trong `store/screenshots/`. App chỉ cho iPhone nên không cần ảnh iPad.
 - **Description, Keywords, Support URL, Privacy Policy URL** (bắt buộc có link chính sách quyền riêng tư).
 - **App Privacy**: nếu app không gửi dữ liệu đi đâu, chọn **Data Not Collected**.
 - **Category**: Productivity (chính), Education (phụ). Không chọn Kids.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AnswerPass</title>
-<meta name="claude:search" content="AnswerPass is a form app for one shared iPad or phone, used in classrooms, shops, events, teams and families. People tap to start, pick their name from a list and their language, then answer quizzes, check-ins, votes and feedback with face, star, NPS, yes/no, ranking and picture questions, branching and read-aloud. Results show scores, NPS, a gradebook and a present mode, in a navy and brick-orange design.">
+<meta name="claude:search" content="AnswerPass is a form app for one shared phone, used in classrooms, shops, events, teams and families. People tap to start, pick their name from a list and their language, then answer quizzes, check-ins, votes and feedback with face, star, NPS, yes/no, ranking and picture questions, branching and read-aloud. Results show scores, NPS, a gradebook and a present mode, in a navy and brick-orange design.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f3ef,#14110f);--card:light-dark(#fff,#1f1b18);--ink:light-dark(#1c1a19,#f2ece7);--mute:light-dark(#686260,#aaa29c);--line:light-dark(#e7e1da,#332d29);--acc:#c8431f;--acc2:light-dark(#fbe7df,#3a1f16);--accInk:light-dark(#a8361a,#ff9b7c);--navy:#1f2a44;--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -555,7 +555,7 @@ const keyedQs=f=>f.qs.filter(x=>GRAD.includes(x.type)&&x.key&&x.key.length);
 
 /* ---------- onboarding ---------- */
 function vOb(){
- return `<div class="ob"><div><b style="font-size:18px;color:var(--accInk)">AnswerPass</b><h2 style="margin-top:14px">Forms for one device, passed around.</h2><p class="lead">Build a quiz, a check-in or a feedback form, lock the iPad in kiosk mode, and hand it round. Results are ready the moment the last person taps Submit.</p>
+ return `<div class="ob"><div><b style="font-size:18px;color:var(--accInk)">AnswerPass</b><h2 style="margin-top:14px">Forms for one device, passed around.</h2><p class="lead">Build a quiz, a check-in or a feedback form, lock the phone in kiosk mode, and hand it round. Results are ready the moment the last person taps Submit.</p>
  <div class="pad-art" style="margin-top:22px" aria-hidden="true"><div class="scr"><b>How was your visit today?</b><div class="faces-row">${[0,1,2,3,4].map(i=>face(i,'style="width:44px;height:44px"')).join('')}</div></div></div></div>
  <div><h3 style="margin:0 0 12px;font-size:20px">Where will you use AnswerPass?</h3><div class="obgrid">
  ${Object.entries(SPACES).map(([k,s])=>`<button class="card use" data-act="use" data-k="${k}"><span class="ui">${ic(s.icon)}</span><span><b>${s.name}</b><span class="mute sm">${s.d}</span></span></button>`).join('')}
@@ -574,7 +574,7 @@ function vHome(){
  const demoN=S.forms.reduce((s,f)=>s+f.responses.filter(r=>r.demo).length,0);
  return `<div class="hero"><div class="subrow"><b style="font-size:18px">AnswerPass</b><span class="pill" id="net" style="background:#ffffff26;color:#fff"></span></div>
  <button class="spacebtn" style="margin-top:18px" data-act="space" aria-label="Change space, now ${t.name}">${ic(t.icon)} ${t.name} ${ic('chev')}</button>
- <h2 style="margin-top:12px">Pass the iPad. Get answers.</h2><p>${t.d}, on one shared iPad or phone.</p></div>
+ <h2 style="margin-top:12px">Pass the phone. Get answers.</h2><p>${t.d}, on one shared phone.</p></div>
  <button class="card newc" data-act="newblank"><div class="hd"></div><div class="in"><span class="plus">${ic('plus')}</span><span><b style="display:block;font-size:17px">Blank form</b><span class="mute sm">Start from scratch</span></span></div></button>
  <div class="wrap" style="padding-top:0">
  <div class="sec"><h3>Templates for ${esc(t.name.toLowerCase())}</h3><button class="link" data-act="newsheet">See all</button></div>
@@ -591,7 +591,7 @@ function vHome(){
  <div class="card" style="padding:4px 16px"><div class="srow"><div>Text size<small>Applies to the whole app, including kiosk mode.</small></div></div>
  <div class="seg" role="radiogroup" aria-label="Text size">${[[1,'Default'],[1.15,'Large'],[1.3,'Extra large']].map(([v,l])=>`<button role="radio" aria-checked="${S.a11y.text===v}" class="${S.a11y.text===v?'on':''}" data-act="textsize" data-v="${v}">${l}</button>`).join('')}</div>
  <label class="srow"><div>High contrast<small>Darker text and stronger borders.</small></div><input type="checkbox" class="sw" data-a11y="contrast" ${S.a11y.contrast?'checked':''}></label>
- <label class="srow"><div>Haptics<small>Gentle taps when people choose an answer, submit, or type a wrong PIN. iPhone and iPad.</small></div><input type="checkbox" class="sw" data-hap="1" ${S.a11y.hap!==false?'checked':''}></label></div>
+ <label class="srow"><div>Haptics<small>Gentle taps when people choose an answer, submit, or type a wrong PIN. On iPhone.</small></div><input type="checkbox" class="sw" data-hap="1" ${S.a11y.hap!==false?'checked':''}></label></div>
  <p style="text-align:center;margin:4px 0 0"><button class="link" data-act="tourshow">How AnswerPass works (3 steps)</button></p>
  <div class="sec"><h3>Offline &amp; backup</h3></div>
  <div class="card"><p style="margin:0 0 4px">Everything is saved on this device, so AnswerPass keeps working without internet, kiosk mode included.</p><p class="sm mute" style="margin:0 0 12px">Using ${Math.max(1,Math.round(JSON.stringify(S).length/1024))} KB of storage.</p>
@@ -604,7 +604,7 @@ function spaceSheet(){modal(`<h2>Choose a space</h2><p class="mute sm">Changes t
 /* ---------- new form sheet ---------- */
 const TOUR=[['plus','Make a form','Tap <b>Create a form</b>. Start blank, or pick a template and change it.'],
  ['check','Tap Save','Nothing is kept until you tap <b>Save</b>. Not finished yet? Tap <b>Drafts</b> and come back later.'],
- ['kiosk','Pass the iPad','On <b>Collect</b>, start kiosk mode. People answer one by one. To leave, hold the top bar and enter your PIN.']];
+ ['kiosk','Pass the phone','On <b>Collect</b>, start kiosk mode. People answer one by one. To leave, hold the top bar and enter your PIN.']];
 function tour(i){i=i||0;V.tourI=i;if(!S.tourDone){S.tourDone=1;save()}const [icn,h,p]=TOUR[i];
  modal(`<div class="tour"><div class="subrow"><span class="sm mute" style="font-weight:700">Step ${i+1} of ${TOUR.length}</span><button class="link" data-act="close">Skip</button></div>
  <div class="tico">${ic(icn)}</div><h2>${h}</h2><p class="mute" style="margin:0 0 18px">${p}</p>
@@ -698,7 +698,7 @@ function vC(f){
  return `<div class="wrap"><div class="cgrid">
  <div class="card ccard"><span class="ui">${ic('kiosk')}</span><div><h3>Kiosk mode</h3><p>Hand this device round. Each person taps to start${f.langs.length>1?' and picks a language':''}, and the form resets after them or after 60 seconds without a touch. To leave, press and hold the top bar for 2 seconds and enter the PIN.</p><div class="facts">${facts.map(x=>`<span class="pill demo">${x}</span>`).join('')}</div><button class="btn" data-act="kiosk">${ic('kiosk')} Start kiosk</button> <button class="link" data-act="tab" data-t="s" style="margin-inline-start:10px">Change settings</button></div></div>
  <div class="card ccard"><span class="ui">${ic('eye')}</span><div><h3>Try it yourself</h3><p>Fill in the form exactly as others will see it.</p><button class="btn ghost" data-act="tab" data-t="pv">Open preview</button></div></div>
- <div class="card ccard"><span class="ui">${ic('lock')}</span><div><h3>Lock the iPad to AnswerPass</h3><p>Guided Access stops people leaving the app. Set it up once:</p>
+ <div class="card ccard"><span class="ui">${ic('lock')}</span><div><h3>Lock the phone to AnswerPass</h3><p>Guided Access stops people leaving the app. Set it up once:</p>
  <ol class="steps"><li>Open Settings, then Accessibility, then Guided Access, and turn it on.</li><li>Set a Guided Access passcode.</li><li>Back in AnswerPass, start kiosk mode.</li><li>Triple-click the side button (or the Home button) and tap Start.</li><li>To finish, triple-click again and enter the passcode.</li></ol></div></div>
  <div class="card ccard"><span class="ui">${ic('share')}</span><div><h3>Share the questions</h3><p>Copy the questions as text, or copy a form code to open the same form on another device.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="copyq">${ic('copy')} Copy questions</button><button class="btn ghost" data-act="codecopy">${ic('copy')} Copy form code</button></div></div></div>
  </div><p class="mute sm">Responses are collected on this device.</p></div>`;

@@ -3,11 +3,11 @@
     "name": "AnswerPass",
     "slug": "answerpass",
     "version": "1.0.0",
-    "orientation": "default",
+    "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.levidn.answerpass",
       "buildNumber": "1",
       "infoPlist": {
