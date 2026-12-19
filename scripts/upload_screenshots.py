@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Upload the App Store screenshots in fastlane/screenshots/en-US to the iOS version
+that is being prepared ("Prepare for Submission"), using the App Store Connect API.
+
+It needs the API key from the Codemagic "app_store_connect" integration:
+APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY.
+It only changes screenshots: no text, no build, no submission.
+"""
+import glob, hashlib, json, os, sys, time, urllib.error, urllib.request
+
+import jwt  # pip install pyjwt cryptography
+
+API = "https://api.appstoreconnect.apple.com/v1"
+BUNDLE_ID = os.environ.get("BUNDLE_ID", "com.levidn.answerpass")
+LOCALE = os.environ.get("SCREENSHOT_LOCALE", "en-US")
+FOLDER = os.environ.get("SCREENSHOT_FOLDER", "fastlane/screenshots/en-US")
+# "iPhone with Dynamic Island (medium display)" (1206 x 2622, 1179 x 2556).
+# Apple's API names for it have changed over time, so the script tries these in order.
+DISPLAY_TYPES = [t for t in os.environ.get("SCREENSHOT_DISPLAY_TYPES", "APP_IPHONE_63,APP_IPHONE_61").split(",") if t]
+
+
+def token():
+    now = int(time.time())
+    return jwt.encode(
+        {"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
+        os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
+        algorithm="ES256",
+        headers={"kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"},
+    )
+
+
+TOKEN = None
+
+
+def call(method, path, body=None, ok=(200, 201, 204)):
+    global TOKEN
+    TOKEN = TOKEN or token()
+    url = path if path.startswith("http") else API + path
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Authorization", "Bearer " + TOKEN)
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            raw = r.read()
+            return r.status, (json.loads(raw) if raw else None)
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode(errors="replace")
+        if e.code in ok:
+            return e.code, None
+        return e.code, raw
+
+
+def must(status, res, what):
+    if status not in (200, 201, 204):
+        print(f"ERROR while {what}: HTTP {status}\n{res}")
+        sys.exit(1)
+    return res
+
+
+def main():
+    files = sorted(glob.glob(os.path.join(FOLDER, "*.jpg")) + glob.glob(os.path.join(FOLDER, "*.png")))
+    if not files:
+        sys.exit(f"No screenshots found in {FOLDER}")
+    print(f"{len(files)} screenshots: " + ", ".join(os.path.basename(f) for f in files))
+
+    app = must(*call("GET", f"/apps?filter[bundleId]={BUNDLE_ID}"), "finding the app")["data"]
+    if not app:
+        sys.exit(f"No app with bundle id {BUNDLE_ID}")
+    app_id = app[0]["id"]
+
+    versions = must(*call("GET", f"/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=20"), "finding the version")["data"]
+    editable = [v for v in versions if v["attributes"].get("appStoreState") in
+                ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY")]
+    if not editable:
+        sys.exit("No iOS version is open for editing (Prepare for Submission).")
+    ver = editable[0]
+    print(f"Version {ver['attributes']['versionString']} ({ver['attributes']['appStoreState']})")
+
+    locs = must(*call("GET", f"/appStoreVersions/{ver['id']}/appStoreVersionLocalizations"), "finding the language")["data"]
+    loc = next((l for l in locs if l["attributes"]["locale"] == LOCALE), None)
+    if not loc:
+        sys.exit(f"The version has no {LOCALE} language. Found: " + ", ".join(l["attributes"]["locale"] for l in locs))
+
+    sets = must(*call("GET", f"/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets"), "reading screenshot sets")["data"]
+    print("Existing screenshot sets: " + (", ".join(s["attributes"]["screenshotDisplayType"] for s in sets) or "none"))
+
+    for dt in DISPLAY_TYPES:
+        print(f"\n--- Trying display type {dt}")
+        sset = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == dt), None)
+        if not sset:
+            st, res = call("POST", "/appScreenshotSets", {"data": {
+                "type": "appScreenshotSets", "attributes": {"screenshotDisplayType": dt},
+                "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"]}}}}})
+            if st not in (200, 201):
+                print(f"Apple does not accept {dt} here (HTTP {st}). {str(res)[:300]}")
+                continue
+            sset = res["data"]
+        sid = sset["id"]
+
+        # remove what is there, so the set holds exactly our screenshots in order
+        old = must(*call("GET", f"/appScreenshotSets/{sid}/appScreenshots?limit=50"), "reading old screenshots")["data"]
+        for o in old:
+            call("DELETE", f"/appScreenshots/{o['id']}")
+        if old:
+            print(f"Removed {len(old)} old screenshots")
+
+        ids, failed = [], False
+        for path in files:
+            blob = open(path, "rb").read()
+            name = os.path.basename(path)
+            res = must(*call("POST", "/appScreenshots", {"data": {
+                "type": "appScreenshots", "attributes": {"fileName": name, "fileSize": len(blob)},
+                "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": sid}}}}}), f"reserving {name}")
+            shot = res["data"]
+            for op in shot["attributes"]["uploadOperations"]:
+                part = blob[op["offset"]: op["offset"] + op["length"]]
+                req = urllib.request.Request(op["url"], data=part, method=op["method"])
+                for h in op.get("requestHeaders") or []:
+                    req.add_header(h["name"], h["value"])
+                urllib.request.urlopen(req, timeout=300).read()
+            must(*call("PATCH", f"/appScreenshots/{shot['id']}", {"data": {
+                "type": "appScreenshots", "id": shot["id"],
+                "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(blob).hexdigest()}}}), f"finishing {name}")
+            ids.append((shot["id"], name))
+            print(f"Uploaded {name}")
+
+        # wait for Apple to check each image
+        for sid_shot, name in ids:
+            state = None
+            for _ in range(60):
+                _, r = call("GET", f"/appScreenshots/{sid_shot}")
+                d = (r or {}).get("data", {}).get("attributes", {}).get("assetDeliveryState") or {}
+                state = d.get("state")
+                if state in ("COMPLETE", "FAILED"):
+                    break
+                time.sleep(3)
+            if state != "COMPLETE":
+                print(f"Apple did not accept {name}: {state} {json.dumps(d.get('errors') or '')}")
+                failed = True
+        if failed:
+            print(f"{dt} did not work; removing it and trying the next type.")
+            for sid_shot, _ in ids:
+                call("DELETE", f"/appScreenshots/{sid_shot}")
+            continue
+
+        # keep the order 1..7
+        call("PATCH", f"/appScreenshotSets/{sid}/relationships/appScreenshots",
+             {"data": [{"type": "appScreenshots", "id": i} for i, _ in ids]})
+        print(f"\nDONE: {len(ids)} screenshots are in App Store Connect ({dt}).")
+        return
+
+    print("\nERROR: none of the display types worked. Send this log to Claude.")
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -91,6 +91,7 @@ workflows:
           [ -n "$COPYRIGHT_NAME" ] && echo "$(date +%Y) $COPYRIGHT_NAME" > fastlane/metadata/copyright.txt || echo "Skipped copyright"
       - name: Upload the store listing (no build, no submit)
         script: |
+          set -e
           gem install fastlane --no-document   # newest version, so it knows Apple's newest screenshot sizes
           fastlane deliver \
             --api_key_path asc_key.json \
@@ -110,7 +111,7 @@ workflows:
   # No text, no build, no submit. Start it by hand: Start new build → "AnswerPass - Screenshots only".
   app-store-screenshots:
     name: AnswerPass - Screenshots only
-    max_build_duration: 20
+    max_build_duration: 30
     instance_type: mac_mini_m2
     integrations:
       app_store_connect: codemagic
@@ -118,28 +119,8 @@ workflows:
       vars:
         BUNDLE_ID: com.levidn.answerpass
     scripts:
-      - name: Write the API key file for fastlane (temporary, not saved)
+      - name: Upload the screenshots to App Store Connect (nothing else)
         script: |
-          python3 - <<'PY'
-          import json, os
-          json.dump({"key_id": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"],
-                     "issuer_id": os.environ["APP_STORE_CONNECT_ISSUER_ID"],
-                     "key": os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
-                     "in_house": False}, open("asc_key.json", "w"))
-          PY
-      - name: Upload the screenshots (nothing else)
-        script: |
-          gem install fastlane --no-document   # newest version, so it knows Apple's newest screenshot sizes
-          fastlane deliver \
-            --api_key_path asc_key.json \
-            --app_identifier "$BUNDLE_ID" \
-            --platform ios \
-            --screenshots_path fastlane/screenshots \
-            --skip_metadata true \
-            --skip_binary_upload true \
-            --skip_app_version_update true \
-            --overwrite_screenshots true \
-            --submit_for_review false \
-            --run_precheck_before_submit false \
-            --force true
-          rm -f asc_key.json
+          set -e
+          pip3 install --quiet --break-system-packages pyjwt cryptography || pip3 install --quiet pyjwt cryptography
+          python3 scripts/upload_screenshots.py
