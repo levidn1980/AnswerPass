@@ -607,7 +607,8 @@ function edOpen(f,isNew){if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNe
 function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();render();if(f.online&&!asDraft)onPush(f)}
 function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
  if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
-function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved'}
+function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved';const e2=document.getElementById('savedst2');if(e2){e2.className=el.className;e2.textContent=el.textContent}
+ if(d&&V.tab==='s'&&V.saveHint!==f.id){V.saveHint=f.id;setTimeout(()=>toast('Tap Save to keep your changes'),50)}}
 function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
 const F=()=>S.forms.find(f=>f.id===V.fid);
 const clsIds=f=>!f||!f.cls?[]:Array.isArray(f.cls)?f.cls:[f.cls];
@@ -854,7 +855,7 @@ function addForm(f){S.forms.push(f);edOpen(f,true);save();closeModal();go('ed',{
 
 /* ---------- editor shell ---------- */
 function shell(f,body){
- if(V.tab==='s')body=`<div class="tool"><span class="sp"></span><span class="saved" id="savedst"></span><button class="dbtn" data-act="fdraft">${ic('file')} Drafts</button><button class="dbtn save" data-act="fsave">${ic('check')} Save</button></div>`+body;
+ if(V.tab==='s')body=`<div class="tool"><span class="sp"></span><span class="saved" id="savedst"></span><button class="dbtn" data-act="fdraft">${ic('file')} Drafts</button><button class="dbtn save" data-act="fsave">${ic('check')} Save</button></div>`+body+`<div style="height:96px"></div><div class="dock"><span class="saved" id="savedst2"></span><button class="dbtn dk" data-act="fdraft">${ic('file')} Drafts</button><button class="sug" data-act="fsave">${ic('check','style="width:18px;height:18px"')} Save</button></div>`;
  const n=f.responses.length,on=V.tab==='pv'?'c':V.tab;
  return `<div class="top"><div class="bar"><button class="ib" data-act="home" aria-label="Back to home">${ic('back')}</button><h1>${esc(f.title||'New Form')}</h1><button class="ib" data-act="tab" data-t="s" aria-label="Form settings" ${V.tab==='s'?'style="color:var(--accInk)"':''}>${ic('gear')}</button></div>
  <div class="tabs" role="tablist">${[['q','Build'],['c','Collect'],['r','Results']].map(([k,l])=>`<button role="tab" aria-selected="${on===k}" class="tab ${on===k?'on':''}" data-act="tab" data-t="${k}">${l}${k==='r'?` <span class="badge">${n}</span>`:''}</button>`).join('')}</div></div>${body}`;
