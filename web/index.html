@@ -583,10 +583,12 @@ const RESP=(location.hash.match(/^#f=([0-9a-f-]{36})$/i)||[])[1]||null;
 const RMODE=!!(RESP||window.AP_PAGE);
 let S=null;
 /* where the data was saved last: the browser's storage, or (in the iPhone app) a file that the app keeps, which survives the app being closed right after Save */
-let EDIT_SLOT=null;
+const DEF_LATE=[];
 if(!RMODE)try{let main=null,edit=null;try{main=JSON.parse(localStorage.getItem(KEY)||'null');edit=JSON.parse(localStorage.getItem(KEY+'.edit')||'null')}catch(_){}
  if(window.AP_STORE){try{const n=JSON.parse(window.AP_STORE);if(n&&n.main&&(!main||(n.main._at||0)>=(main._at||0))){main=n.main;edit=n.edit||null}}catch(_){}}
- if(main)S=main;if(edit&&main&&(edit.at||0)>=(main._at||0))EDIT_SLOT=edit}catch(e){}
+ if(main)S=main;
+ /* older versions kept unsaved changes in a second slot: bring them back into the form once */
+ if(edit&&main&&edit.form&&(edit.at||0)>=(main._at||0)){const f=(S.forms||[]).find(z=>z.id===edit.id);if(f&&edit.base){f._saved=edit.base;DEF_LATE.push(()=>DEF.forEach(k=>{f[k]=edit.form[k]}))}}}catch(e){}
 function seed(space){const c={id:uid(),name:DEMO_LIST[space],students:DEMO_PEOPLE[space].slice(),demo:true};S.classes.push(c);
  TPL.forEach(t=>{if(t.cat===space)S.forms.push(fromTpl(t,true,c.id))})}
 let fresh=false;
@@ -609,29 +611,26 @@ const DEF=['title','desc','c','qs','langs','tr','brand','set','cls'];
 const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>{const c=canon(v[k]);if(c!==undefined&&c!==null&&c!=='')o[k]=c;return o},{}):v;
 const defOf=f=>JSON.stringify(DEF.map(k=>f[k]===undefined?null:f[k]));
 const sigArr=a=>JSON.stringify(DEF.map((k,i)=>{let v=a[i];if(k==='cls')v=(v?[].concat(v):[]).slice().sort();return v===undefined?null:canon(v)}));
-let SIGC={b:null,s:null};const baseSig=()=>{if(SIGC.b!==ED.base){SIGC={b:ED.base,s:sigArr(JSON.parse(ED.base))}}return SIGC.s};
+const SIGC=new Map();const sigOfSaved=js=>{let v=SIGC.get(js);if(v===undefined){v=sigArr(JSON.parse(js));if(SIGC.size>50)SIGC.clear();SIGC.set(js,v)}return v};
 const sigOf=f=>sigArr(DEF.map(k=>f[k]));
+/* Each form keeps its own last-saved copy (f._saved). A form made with "Create a form" has f._new until its first Save.
+   Unsaved changes stay on the phone (they survive closing the app) and are shown as "Not saved" until Save or Discard. */
+function savedCopy(f){if(f._saved===undefined&&!f._new)f._saved=defOf(f);return f._saved}
+const dirty=f=>{if(!f)return false;if(f._new)return true;const b=savedCopy(f);return defOf(f)!==b&&sigOf(f)!==sigOfSaved(b)};
 /* which parts differ from the saved copy (shown when "Not saved" is tapped) */
-function whatChanged(f){if(!ED.base||ED.id!==f.id)return ['new form'];const a=JSON.parse(baseSig()),b=JSON.parse(sigOf(f));const nm={title:'title',desc:'description',c:'colour',qs:'questions',langs:'languages',tr:'translations',brand:'branding',set:'settings',cls:'lists'};
+function whatChanged(f){if(f._new)return ['new form, not saved yet'];const a=JSON.parse(sigOfSaved(savedCopy(f))),b=JSON.parse(sigOf(f));const nm={title:'title',desc:'description',c:'colour',qs:'questions',langs:'languages',tr:'translations',brand:'branding',set:'settings',cls:'lists'};
  const out=[];DEF.forEach((k,i)=>{if(JSON.stringify(a[i])===JSON.stringify(b[i]))return;if(k==='qs'&&Array.isArray(a[i])&&Array.isArray(b[i])){const x=a[i],y=b[i];if(x.length!==y.length){out.push('questions ('+x.length+' → '+y.length+')');return}const det=[];y.forEach((q,n)=>{const o=x[n]||{};const ks=[...new Set([...Object.keys(o),...Object.keys(q)])].filter(z=>JSON.stringify(o[z])!==JSON.stringify(q[z]));if(ks.length)det.push('Q'+(n+1)+': '+ks.join('/'))});out.push('questions ('+det.join('; ')+')');return}
   if(k==='set'){const x=a[i]||{},y=b[i]||{};const ks=[...new Set([...Object.keys(x),...Object.keys(y)])].filter(z=>JSON.stringify(x[z])!==JSON.stringify(y[z]));out.push('settings ('+ks.join(', ')+')')}else out.push(nm[k]||k)});return out}
-let ED={id:null,base:null};
-const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||(defOf(f)!==ED.base&&sigOf(f)!==baseSig()));
-function edRevert(){const f=S.forms.find(z=>z.id===ED.id);if(f&&dirty(f)){if(ED.base===null)S.forms=S.forms.filter(z=>z!==f);else{const d=JSON.parse(ED.base);DEF.forEach((k,i)=>{f[k]=d[i]})}}ED={id:null,base:null}}
-function edOpen(f,isNew){if(!isNew&&ED.id===f.id)return;if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNew?null:defOf(f)}}
-function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();writeNow();render();if(f.online&&!asDraft)onPush(f)}
-/* unsaved changes from last time (the app was closed or reloaded before Save): open them again, still marked Not saved */
-if(!RMODE)try{const ue=EDIT_SLOT;if(ue&&ue.form&&ue.id){let f=S.forms.find(z=>z.id===ue.id);
- if(!f&&ue.base===null){f=ue.form;S.forms.push(f)}else if(f)DEF.forEach(k=>{f[k]=ue.form[k]});
- if(f){ED={id:f.id,base:ue.base};V.view='ed';V.fid=f.id;V.tab=['q','s'].includes(ue.tab)?ue.tab:'q';V.restoredEdit=true}}}catch(_){}
-function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
- if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
-function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved';el.dataset.act=d?'whatchg':'';const e2=document.getElementById('savedst2');if(e2){e2.className=el.className;e2.textContent=el.textContent}
+/* Discard: back to the last saved copy (a never-saved form is removed) */
+function edRevert(f){f=f||F();if(!f||!dirty(f))return;if(f._new){S.forms=S.forms.filter(z=>z!==f);return}const d=JSON.parse(savedCopy(f));DEF.forEach((k,i)=>{f[k]=d[i]})}
+function edOpen(f,isNew){if(isNew)f._new=true}
+function commit(f,asDraft){f.draft=!!asDraft;delete f._new;f._saved=defOf(f);save();writeNow();render();if(f.online&&!asDraft)onPush(f)}
+function stored(){return S}
+function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved';el.dataset.act=d?'whatchg':'';const e2=document.getElementById('savedst2');if(e2){e2.className=el.className;e2.textContent=el.textContent}
  if(d&&V.tab==='s'&&V.saveHint!==f.id){V.saveHint=f.id;setTimeout(()=>toast('Tap Save to keep your changes'),50)}}
-function writeNow(){clearTimeout(saveT);if(RMODE)return;const at=Date.now();const main=stored();main._at=at;
- const ef=ED.id&&S.forms.find(z=>z.id===ED.id);const edit=ef&&dirty(ef)?{id:ED.id,base:ED.base,form:ef,tab:V.view==='ed'?V.tab:'q',at}:null;
- try{if(!edit)localStorage.removeItem(KEY+'.edit');localStorage.setItem(KEY,JSON.stringify(main));if(edit)localStorage.setItem(KEY+'.edit',JSON.stringify(edit))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}
- if(window.AP_NATIVE&&window.ReactNativeWebView)try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'store',data:JSON.stringify({main,edit})}))}catch(_){}}
+function writeNow(){clearTimeout(saveT);saveT=null;if(RMODE)return;const at=Date.now();S._at=at;
+ try{localStorage.removeItem(KEY+'.edit');localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}
+ if(window.AP_NATIVE&&window.ReactNativeWebView)try{window.ReactNativeWebView.postMessage(JSON.stringify({t:'store',data:JSON.stringify({main:S})}))}catch(_){}}
 function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(writeNow,250)}
 addEventListener('pagehide',()=>{if(saveT)writeNow()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&!RMODE)writeNow()});
 const F=()=>S.forms.find(f=>f.id===V.fid);
@@ -693,7 +692,7 @@ document.addEventListener('click',e=>{const fs=$('#qrfs');if(fs&&!fs.hidden&&fs.
 document.addEventListener('keydown',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('qt')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.key==='Escape'){const fs=$('#qrfs');if(fs&&!fs.hidden){fs.hidden=true;return}}if(e.target&&e.target.id==='qrlink'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='tplq'&&e.key==='Enter'){e.preventDefault();tplFilter(e.target.value);e.target.blur()}});
 function tplCard(t,i){return `<button class="card tp" style="--c:${t.c}" data-act="usetpl" data-i="${i}"><div class="th"><span>${esc(t.title)}</span></div><div class="tn">${esc(t.title)}</div></button>`}
-const fcard=f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New Form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CLS(f).length?' · '+esc(CLS(f).map(c=>c.name).join(', ')):''}</span></span><span class="pills">${f.draft?'<span class="pill draft">Draft</span>':''}<span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`;
+const fcard=f=>`<button class="card fi" style="--c:${f.c}" data-act="open" data-id="${f.id}"><span class="sw2"></span><span style="flex:1"><b>${esc(f.title||'New Form')}</b><span class="mute sm">${plural(f.qs.filter(x=>x.type!=='section').length,'question')}${f.set.quiz?' · Quiz':''}${f.langs.length>1?' · '+f.langs.length+' languages':''}${CLS(f).length?' · '+esc(CLS(f).map(c=>c.name).join(', ')):''}</span></span><span class="pills">${dirty(f)?'<span class="pill draft">Not saved</span>':f.draft?'<span class="pill draft">Draft</span>':''}<span class="pill">${plural(f.responses.length,'response')}</span>${f.responses.some(r=>r.demo)?'<span class="pill demo">Demo</span>':''}</span></button>`;
 function vHome(){
  const t=T(),fs=[...S.forms].sort((a,b)=>b.created-a.created);
  const rec=TPL.map((x,i)=>[x,i]).filter(([x])=>x.cat===S.space);
@@ -1332,7 +1331,7 @@ document.addEventListener('click',e=>{
  case 'kgsave':commit(f,false);closeModal();pinSetter('kiosk');break;
  case 'setpin':pinSetter(b.dataset.after||'');break;
  case 'kstart':closeModal();startKiosk(f);break;
- case 'savepin':{const p=$('#kpin').value.trim(),p2=$('#kpin2').value.trim();if(!/^\d{4}$/.test(p)){hap('err');toast('Enter exactly 4 digits');return}if(weakPin(p)){hap('err');toast('That PIN is too easy to guess. Try another');return}if(p!==p2){hap('err');toast('The two PINs do not match');$('#kpin2').value='';$('#kpin2').focus();return}f.set.pin=p;if(ED.id===f.id&&ED.base){const d=JSON.parse(ED.base),i=DEF.indexOf('set');d[i]={...(d[i]||{}),pin:p};ED.base=JSON.stringify(d)}save();closeModal();hap('ok');
+ case 'savepin':{const p=$('#kpin').value.trim(),p2=$('#kpin2').value.trim();if(!/^\d{4}$/.test(p)){hap('err');toast('Enter exactly 4 digits');return}if(weakPin(p)){hap('err');toast('That PIN is too easy to guess. Try another');return}if(p!==p2){hap('err');toast('The two PINs do not match');$('#kpin2').value='';$('#kpin2').focus();return}f.set.pin=p;if(!f._new){const d=JSON.parse(savedCopy(f)),i=DEF.indexOf('set');d[i]={...(d[i]||{}),pin:p};f._saved=JSON.stringify(d)}save();closeModal();hap('ok');
   if(b.dataset.after==='kiosk')startKiosk(f);else{render();toast('PIN saved')}break}
  case 'knext':kNext();break;
  case 'kgo':V.timeUp=false;V.tEnd=null;V.kwel=false;render();window.scrollTo(0,0);break;
@@ -1375,7 +1374,7 @@ document.addEventListener('click',e=>{
   f.responses.sort((x,y)=>x.t-y.t);f.views=(f.views||0)+(src.views||0);
   const ids=[...new Set([...clsIds(f),...clsIds(src)])];if(ids.length!==clsIds(f).length)f.cls=ids;
   S.forms=S.forms.filter(z=>z!==src);commit(f,f.draft);hap('ok');toast(plural(n,'response')+' moved into this form')})();break}
- case 'dupform':{if(dirty(f)){toast('Save or discard your changes first');return}const c=JSON.parse(JSON.stringify(f));c.id=uid();c.title='Copy of '+f.title;c.responses=[];c.views=0;c.created=Date.now();c.demo=false;c.draft=true;S.forms.push(c);edOpen(c,true);save();V.fid=c.id;go('ed',{tab:'q'});toast('Form duplicated');break}
+ case 'dupform':{if(dirty(f)){toast('Save or discard your changes first');return}const c=JSON.parse(JSON.stringify(f));c.id=uid();c.title='Copy of '+f.title;c.responses=[];c.views=0;c.created=Date.now();c.demo=false;c.draft=true;delete c._saved;S.forms.push(c);edOpen(c,true);save();V.fid=c.id;go('ed',{tab:'q'});toast('Form duplicated');break}
  case 'delform':confirmBox('Delete this form?','Delete form',()=>{if(f.online&&ONLINE_ON)api('ap_delete',{p_id:f.online.id,p_secret:f.online.s}).catch(()=>{});S.forms=S.forms.filter(z=>z.id!==f.id);save();go('home');toast('Form deleted')});break;
  case 'opencls':V.cid=b.dataset.id;go('class');break;
  case 'bookcsv':{const c=S.classes.find(z=>z.id===b.dataset.id);saveFile(fslug(c.name)+'-gradebook-'+ymd(new Date())+'.csv','\ufeff'+bookCsv(c),'text/csv');break}
@@ -1454,7 +1453,7 @@ setInterval(()=>{const box=$('#idle');const active=V.view==='kiosk'&&!V.kwel&&!V
 /* live results: while Results or Collect is open, fetch new QR answers every 10 seconds */
 setInterval(()=>{if(RMODE||!ONLINE_ON||V.view!=='ed'||!['r','c'].includes(V.tab)||document.visibilityState!=='visible'||$('#modal').innerHTML)return;const f=F();if(f&&f.online&&navigator.onLine)onPull(f,true)},10000);
 addEventListener('online',()=>{netPill();toast('Back online')});addEventListener('offline',()=>{netPill();toast('You are offline. AnswerPass keeps working')});
-applyA11y();save();render();if(V.restoredEdit)setTimeout(()=>toast('Your unsaved changes are back. Tap Save to keep them'),400);if(RMODE){rLoad();addEventListener("hashchange",()=>location.reload())}if(S.onboarded&&!S.tourDone&&V.view==="home")setTimeout(()=>tour(0),400);
+DEF_LATE.forEach(fn=>{try{fn()}catch(_){}});applyA11y();save();render();if(RMODE){rLoad();addEventListener("hashchange",()=>location.reload())}if(S.onboarded&&!S.tourDone&&V.view==="home")setTimeout(()=>tour(0),400);
 }
 
 </script>
