@@ -613,7 +613,8 @@ let SIGC={b:null,s:null};const baseSig=()=>{if(SIGC.b!==ED.base){SIGC={b:ED.base
 const sigOf=f=>sigArr(DEF.map(k=>f[k]));
 /* which parts differ from the saved copy (shown when "Not saved" is tapped) */
 function whatChanged(f){if(!ED.base||ED.id!==f.id)return ['new form'];const a=JSON.parse(baseSig()),b=JSON.parse(sigOf(f));const nm={title:'title',desc:'description',c:'colour',qs:'questions',langs:'languages',tr:'translations',brand:'branding',set:'settings',cls:'lists'};
- const out=[];DEF.forEach((k,i)=>{if(JSON.stringify(a[i])===JSON.stringify(b[i]))return;if(k==='set'){const x=a[i]||{},y=b[i]||{};const ks=[...new Set([...Object.keys(x),...Object.keys(y)])].filter(z=>JSON.stringify(x[z])!==JSON.stringify(y[z]));out.push('settings ('+ks.join(', ')+')')}else out.push(nm[k]||k)});return out}
+ const out=[];DEF.forEach((k,i)=>{if(JSON.stringify(a[i])===JSON.stringify(b[i]))return;if(k==='qs'&&Array.isArray(a[i])&&Array.isArray(b[i])){const x=a[i],y=b[i];if(x.length!==y.length){out.push('questions ('+x.length+' → '+y.length+')');return}const det=[];y.forEach((q,n)=>{const o=x[n]||{};const ks=[...new Set([...Object.keys(o),...Object.keys(q)])].filter(z=>JSON.stringify(o[z])!==JSON.stringify(q[z]));if(ks.length)det.push('Q'+(n+1)+': '+ks.join('/'))});out.push('questions ('+det.join('; ')+')');return}
+  if(k==='set'){const x=a[i]||{},y=b[i]||{};const ks=[...new Set([...Object.keys(x),...Object.keys(y)])].filter(z=>JSON.stringify(x[z])!==JSON.stringify(y[z]));out.push('settings ('+ks.join(', ')+')')}else out.push(nm[k]||k)});return out}
 let ED={id:null,base:null};
 const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||(defOf(f)!==ED.base&&sigOf(f)!==baseSig()));
 function edRevert(){const f=S.forms.find(z=>z.id===ED.id);if(f&&dirty(f)){if(ED.base===null)S.forms=S.forms.filter(z=>z!==f);else{const d=JSON.parse(ED.base);DEF.forEach((k,i)=>{f[k]=d[i]})}}ED={id:null,base:null}}
