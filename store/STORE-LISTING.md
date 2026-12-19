@@ -22,7 +22,7 @@ AnswerPass turns one iPhone into a quiz, check-in and feedback station that peop
 
 BUILT FOR ONE SHARED DEVICE
 • Kiosk mode: each person taps to start, answers, and the form resets for the next person
-• Leave kiosk mode only with your own 4-digit PIN (press and hold the top bar). Easy PINs such as 1234 are blocked
+• Leave kiosk mode only with your own 4-digit PIN (tap Exit at the top). Easy PINs such as 1234 are blocked
 • Answers left half-done are cleared automatically after 60 seconds
 • Step-by-step help to lock the phone with Guided Access
 
@@ -74,7 +74,7 @@ On first launch, a short 3-step guide explains the app (it can be opened again f
 Forms are saved only when you tap Save (bottom bar). "Drafts" (top right of the Build tab) keeps an unfinished form; drafts are listed at the top of the home screen. Leaving a form with unsaved changes asks whether to save, save to Drafts or discard.
 AnswerPass is designed for iPhone. On iPad it runs in iPhone compatibility mode.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
-To leave kiosk mode: press and hold the dark top bar for 2 seconds, then enter 2468.
+To leave kiosk mode: tap "Exit" (lock icon) at the top right, then enter 2468.
 To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF report". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
 Haptic feedback plays when an answer is chosen, when a form is submitted and when a wrong PIN is entered (Settings → Haptics).
 The starter forms contain demo responses so the charts are not empty; they can be removed from the home screen ("Remove demo data").

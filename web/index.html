@@ -199,6 +199,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .done .ck svg{width:34px;height:34px}
 .kbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;background:var(--card);border-bottom:1px solid var(--line)}
 .kbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kexit{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--mute);background:var(--card);flex:none}.kexit svg{width:16px;height:16px}
 .kdot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
 .pvbar{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--acc2);color:var(--accInk);font-weight:700;font-size:14px}
 .timer{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--bg);border-radius:99px;padding:4px 12px;font-size:15px}
@@ -618,7 +619,7 @@ function spaceSheet(){modal(`<h2>Choose a space</h2><p class="mute sm">Changes t
 /* ---------- new form sheet ---------- */
 const TOUR=[['plus','Make a form','Tap <b>Create a form</b>. Start blank, or pick a template and change it.'],
  ['check','Tap Save','Nothing is kept until you tap <b>Save</b>. Not finished yet? Tap <b>Drafts</b> and come back later.'],
- ['kiosk','Pass the phone','On <b>Collect</b>, start kiosk mode. People answer one by one. To leave, hold the top bar and enter your PIN.']];
+ ['kiosk','Pass the phone','On <b>Collect</b>, start kiosk mode. People answer one by one. To leave, tap <b>Exit</b> at the top and enter your PIN.']];
 function tour(i){i=i||0;V.tourI=i;if(!S.tourDone){S.tourDone=1;save()}const [icn,h,p]=TOUR[i];
  modal(`<div class="tour"><div class="subrow"><span class="sm mute" style="font-weight:700">Step ${i+1} of ${TOUR.length}</span><button class="link" data-act="close">Skip</button></div>
  <div class="tico">${ic(icn)}</div><h2>${h}</h2><p class="mute" style="margin:0 0 18px">${p}</p>
@@ -711,7 +712,7 @@ function vTranslate(f,l){
 function vC(f){
  const cl=CL(f),t=T();const facts=[f.set.pin?'PIN set':'PIN not set yet',cl?esc(cl.name):'No '+t.list.toLowerCase(),f.set.timeLimit?f.set.timeLimit+' min limit':'No time limit',f.langs.length>1?f.langs.length+' languages':'',f.set.tts?'Read aloud on':'',f.set.quiz?(f.set.kScore?'Score shown':'Score hidden'):''].filter(Boolean);
  return `<div class="wrap"><div class="cgrid">
- <div class="card ccard"><span class="ui">${ic('kiosk')}</span><div><h3>Kiosk mode</h3><p>Hand this device round. Each person taps to start${f.langs.length>1?' and picks a language':''}, and the form resets after them or after 60 seconds without a touch. To leave, press and hold the top bar for 2 seconds and enter the PIN.</p><div class="facts">${facts.map(x=>`<span class="pill demo">${x}</span>`).join('')}</div><button class="btn" data-act="kiosk">${ic('kiosk')} Start kiosk</button> <button class="link" data-act="tab" data-t="s" style="margin-inline-start:10px">Change settings</button></div></div>
+ <div class="card ccard"><span class="ui">${ic('kiosk')}</span><div><h3>Kiosk mode</h3><p>Hand this device round. Each person taps to start${f.langs.length>1?' and picks a language':''}, and the form resets after them or after 60 seconds without a touch. To leave, tap Exit at the top right and enter the PIN.</p><div class="facts">${facts.map(x=>`<span class="pill demo">${x}</span>`).join('')}</div><button class="btn" data-act="kiosk">${ic('kiosk')} Start kiosk</button> <button class="link" data-act="tab" data-t="s" style="margin-inline-start:10px">Change settings</button></div></div>
  <div class="card ccard"><span class="ui">${ic('eye')}</span><div><h3>Try it yourself</h3><p>Fill in the form exactly as others will see it.</p><button class="btn ghost" data-act="tab" data-t="pv">Open preview</button></div></div>
  <div class="card ccard"><span class="ui">${ic('lock')}</span><div><h3>Lock the phone to AnswerPass</h3><p>Guided Access stops people leaving the app. Set it up once:</p>
  <ol class="steps"><li>Open Settings, then Accessibility, then Guided Access, and turn it on.</li><li>Set a Guided Access passcode.</li><li>Back in AnswerPass, start kiosk mode.</li><li>Triple-click the side button (or the Home button) and tap Start.</li><li>To finish, triple-click again and enter the passcode.</li></ol></div></div>
@@ -987,7 +988,7 @@ async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}cat
 const formCode=f=>'FF1:'+b64(JSON.stringify({title:f.title,desc:f.desc,c:f.c,qs:f.qs,langs:f.langs,tr:f.tr,set:{...f.set,pin:'',lockResults:false}}));
 function weakPin(p){return /^(\d)\1{3}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p)||/^(\d\d)\1$/.test(p)}
 function pinSetter(after){const has=!!F().set.pin;const tip='<p class="sm mute" style="margin:12px 0 0">Tip: turn on Guided Access too, so nobody can leave the app. Steps are on the Collect tab.</p>';
- if(after==='kiosk'&&has){modal(`<h2>Start kiosk mode</h2><p class="mute">People can only answer this form. To leave, hold the top bar for 2 seconds and enter your PIN.</p><button class="btn wide" data-act="kstart">${ic('kiosk')} Start</button><button class="link" style="display:block;margin:6px auto 0" data-act="setpin" data-after="kiosk">Change PIN first</button>${tip}`);return}
+ if(after==='kiosk'&&has){modal(`<h2>Start kiosk mode</h2><p class="mute">People can only answer this form. To leave, tap <b>Exit</b> at the top right and enter your PIN.</p><button class="btn wide" data-act="kstart">${ic('kiosk')} Start</button><button class="link" style="display:block;margin:6px auto 0" data-act="setpin" data-after="kiosk">Change PIN first</button>${tip}`);return}
  const pf=(id,l)=>`<label class="sm" style="display:block;font-weight:700;margin-top:10px">${l}<input id="${id}" class="field pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••"></label>`;
  modal(`<h2>${has?'Change your PIN':'Create your PIN'}</h2><p class="mute" style="margin:0">${after==='kiosk'?'You need your own PIN to leave kiosk mode. Pick 4 digits that only you know.':'Pick 4 digits that only you know. The PIN ends kiosk mode and unlocks locked results.'}</p>${pf('kpin','New PIN')}${pf('kpin2','Type it again')}<p class="sm mute" style="margin:6px 0 0">Easy PINs such as 1234, 1111 or 1212 are not allowed.</p><button class="btn wide" style="margin-top:12px" data-act="savepin" data-after="${after||''}">${after==='kiosk'?ic('kiosk')+' Save and start':'Save PIN'}</button>${after==='kiosk'?tip:''}`);setTimeout(()=>$('#kpin')?.focus(),80)}
 function startKiosk(f){f.views++;save();V.view='kiosk';V.kwel=true;V.pvDone=false;V.student=null;V.rlang='en';try{const fp=document.documentElement.requestFullscreen?.();fp&&fp.catch(()=>{})}catch(_){}render();window.scrollTo(0,0)}
@@ -1006,7 +1007,7 @@ function render0(){
  if(V.view==='class'){const c=S.classes.find(z=>z.id===V.cid);if(!c){go('home');return}app.innerHTML=vBook(c);return}
  const f=F();if(!f){go('home');return}
  if(!f.langs.includes(V.rlang))V.rlang='en';
- if(V.view==='kiosk'){app.innerHTML=`<div class="kbar" id="kbar"><span class="kdot"></span><b>${esc(f.title)}</b><button class="vh" data-act="kexit">Exit kiosk mode</button></div>`+(V.kwel?vWelcome(f):vPv(f));if(!V.kwel)afterPv();lastAct=Date.now();return}
+ if(V.view==='kiosk'){app.innerHTML=`<div class="kbar" id="kbar"><span class="kdot"></span><b>${esc(f.title)}</b><button class="kexit" data-act="kexit" aria-label="Exit kiosk mode (PIN needed)">${ic('lock')}<span>Exit</span></button></div>`+(V.kwel?vWelcome(f):vPv(f));if(!V.kwel)afterPv();lastAct=Date.now();return}
  if(V.view==='present'){app.innerHTML=vPresent(f);return}
  if(V.tab==='pv'){app.innerHTML=shell(f,`<div class="pvbar"><button class="ib" style="color:inherit" data-act="tab" data-t="c" aria-label="Back to Collect">${ic('back')}</button>Preview: this is what people will see</div>`+vPv(f));afterPv();return}
  app.innerHTML=shell(f,{q:vQ,c:vC,r:vR,s:vS}[V.tab](f));
@@ -1165,8 +1166,6 @@ document.addEventListener('submit',e=>{if(e.target.id==='pvform'){e.preventDefau
 document.addEventListener('keydown',e=>{lastAct=Date.now();if(e.key==='Escape'&&V.view!=='kiosk')closeModal();
  if(V.view==='present'&&!$('#modal').innerHTML){if(e.key==='ArrowRight'){$('[data-act=presnav][data-d="1"]:not([disabled])')?.click()}else if(e.key==='ArrowLeft'){$('[data-act=presnav][data-d="-1"]:not([disabled])')?.click()}else if(e.key===' '){e.preventDefault();$('[data-act=reveal]')?.click()}else if(e.key==='Escape')$('[data-act=presx]')?.click()}});
 ['pointerdown','input','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
-document.addEventListener('pointerdown',e=>{if(V.view==='kiosk'&&e.target.closest('#kbar')){clearTimeout(HOLD);HOLD=setTimeout(()=>{V.pin='';V.pad='exit';pinPad(padTitle())},2000)}});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(HOLD)));
 document.addEventListener('contextmenu',e=>{if(V.view==='kiosk'&&e.target.closest('#kbar'))e.preventDefault()});
 setInterval(()=>{const box=$('#idle');const active=V.view==='kiosk'&&!V.kwel&&!V.pvDone&&!$('#modal').innerHTML;
  if(!active){box.hidden=true;return}const el=(Date.now()-lastAct)/1000;
