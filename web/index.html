@@ -277,7 +277,8 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
  .top~.wrap,.kbar~.wrap,.pvbar~.wrap{max-width:1040px}
 }
 /* kiosk welcome, idle, present, gradebook */
-.kwel{min-height:calc(100vh - 60px);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;background:var(--navy);color:#fff}
+html:has(.kwel),body:has(.kwel){background:var(--navy)}
+.kwel{min-height:calc(100dvh - 60px);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;background:var(--navy);color:#fff}
 .kwel h2{font-size:clamp(30px,6vw,56px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
 .kwel .tap{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--acc);color:#fff;font-weight:800;font-size:clamp(18px,3vw,24px);padding:16px 30px;border-radius:99px}
 .kbar{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
