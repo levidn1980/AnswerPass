@@ -98,9 +98,8 @@ workflows:
             --app_version "$APP_VERSION" \
             --platform ios \
             --metadata_path fastlane/metadata \
-            --screenshots_path fastlane/screenshots \
+            --skip_screenshots true \
             --skip_binary_upload true \
-            --overwrite_screenshots true \
             --submit_for_review false \
             --automatic_release false \
             --run_precheck_before_submit false \
