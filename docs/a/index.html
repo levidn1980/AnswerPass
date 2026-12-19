@@ -1233,7 +1233,8 @@ document.addEventListener('click',e=>{
  case 'tourshow':tour(0);break;
  case 'sharesheet':shareSheet(f);break;
  case 'qrfull':qrFull();break;
- case 'onpub':if(!navigator.onLine){toast('No internet connection');break}if(dirty(f)){toast('Save the form first');break}onPubSheet(f);break;
+ case 'onpub':if(!navigator.onLine){toast('No internet connection');break}if(dirty(f)){modal(`<h2>Save this form first?</h2><p class="mute">The QR code shares the saved version of this form, so your changes need to be saved first.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1" data-act="onsavepub">Save and continue</button></div>`);break}onPubSheet(f);break;
+ case 'onsavepub':commit(f,false);onPubSheet(f);break;
  case 'onpubyes':closeModal();onPublish(f);break;
  case 'onfull':if(f.online)qrFull(onLink(f));break;
  case 'oncopy':if(f.online)copy(onLink(f),'Link copied');break;
