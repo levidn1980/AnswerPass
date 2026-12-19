@@ -1,10 +1,11 @@
-AnswerPass works fully offline and needs no sign-in.
+AnswerPass needs no sign-in. Everything works offline except the optional QR code that lets people answer on their own phones.
 On first launch, a short 3-step guide explains the app (it can be opened again from the home screen: "How AnswerPass works"). New forms start from "Create a form", where templates can be searched.
 Forms are saved only when you tap Save (bottom bar). "Drafts" (next to Save) keeps an unfinished form; drafts are listed at the top of the home screen. Leaving a form with unsaved changes asks whether to save, save to Drafts or discard.
 AnswerPass is designed for iPhone. On iPad it runs in iPhone compatibility mode.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
 To leave kiosk mode: tap "Exit" (lock icon) at the top right, then enter 2468.
 To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF file". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
-QR code: open any form → Collect → "QR code & form code" → paste a link (for example https://apple.com) → the QR code appears → "Full screen".
+Answering on another phone: open "5-Minute Check: Fractions" → Collect → "Answer on their own phones" → "Create QR code" → "Create QR code". Scan the code with a second device (or tap "Copy link" and open it in Safari), answer the form, then tap "Get new answers": the answer appears in Results.
+QR code from a link: open any form → Collect → "QR code & form code" → paste a link (for example https://apple.com) → the QR code appears → "Full screen".
 Haptic feedback plays when an answer is chosen, when a form is submitted and when a wrong PIN is entered (Settings → Haptics).
 The starter forms contain demo responses so the charts are not empty; they can be removed from the home screen ("Remove demo data").

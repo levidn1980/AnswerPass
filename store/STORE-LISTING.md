@@ -18,13 +18,19 @@ Hand one phone around the room: students, customers or guests tap to start, answ
 
 ## Description
 
-AnswerPass turns one iPhone into a quiz, check-in and feedback station that people pass from hand to hand. No accounts, no sign-up for anyone answering, and it keeps working without internet.
+AnswerPass turns one iPhone into a quiz, check-in and feedback station that people pass from hand to hand. No accounts and no sign-up for anyone answering. It keeps working without internet, and a QR code lets people answer on their own phones when you want.
 
 BUILT FOR ONE SHARED DEVICE
 • Kiosk mode: each person taps to start, answers, and the form resets for the next person
 • Leave kiosk mode only with your own 4-digit PIN (tap Exit at the top). Easy PINs such as 1234 are blocked
 • Answers left half-done are cleared automatically after 60 seconds
 • Step-by-step help to lock the phone with Guided Access
+
+OR ON THEIR OWN PHONES
+• Create a QR code for any form and show it full screen
+• People scan it and answer in the browser, with no app or account
+• Answers come back to your iPhone; answer keys never leave it
+• Pause answers or stop sharing at any time
 
 CLASSROOM QUIZZES
 • Students pick their name from your class list, then take their turn
@@ -55,7 +61,7 @@ RESULTS THAT ARE READY WHEN YOU ARE
 • Save every response as a spreadsheet (CSV) or a printable PDF table to the Files app, or send it with AirDrop, Mail or Messages
 
 YOURS, AND PRIVATE
-• Everything is stored on your device
+• Everything is stored on your device, unless you share a form with a QR code
 • Optional automatic deletion of named answers after 7, 30, 90 or 365 days
 • Save a backup file and restore it on another iPhone
 • Large text, high contrast and gentle haptic feedback
@@ -71,20 +77,30 @@ First release of AnswerPass.
 
 ## App Review notes (paste into "Notes" for the reviewer)
 
-AnswerPass works fully offline and needs no sign-in.
+AnswerPass needs no sign-in. Everything works offline except the optional QR code that lets people answer on their own phones.
 On first launch, a short 3-step guide explains the app (it can be opened again from the home screen: "How AnswerPass works"). New forms start from "Create a form", where templates can be searched.
 Forms are saved only when you tap Save (bottom bar). "Drafts" (next to Save) keeps an unfinished form; drafts are listed at the top of the home screen. Leaving a form with unsaved changes asks whether to save, save to Drafts or discard.
 AnswerPass is designed for iPhone. On iPad it runs in iPhone compatibility mode.
 To try kiosk mode: open "5-Minute Check: Fractions" → Collect → Start kiosk. You will be asked to create a PIN: enter 2468 twice, then tap "Save and start". (Easy PINs such as 1234 or 1111 are refused on purpose.)
 To leave kiosk mode: tap "Exit" (lock icon) at the top right, then enter 2468.
 To see the native file export: open any starter form → Results → Export → "Spreadsheet file" or "PDF file". The iOS share sheet opens, so the file can be saved to Files or sent with AirDrop or Mail.
-QR code: open any form → Collect → "QR code & form code" → paste a link (for example https://apple.com) → the QR code appears → "Full screen".
+Answering on another phone: open "5-Minute Check: Fractions" → Collect → "Answer on their own phones" → "Create QR code" → "Create QR code". Scan the code with a second device (or tap "Copy link" and open it in Safari), answer the form, then tap "Get new answers": the answer appears in Results.
+QR code from a link: open any form → Collect → "QR code & form code" → paste a link (for example https://apple.com) → the QR code appears → "Full screen".
 Haptic feedback plays when an answer is chosen, when a form is submitted and when a wrong PIN is entered (Settings → Haptics).
 The starter forms contain demo responses so the charts are not empty; they can be removed from the home screen ("Remove demo data").
 
 ## App Privacy (nutrition label)
 
-Answer **No, we do not collect data from this app**, provided the released build sends nothing to any server and contains no analytics. Everything typed into AnswerPass stays on the device.
+AnswerPass sends data off the device only when a teacher shares a form with a QR code. Answer **Yes, we collect data from this app**, then tick:
+
+| Data type | Used for | Linked to the user | Tracking |
+|---|---|---|---|
+| Name (Contact Info) | App Functionality | No | No |
+| Email Address, Phone Number (Contact Info) – only if forms may ask for them | App Functionality | No | No |
+| Photos or Videos (User Content) – photo questions | App Functionality | No | No |
+| Other User Content (answers, form questions) | App Functionality | No | No |
+
+No analytics, no advertising, no tracking.
 
 ## Screenshots
 

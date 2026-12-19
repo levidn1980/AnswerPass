@@ -203,7 +203,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .kbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;background:var(--card);border-bottom:1px solid var(--line)}
 .kbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kexit{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--mute);background:var(--card);flex:none}.kexit svg{width:16px;height:16px}
-.kwtime{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;padding:6px 14px;border-radius:99px;background:#ffffff1f;font-weight:700}.kwtime svg{width:18px;height:18px}
+.kwtime{display:flex;width:fit-content;align-items:center;gap:8px;margin:14px auto 0;padding:6px 14px;border-radius:99px;background:#ffffff1f;font-weight:700}.kwtime svg{width:18px;height:18px}
 .timeupmsg{display:inline-flex;align-items:center;gap:8px;margin:0 auto 8px;padding:8px 14px;border-radius:12px;background:light-dark(#fdecea,#4a1d1a);color:light-dark(#a8261c,#ffb4ab);font-weight:700}.timeupmsg svg{width:18px;height:18px;flex:none}
 .kdot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
 .pvbar{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--acc2);color:var(--accInk);font-weight:700;font-size:14px}
@@ -467,6 +467,16 @@ de:{start:'Zum Starten tippen',submit:'Senden',clear:'Zurücksetzen',req:'Pflich
 zh:{start:'轻触开始',submit:'提交',clear:'清除',req:'必填',reqq:'此题为必填',bad:'请检查此答案',your:'你的回答',choose:'请选择',photo:'拍照或选择照片',remove:'移除',thanks:'谢谢',next:'下一位',nextIn:'{n} 秒后轮到下一位',pick:'轻触你的名字开始。',search:'搜索名字',answering:'当前答题人',notyou:'不是你？',faces:['非常不满意','不满意','一般','满意','非常满意'],tapface:'轻触一个表情即可提交评分。',still:'你还在吗？',stillsub:'此回答将在 {n} 秒后清除。',keep:'继续',timeup:'时间到，你的回答已提交。',tmin:'分钟作答',points:'分',correct:'正确答案：',done:'你的回答已记录。',yes:'是',no:'否',agree:'我同意',listen:'朗读',up:'上移',down:'下移',notlikely:'不太可能',vlikely:'非常可能',fixreq:'请回答必填题'},
 ja:{start:'タップして開始',submit:'送信',clear:'クリア',req:'必須',reqq:'この質問は必須です',bad:'回答を確認してください',your:'回答を入力',choose:'選択',photo:'写真を撮る・選ぶ',remove:'削除',thanks:'ありがとうございました',next:'次の方へ',nextIn:'{n} 秒後に次の方へ',pick:'自分の名前をタップしてください。',search:'名前を検索',answering:'回答者',notyou:'別の方ですか？',faces:['とても不満','不満','普通','満足','とても満足'],tapface:'顔をタップして評価を送信します。',still:'まだいらっしゃいますか？',stillsub:'この回答は {n} 秒後に消去されます。',keep:'続ける',timeup:'時間切れです。回答を送信しました。',tmin:'分で回答',points:'点',correct:'正解：',done:'回答を記録しました。',yes:'はい',no:'いいえ',agree:'同意します',listen:'読み上げ',up:'上へ',down:'下へ',notlikely:'まったく思わない',vlikely:'とてもそう思う',fixreq:'必須の質問に回答してください'},
 ko:{start:'탭하여 시작',submit:'제출',clear:'지우기',req:'필수',reqq:'필수 질문입니다',bad:'답변을 확인해 주세요',your:'답변 입력',choose:'선택',photo:'사진 촬영 또는 선택',remove:'삭제',thanks:'감사합니다',next:'다음 분',nextIn:'{n}초 후 다음 분',pick:'이름을 탭하여 시작하세요.',search:'이름 검색',answering:'응답자',notyou:'본인이 아닌가요?',faces:['매우 불만족','불만족','보통','만족','매우 만족'],tapface:'얼굴을 탭하면 평가가 전송됩니다.',still:'아직 계신가요?',stillsub:'{n}초 후 이 답변이 지워집니다.',keep:'계속하기',timeup:'시간이 끝났습니다. 답변이 제출되었습니다.',tmin:'분 안에 답하기',points:'점',correct:'정답:',done:'답변이 기록되었습니다.',yes:'예',no:'아니요',agree:'동의합니다',listen:'소리 내어 읽기',up:'위로',down:'아래로',notlikely:'전혀 아니다',vlikely:'매우 그렇다',fixreq:'필수 질문에 답해 주세요'}};
+Object.entries({
+ en:{loading:'Opening the form…',sending:'Sending…',neterr:'Could not send. Check the internet connection and try again.',gone:'This form is not taking answers right now.',retry:'Try again'},
+ vi:{loading:'Đang mở biểu mẫu…',sending:'Đang gửi…',neterr:'Không gửi được. Hãy kiểm tra kết nối internet rồi thử lại.',gone:'Biểu mẫu này hiện không nhận câu trả lời.',retry:'Thử lại'},
+ es:{loading:'Abriendo el formulario…',sending:'Enviando…',neterr:'No se pudo enviar. Revisa la conexión a internet e inténtalo de nuevo.',gone:'Este formulario no acepta respuestas ahora.',retry:'Reintentar'},
+ fr:{loading:'Ouverture du formulaire…',sending:'Envoi…',neterr:'Envoi impossible. Vérifiez la connexion internet et réessayez.',gone:"Ce formulaire n'accepte pas de réponses pour le moment.",retry:'Réessayer'},
+ de:{loading:'Formular wird geöffnet…',sending:'Wird gesendet…',neterr:'Senden fehlgeschlagen. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.',gone:'Dieses Formular nimmt gerade keine Antworten an.',retry:'Erneut versuchen'},
+ zh:{loading:'正在打开表单…',sending:'正在提交…',neterr:'提交失败。请检查网络连接后重试。',gone:'此表单目前不接受回答。',retry:'重试'},
+ ja:{loading:'フォームを開いています…',sending:'送信中…',neterr:'送信できませんでした。インターネット接続を確認して、もう一度お試しください。',gone:'このフォームは現在回答を受け付けていません。',retry:'再試行'},
+ ko:{loading:'양식을 여는 중…',sending:'보내는 중…',neterr:'보내지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.',gone:'이 양식은 지금 응답을 받지 않습니다.',retry:'다시 시도'}
+}).forEach(([k,v])=>Object.assign(DICT[k],v));
 const SPACES={
  cls:{name:'Classroom',icon:'school',d:'Quizzes and exit tickets for the whole class',list:'Class',lists:'Classes',people:'Students',p:'student',newl:'New class',ph:'e.g. Class 5A'},
  shop:{name:'Shop or front desk',icon:'shop',d:'Customer ratings and visitor check-in',list:'Staff list',lists:'Staff lists',people:'Staff',p:'staff member',newl:'New staff list',ph:'e.g. Morning shift'},
@@ -562,12 +572,18 @@ function fromTpl(t,demo,listId){
 
 /* ---------- state ---------- */
 const KEY='formflow.v1';
+/* Online answers (QR code per form). Turned on by docs/a/config.js (window.AP_CFG = {url, key}) from Supabase. */
+const AP_ONLINE={url:(window.AP_CFG||{}).url||'',key:(window.AP_CFG||{}).key||'',page:'https://levidn1980.github.io/AnswerPass/a/'};
+const ONLINE_ON=!!(AP_ONLINE.url&&AP_ONLINE.key);
+const RESP=(location.hash.match(/^#f=([0-9a-f-]{36})$/i)||[])[1]||null;
+const RMODE=!!(RESP||window.AP_PAGE);
 let S=null;
-try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
+if(!RMODE)try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
 function seed(space){const c={id:uid(),name:DEMO_LIST[space],students:DEMO_PEOPLE[space].slice(),demo:true};S.classes.push(c);
  TPL.forEach(t=>{if(t.cat===space)S.forms.push(fromTpl(t,true,c.id))})}
 let fresh=false;
 if(!S||!Array.isArray(S.forms)){S={v:3,onboarded:false,space:'cls',forms:[],classes:[],a11y:{text:1,contrast:false},retention:0};fresh=true}
+if(RMODE){S.onboarded=true;S.tourDone=true;fresh=false}
 else if(!S.v){S.forms=S.forms.filter(f=>!(f.sample&&!(f.responses||[]).some(r=>r.mine)));S.forms.forEach(f=>{delete f.sample});Object.assign(S,{classes:[],a11y:{text:1,contrast:false}});seed('cls')}
 S.v=3;S.space=S.space||S.use||'cls';S.classes=S.classes||[];S.a11y=S.a11y||{text:1,contrast:false};S.retention=S.retention||0;
 S.forms.forEach(f=>{const OPT=/^Option (\d+)$/,ren=o=>typeof o==='string'&&OPT.test(o)?o.replace('Option','Answer'):o;
@@ -578,6 +594,7 @@ function purgeOld(dry){if(!S.retention)return 0;const cut=Date.now()-S.retention
 purgeOld();
 window.S0=S;
 let V={view:S.onboarded?'home':'ob',fid:null,tab:'q',rtab:'sum',ri:0,focus:null,pvDone:false,student:null,pin:'',pad:'exit',unlocked:{},rlang:'en',elang:'en',kwel:false};
+if(RMODE)V.view='respond';
 let saveT,KT,TL,HOLD,lastAct=Date.now();const PH={};
 const DEF=['title','desc','c','qs','langs','tr','brand','set','cls'];
 const defOf=f=>JSON.stringify(DEF.map(k=>f[k]===undefined?null:f[k]));
@@ -585,11 +602,11 @@ let ED={id:null,base:null};
 const dirty=f=>!!f&&ED.id===f.id&&(ED.base===null||defOf(f)!==ED.base);
 function edRevert(){const f=S.forms.find(z=>z.id===ED.id);if(f&&dirty(f)){if(ED.base===null)S.forms=S.forms.filter(z=>z!==f);else{const d=JSON.parse(ED.base);DEF.forEach((k,i)=>{f[k]=d[i]})}}ED={id:null,base:null}}
 function edOpen(f,isNew){if(ED.id&&ED.id!==f.id)edRevert();ED={id:f.id,base:isNew?null:defOf(f)}}
-function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();render()}
+function commit(f,asDraft){f.draft=!!asDraft;ED={id:f.id,base:defOf(f)};save();render();if(f.online&&!asDraft)onPush(f)}
 function stored(){if(!ED.id)return S;const f=S.forms.find(z=>z.id===ED.id);if(!f||!dirty(f))return S;
  if(ED.base===null)return {...S,forms:S.forms.filter(z=>z!==f)};const d=JSON.parse(ED.base),o={...f};DEF.forEach((k,i)=>{o[k]=d[i]});return {...S,forms:S.forms.map(z=>z===f?o:z)}}
 function updSaved(){const f=F(),el=document.getElementById('savedst');if(!el||!f)return;const d=dirty(f);el.className='saved'+(d?' unsaved':'');el.className='saved'+(d?' unsaved':f.draft?' isdraft':' issaved');el.textContent=d?'Not saved':f.draft?'Draft':'Saved'}
-function save(){window.S0=S;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
+function save(){window.S0=S;if(RMODE)return;updSaved();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(stored()))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast('Storage is full: delete some photos, images or old forms')}},250)}
 const F=()=>S.forms.find(f=>f.id===V.fid);
 const CL=f=>f&&f.cls?S.classes.find(c=>c.id===f.cls):null;
 const T=()=>SPACES[S.space]||SPACES.cls;
@@ -692,9 +709,61 @@ function qrDraw(){const box=$('#qrbox');if(!box)return;const f=F();const el=$('#
  if(!v){box.innerHTML=`<p class="mute sm" style="margin:0">Your QR code will appear here.</p>`;if(btn)btn.disabled=true;return}
  const svg=QR.svg(v,'QR code for '+v);if(!svg){box.innerHTML=`<p class="sm" style="margin:0;color:var(--red)">This link is too long for a QR code. Try a shorter link.</p>`;if(btn)btn.disabled=true;return}
  box.innerHTML=svg+`<p class="qrurl">${esc(v)}</p>`;if(btn)btn.disabled=false}
-function qrFull(){const f=F();const v=qrNorm(($('#qrlink')||{}).value||(f&&f.qrLink));const svg=v&&QR.svg(v,'QR code for '+v);if(!svg)return;
+function qrFull(link){const f=F();const v=link||qrNorm(($('#qrlink')||{}).value||(f&&f.qrLink));const svg=v&&QR.svg(v,'QR code for '+v);if(!svg)return;
  let fs=$('#qrfs');if(!fs){fs=document.createElement('div');fs.id='qrfs';document.body.appendChild(fs)}
  fs.innerHTML=`<button class="qrx" data-act="qrclose" aria-label="Close full screen">${ic('x')}</button><div class="qrbig">${svg}</div><p class="qrcap">${esc(f?f.title:'')}</p><p class="qrurl">${esc(v)}</p><p class="sm" style="color:#686260">Scan with the camera · tap anywhere to close</p>`;fs.hidden=false;hap('tap')}
+/* ---------- online answers ---------- */
+async function api(fn,body){const h={'Content-Type':'application/json',apikey:AP_ONLINE.key};if(/^eyJ/.test(AP_ONLINE.key))h.Authorization='Bearer '+AP_ONLINE.key;
+ const r=await fetch(AP_ONLINE.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body)});
+ const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(_){}throw new Error(String(m).slice(0,200))}return t?JSON.parse(t):null}
+function pubData(f){const cl=CL(f);const set={...f.set};delete set.pin;delete set.lockResults;
+ return {title:f.title,desc:f.desc,c:f.c,langs:f.langs,tr:f.tr,brand:f.brand,set,qs:f.qs.map(x=>{const y={...x};delete y.key;return y}),people:cl?{name:cl.name,students:cl.students}:null}}
+const onLink=f=>AP_ONLINE.page+'#f='+f.online.id;
+const onOpen=f=>f.accepting!==false&&!f.online.paused;
+function apSecret(){const a=new Uint8Array(24);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const netMsg=m=>navigator.onLine?m:'No internet connection';
+async function onPublish(f){if(V.busy)return;V.busy=true;toast('Creating the QR code…');
+ try{const sec=apSecret();const id=await api('ap_publish',{p_data:pubData(f),p_secret:sec});f.online={id,s:sec,last:null,at:Date.now()};save();render();hap('ok');toast('QR code ready')}
+ catch(e){toast(netMsg('Could not create the QR code. Try again later'))}V.busy=false}
+async function onPush(f){if(!f.online||!ONLINE_ON)return;try{await api('ap_update',{p_id:f.online.id,p_secret:f.online.s,p_data:pubData(f),p_open:onOpen(f)})}catch(e){toast(netMsg('The online form was not updated. Try again later'))}}
+async function onPull(f,quiet){if(!f.online||!ONLINE_ON||V.pulling)return 0;V.pulling=true;f.online.tried=Date.now();let n=0;
+ try{for(let k=0;k<20;k++){const rows=await api('ap_pull',{p_id:f.online.id,p_secret:f.online.s,p_after:f.online.last})||[];
+   rows.forEach(row=>{f.online.last=row.created_at;if(f.responses.some(r=>r.id===row.id))return;const a=row.answer||{};
+    const r={id:row.id,t:Date.parse(row.created_at)||Date.now(),dev:['Phone','Tablet','Computer'].includes(a.dev)?a.dev:'Phone',a:a.a&&typeof a.a==='object'?a.a:{},lang:LANGS[a.lang]?a.lang:'en',online:true};
+    if(typeof a.student==='string'&&a.student)r.student=a.student;f.responses.push(r);n++});
+   if(rows.length<500)break}
+  f.online.checked=Date.now();save();if(n||(V.view==='ed'&&V.tab==='c'))render();if(!quiet||n)toast(n?plural(n,'new answer')+' received':'No new answers yet')}
+ catch(e){if(!quiet)toast(netMsg('Could not get answers. Try again later'))}V.pulling=false;return n}
+function onCard(f){const o=f.online;const h=`<span class="ui">${ic('qr')}</span>`;
+ if(!o)return `<div class="card ccard">${h}<div><h3>Answer on their own phones</h3><p>Get a QR code for this form. People scan it and answer on their own phone, and the answers come back here. Needs internet.</p><button class="btn" data-act="onpub">${ic('qr')} Create QR code</button></div></div>`;
+ const op=onOpen(f);const ck=o.checked?new Date(o.checked).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+ return `<div class="card ccard">${h}<div><h3>Answer on their own phones</h3><p><span class="pill ${op?'':'demo'}">${op?'Open':'Paused'}</span> ${op?'People can scan the code and answer.':'The code shows that the form is closed.'}</p>
+ <div class="qrbox" style="max-width:240px;margin:10px 0">${QR.svg(onLink(f),'QR code for this form')}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="onfull">${ic('expand')} Full screen</button><button class="btn ghost" data-act="oncopy">${ic('copy')} Copy link</button></div>
+ <button class="btn ghost wide" style="margin-top:10px" data-act="onpull">${ic('down')} Get new answers</button>${ck?`<p class="sm mute" style="margin:6px 0 0">Last checked ${esc(ck)}</p>`:''}
+ <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px"><button class="link" data-act="onpause">${op?'Pause answers':'Open again'}</button><button class="link" data-act="onstop" style="color:var(--red)">Stop sharing online</button></div></div></div>`}
+function onPubSheet(f){modal(`<div class="subrow"><h2>Create a QR code</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div>
+ <p>People scan the code with their phone camera and answer in the browser. No app or account needed.</p>
+ <ul class="steps" style="padding-inline-start:20px"><li>The questions, answer choices${CL(f)?' and the names in <b>'+esc(CL(f).name)+'</b>':''} are stored online so the form can open.</li>${f.set.quiz?'<li>Answer keys stay on this phone. Scores are worked out here.</li>':''}<li>Answers wait online until this phone gets them.</li><li>Stop sharing at any time to delete the online copy.</li></ul>
+ <div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Cancel</button><button class="btn" style="flex:1" data-act="onpubyes">Create QR code</button></div>`)}
+function vResp(){const f=F();
+ if(!f){const m=V.rerr==='gone'?L('gone'):V.rerr==='net'?L('neterr'):V.rerr==='none'?'Scan the QR code you were given to open a form.':L('loading');
+  return `<div class="kwel"><div><h2>${esc(m)}</h2>${V.rerr==='net'?`<button class="tap" data-act="rretry" style="border:0">${esc(L('retry'))}</button>`:''}</div></div>`}
+ if(!f.accepting&&!V.pvDone)return `<div class="kwel"><div><h2>${esc(ftx(f,'title'))}</h2><p style="opacity:.88">${esc(L('gone'))}</p></div></div>`;
+ return V.kwel?vWelcome(f):vPv(f)}
+async function rLoad(){if(!RESP){V.rerr='none';render();return}if(!ONLINE_ON){V.rerr='gone';render();return}
+ V.rerr=null;render();
+ try{const d=await api('ap_get',{p_id:RESP});if(!d||!d.data){V.rerr='gone';render();return}const x=d.data;
+  const f={id:'r_'+RESP,title:x.title||'',desc:x.desc||'',c:x.c||'#c8431f',langs:Array.isArray(x.langs)?x.langs.filter(l=>LANGS[l]):['en'],tr:x.tr||{},brand:x.brand||{},set:x.set||{},qs:Array.isArray(x.qs)?x.qs:[],responses:[],accepting:!!d.open,views:0};
+  if(x.people&&Array.isArray(x.people.students)){S.classes=[{id:'rc',name:String(x.people.name||''),students:x.people.students.map(String)}];f.cls='rc'}
+  try{if(localStorage.getItem('ap.sent.'+RESP))f.responses.push({id:'sent',t:0,a:{},mine:true})}catch(_){}
+  S.forms=[f];fixState();V.fid=f.id;V.kwel=true;const nl=(navigator.language||'en').slice(0,2).toLowerCase();V.rlang=f.langs.includes(nl)?nl:(f.langs[0]||'en');render()}
+ catch(e){V.rerr='net';render()}}
+async function rSend(f,r){const btn=$('#pvform button[type=submit]');if(btn){btn.disabled=true;btn.textContent=L('sending')}
+ try{await api('ap_submit',{p_id:RESP,p_answer:{a:r.a,lang:r.lang,dev:r.dev,student:r.student||null,t:r.t}});
+  try{localStorage.setItem('ap.sent.'+RESP,'1')}catch(_){}
+  f.responses.push(r);V.last=r;V.student=null;hap('ok');V.pvDone=true;render();window.scrollTo(0,0)}
+ catch(e){hap('err');if(btn){btn.disabled=false;btn.textContent=L('submit')}if(/closed/i.test(e.message)){f.accepting=false;render();return}toast(L('neterr'))}}
 function shareSheet(f){modal(`<div class="subrow"><h2>Share</h2><button class="ib" data-act="close" aria-label="Close">${ic('x')}</button></div>
  <h3 class="cat" style="margin-top:6px">QR code from a link</h3><p class="sm mute" style="margin:0 0 10px">Paste any link, such as a website, a sign-up page or your social page. People point their camera at the code to open it.</p>
  <label class="tsearch">${ic('link')}<input id="qrlink" data-qrlink="1" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste a link, e.g. https://…" value="${esc(f.qrLink||'')}" aria-label="Link for the QR code"></label>
@@ -791,11 +860,12 @@ function vC(f){
  const cl=CL(f),t=T();const facts=[f.set.pin?'PIN set':'PIN not set yet',cl?esc(cl.name):'No '+t.list.toLowerCase(),f.set.timeLimit?f.set.timeLimit+' min limit':'No time limit',f.langs.length>1?f.langs.length+' languages':'',f.set.tts?'Read aloud on':'',f.set.quiz?(f.set.kScore?'Score shown':'Score hidden'):''].filter(Boolean);
  return `<div class="wrap"><div class="cgrid">
  <div class="card ccard"><span class="ui">${ic('kiosk')}</span><div><h3>Kiosk mode</h3><p>Hand this device round. Each person taps to start${f.langs.length>1?' and picks a language':''}, and the form resets after them or after 60 seconds without a touch. To leave, tap Exit at the top right and enter the PIN.</p><div class="facts">${facts.map(x=>`<span class="pill demo">${x}</span>`).join('')}</div><button class="btn" data-act="kiosk">${ic('kiosk')} Start kiosk</button> <button class="link" data-act="tab" data-t="s" style="margin-inline-start:10px">Change settings</button></div></div>
+ ${ONLINE_ON?onCard(f):''}
  <div class="card ccard"><span class="ui">${ic('eye')}</span><div><h3>Try it yourself</h3><p>Fill in the form exactly as others will see it.</p><button class="btn ghost" data-act="tab" data-t="pv">Open preview</button></div></div>
  <div class="card ccard"><span class="ui">${ic('lock')}</span><div><h3>Lock the phone to AnswerPass</h3><p>Guided Access stops people leaving the app. Set it up once:</p>
  <ol class="steps"><li>Open Settings, then Accessibility, then Guided Access, and turn it on.</li><li>Set a Guided Access passcode.</li><li>Back in AnswerPass, start kiosk mode.</li><li>Triple-click the side button (or the Home button) and tap Start.</li><li>To finish, triple-click again and enter the passcode.</li></ol></div></div>
  <div class="card ccard"><span class="ui">${ic('share')}</span><div><h3>Share</h3><p>Make a QR code from any link and show it full screen, or copy a form code to open this form on another device.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="sharesheet">${ic('qr')} QR code &amp; form code</button><button class="btn ghost" data-act="copyq">${ic('copy')} Copy questions</button></div></div></div>
- </div><p class="mute sm">Responses are collected on this device.</p></div>`;
+ </div><p class="mute sm">${f.online&&ONLINE_ON?'Answers from the QR code come to this phone when you tap Get new answers or open Results.':'Responses are collected on this device.'}</p></div>`;
 }
 
 /* ---------- respondent views ---------- */
@@ -835,7 +905,7 @@ function vPv(f){
  const k=V.view==='kiosk';
  if(V.pvDone){const r=V.last;const g=f.set.quiz&&r?grade(f,r.a):null;const showSc=g&&g.total&&f.set.showAns&&(!k||f.set.kScore);
   const sc=showSc?`<div class="score"><span class="big">${g.score}<span class="mute" style="font-size:20px">/${g.total}</span></span><div class="sm mute">${esc(L('points'))}</div></div><div style="text-align:start;margin-bottom:12px">${f.qs.filter(x=>x.id in g.per).map(x=>`<div class="srow">${mark(g.per[x.id])}<div>${esc(tx(x,'title'))}${g.per[x.id]===1?'':`<small>${esc(L('correct'))} ${esc(x.key.map(i=>txo(x,i)).join(', '))}</small>`}</div></div>`).join('')}</div>`:'';
-  return `<div class="wrap" lang="${V.rlang}"><div class="card fh done" style="--c:${f.c}"><div class="ck">${ic('check')}</div><h2 style="margin:0 0 6px">${r&&r.student?esc(L('thanks'))+', '+esc(r.student)+'!':esc(L('thanks'))}</h2>${V.timeUp?`<p class="timeupmsg">${ic('clock')}<span>${esc(L('timeup'))}</span></p>`:''}<p class="mute">${esc(fConfirm(f))}</p>${sc}${k?`<p class="sm mute" id="kcount">${esc(Ln('nextIn',6))}</p><button class="btn" data-act="knext">${esc(L('next'))}</button>`:`${f.set.another&&!f.set.limit?`<button class="link" data-act="again">Submit another response</button>`:''}${f.set.summary?`<br><button class="link" data-act="tab" data-t="r">See summary of results</button>`:''}`}</div></div>`}
+  return `<div class="wrap" lang="${V.rlang}"><div class="card fh done" style="--c:${f.c}"><div class="ck">${ic('check')}</div><h2 style="margin:0 0 6px">${r&&r.student?esc(L('thanks'))+', '+esc(r.student)+'!':esc(L('thanks'))}</h2>${V.timeUp?`<p class="timeupmsg">${ic('clock')}<span>${esc(L('timeup'))}</span></p>`:''}<p class="mute">${esc(fConfirm(f))}</p>${sc}${k?`<p class="sm mute" id="kcount">${esc(Ln('nextIn',6))}</p><button class="btn" data-act="knext">${esc(L('next'))}</button>`:`${f.set.another&&!f.set.limit?`<button class="link" data-act="again">Submit another response</button>`:''}${f.set.summary&&!RMODE?`<br><button class="link" data-act="tab" data-t="r">See summary of results</button>`:''}`}</div></div>`}
  if(!f.accepting)return `<div class="wrap"><div class="card fh" style="--c:${f.c}"><h2 style="margin:0">${esc(f.title)}</h2><p class="mute">This form is no longer accepting responses.</p></div></div>`;
  if(!k&&f.set.limit&&f.responses.some(r=>r.mine))return `<div class="wrap"><div class="card fh" style="--c:${f.c}"><h2 style="margin:0">${esc(f.title)}</h2><p class="mute">You've already responded. This form allows one response per device.</p></div></div>`;
  if(CL(f)&&V.student===null)return vPicker(f,k);
@@ -874,6 +944,7 @@ function submitPv(f,force){
  clearInterval(TL);try{speechSynthesis.cancel()}catch(_){}
  const ua=navigator.userAgent;const r={id:uid(),t:Date.now(),dev:/iPad|Tablet/i.test(ua)?'Tablet':/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer',a,mine:true,lang:V.rlang};
  if(V.student)r.student=V.student;
+ if(V.view==='respond'){rSend(f,r);return}
  f.responses.push(r);V.last=r;V.student=null;save();hap('ok');V.pvDone=true;render();window.scrollTo(0,0);if(V.view==='kiosk')kioskTimer();
 }
 function afterPv(){
@@ -1016,7 +1087,7 @@ function vR(f){
   ${g&&g.total?`<div class="card subrow"><b>Score</b><span class="big" style="font-size:28px">${g.score}/${g.total}</span></div>`:''}${r.a._email?`<div class="card"><b>Email</b><div class="txt">${esc(r.a._email)}</div></div>`:''}
   ${f.qs.filter(x=>x.type!=='section').map(x=>{const v=r.a[x.id];const none=v===undefined||v===''||(Array.isArray(v)&&!v.length);return `<div class="card">${g&&x.id in g.per?`<span style="float:right">${mark(g.per[x.id])}</span>`:''}<b>${esc(qn(x,f))}</b><div class="txt">${none?'<span class="mute">No answer</span>':x.type==='faces'?`<span style="display:inline-flex;gap:8px;align-items:center">${face(v-1,'style="width:28px;height:28px"')}${FACE_L[v-1]}</span>`:x.type==='stars'?`<span style="color:#e6a417">${'★'.repeat(v)}</span> ${v} / 5`:x.type==='rank'?v.map((o,k)=>`${k+1}. ${esc(o)}`).join('<br>'):show(v)}</div></div>`}).join('')}
   <button class="btn ghost wide" data-act="delr">${ic('trash')} Delete this response</button>`}
- return `<div class="tool"><button class="btn ghost" style="min-height:40px" data-act="export">${ic('share')} Export</button><span class="sp"></span><button class="ib" data-act="delall" aria-label="Delete all responses">${ic('trash')}</button></div>
+ return `<div class="tool"><button class="btn ghost" style="min-height:40px" data-act="export">${ic('share')} Export</button>${f.online&&ONLINE_ON?`<button class="btn ghost" style="min-height:40px" data-act="onpull">${ic('down')} Get new answers</button>`:''}<span class="sp"></span><button class="ib" data-act="delall" aria-label="Delete all responses">${ic('trash')}</button></div>
  <div class="wrap">${demo?`<div class="banner"><span>Includes ${plural(demo,'demo response')} with made-up answers.</span><button data-act="cleardemoform">Remove demo</button></div>`:''}
  <div class="card subrow"><span><span class="big">${n}</span> <b>${n===1?'response':'responses'}</b></span><label class="subrow sm" style="font-weight:600">Accepting <input type="checkbox" class="sw" data-set="accepting" ${f.accepting?'checked':''}></label></div>
  <div class="seg" role="tablist">${segs.map(([k,l])=>`<button role="tab" aria-selected="${V.rtab===k}" class="${V.rtab===k?'on':''}" data-act="rtab" data-t="${k}">${l}</button>`).join('')}</div>${body}</div>`;
@@ -1085,6 +1156,7 @@ function qtSize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
 function render(){render0();updSaved();document.querySelectorAll('textarea.qt').forEach(qtSize)}
 function render0(){
  clearInterval(TL);const app=$('#app');
+ if(V.view==='respond'){app.innerHTML=vResp();if(F()&&!V.kwel&&!V.pvDone)afterPv();return}
  if(V.view==='ob'){app.innerHTML=vOb();return}
  if(V.view==='home'){app.innerHTML=vHome();netPill();return}
  if(V.view==='class'){const c=S.classes.find(z=>z.id===V.cid);if(!c){go('home');return}app.innerHTML=vBook(c);return}
@@ -1094,6 +1166,7 @@ function render0(){
  if(V.view==='present'){app.innerHTML=vPresent(f);return}
  if(V.tab==='pv'){app.innerHTML=shell(f,`<div class="pvbar"><button class="ib" style="color:inherit" data-act="tab" data-t="c" aria-label="Back to Collect">${ic('back')}</button>Preview: this is what people will see</div>`+vPv(f));afterPv();return}
  app.innerHTML=shell(f,{q:vQ,c:vC,r:vR,s:vS}[V.tab](f));
+ if((V.tab==='r'||V.tab==='c')&&f.online&&ONLINE_ON&&Date.now()-(f.online.tried||0)>5000)onPull(f,true);
 }
 
 /* ---------- events ---------- */
@@ -1128,6 +1201,14 @@ document.addEventListener('click',e=>{
  case 'tourshow':tour(0);break;
  case 'sharesheet':shareSheet(f);break;
  case 'qrfull':qrFull();break;
+ case 'onpub':if(!navigator.onLine){toast('No internet connection');break}if(dirty(f)){toast('Save the form first');break}onPubSheet(f);break;
+ case 'onpubyes':closeModal();onPublish(f);break;
+ case 'onfull':if(f.online)qrFull(onLink(f));break;
+ case 'oncopy':if(f.online)copy(onLink(f),'Link copied');break;
+ case 'onpull':onPull(f);break;
+ case 'onpause':f.online.paused=!f.online.paused;save();render();onPush(f);toast(f.online.paused?'Answers paused':'Open for answers');break;
+ case 'onstop':confirmBox('Stop sharing online?','Stop sharing',async()=>{const o=f.online;await onPull(f,true);try{await api('ap_delete',{p_id:o.id,p_secret:o.s})}catch(e){toast(netMsg('Could not reach the server. Try again later'));return}delete f.online;save();render();toast('Online sharing stopped')},'The QR code stops working and the online copy is deleted. Answers already on this phone stay here.');break;
+ case 'rretry':rLoad();break;
  case 'qrclose':{const fs=$('#qrfs');if(fs)fs.hidden=true;break}
  case 'qrpaste':{const el=$('#qrlink');(navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject()).then(t=>{el.value=String(t||'').trim();f.qrLink=qrNorm(el.value);save();qrDraw()}).catch(()=>{el.focus();toast('Tap and hold the box, then tap Paste')});break}
  case 'chtype':{const qe=b.closest('[data-q]');if(qe)typePicker('',qe.dataset.q);break}
@@ -1173,8 +1254,8 @@ document.addEventListener('click',e=>{
  case 'reveal':V.reveal=!V.reveal;render();break;
  case 'rtab':V.rtab=b.dataset.t;render();break;
  case 'ri':V.ri=Math.max(0,Math.min(f.responses.length-1,Math.min(V.ri,f.responses.length-1)+ +b.dataset.d));render();break;
- case 'delr':confirmBox('Delete this response?','Delete',()=>{f.responses.splice(Math.min(V.ri,f.responses.length-1),1);V.ri=Math.max(0,V.ri-1);save();render()});break;
- case 'delall':if(!f.responses.length){toast('No responses to delete');return}confirmBox('Delete all responses?','Delete all',()=>{f.responses=[];save();render();toast('All responses deleted')});break;
+ case 'delr':confirmBox('Delete this response?','Delete',()=>{const gone=f.responses.splice(Math.min(V.ri,f.responses.length-1),1)[0];if(gone&&gone.online&&f.online&&ONLINE_ON)api('ap_delr',{p_id:f.online.id,p_secret:f.online.s,p_rid:gone.id}).catch(()=>{});V.ri=Math.max(0,V.ri-1);save();render()});break;
+ case 'delall':if(!f.responses.length){toast('No responses to delete');return}confirmBox('Delete all responses?','Delete all',()=>{f.responses=[];if(f.online&&ONLINE_ON)api('ap_clear',{p_id:f.online.id,p_secret:f.online.s}).catch(()=>{});save();render();toast('All responses deleted')});break;
  case 'cleardemoform':f.responses=f.responses.filter(r=>!r.demo);f.demo=false;save();render();toast('Demo responses removed');break;
  case 'cleardemo':confirmBox('Remove all demo data?','Remove',()=>{S.forms.forEach(z=>{z.responses=z.responses.filter(r=>!r.demo);z.demo=false});S.classes.forEach(c=>delete c.demo);save();render();toast('Demo responses removed')},'Made-up responses are removed. Your forms and lists stay.');break;
  case 'export':V.ex='csv';V.exOpen=0;exportSheet(f);break;
@@ -1188,7 +1269,7 @@ document.addEventListener('click',e=>{
  case 'rmbrand':delete f.brand[b.dataset.k];save();render();break;
  case 'brandall':confirmBox('Use this branding on all forms?','Apply',()=>{S.forms.forEach(z=>{z.brand={...f.brand};z.c=f.c});save();render();toast('Branding applied to all forms')},'Every form gets this logo, welcome picture and colour.');break;
  case 'dupform':{if(dirty(f)){toast('Save or discard your changes first');return}const c=JSON.parse(JSON.stringify(f));c.id=uid();c.title='Copy of '+f.title;c.responses=[];c.views=0;c.created=Date.now();c.demo=false;c.draft=true;S.forms.push(c);edOpen(c,true);save();V.fid=c.id;go('ed',{tab:'q'});toast('Form duplicated');break}
- case 'delform':confirmBox('Delete this form?','Delete form',()=>{S.forms=S.forms.filter(z=>z.id!==f.id);save();go('home');toast('Form deleted')});break;
+ case 'delform':confirmBox('Delete this form?','Delete form',()=>{if(f.online&&ONLINE_ON)api('ap_delete',{p_id:f.online.id,p_secret:f.online.s}).catch(()=>{});S.forms=S.forms.filter(z=>z.id!==f.id);save();go('home');toast('Form deleted')});break;
  case 'opencls':V.cid=b.dataset.id;go('class');break;
  case 'bookcsv':{const c=S.classes.find(z=>z.id===b.dataset.id);saveFile(fslug(c.name)+'-gradebook-'+ymd(new Date())+'.csv','\ufeff'+bookCsv(c),'text/csv');break}
  case 'editcls':{const t=T(),c=S.classes.find(z=>z.id===b.dataset.id);modal(`<h2>${c?'Edit list':t.newl}</h2><label class="sm" style="font-weight:700" for="cname">Name</label><input id="cname" class="field" value="${esc(c?c.name:'')}" placeholder="${esc(t.ph)}">
@@ -1235,7 +1316,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.retention){const old=S.retention;S.retention=+t.value;const n=purgeOld(true);if(n){confirmBox(`Delete ${plural(n,'response')} now?`,'Delete',()=>{purgeOld();save();render();toast('Old named answers deleted')},'They are older than the period you chose.');pend0=()=>{S.retention=old;render()}}else{save();toast('Saved')}return}
  const f=F();if(!f)return;
  if(t.dataset.set){const k=t.dataset.set;if(k==='accepting')f.accepting=t.checked;else f.set[k]=t.checked;
-  if(k==='lockResults'&&t.checked&&!f.set.pin){save();pinSetter('');return}save();if(k==='accepting')toast('Saved');if(['quiz','lockResults'].includes(k))render();return}
+  if(k==='lockResults'&&t.checked&&!f.set.pin){save();pinSetter('');return}save();if(k==='accepting'){toast('Saved');if(f.online)onPush(f)}if(['quiz','lockResults'].includes(k))render();return}
  if(t.dataset.setsel){const k=t.dataset.setsel;if(k==='cls')f.cls=t.value||null;else f.set[k]=+t.value;save();render();return}
  if(t.dataset.addlang){const l=t.value;if(l&&!f.langs.includes(l)){f.langs.push(l);save();render();toast(LANGS[l][0]+' added. Translate your questions in Build')}return}
  if(t.dataset.brand){const fl=t.files[0];if(!fl)return;const k=t.dataset.brand;readImg(fl,k==='logo'?400:1280,k==='logo'?.85:.72).then(d=>{f.brand[k]=d;save();render();toast(k==='logo'?'Logo added':'Welcome picture added')}).catch(()=>toast('That image could not be opened'));return}
@@ -1261,7 +1342,7 @@ setInterval(()=>{const box=$('#idle');const active=V.view==='kiosk'&&!V.kwel&&!V
  if(el>=60){box.hidden=true;clearInterval(TL);try{speechSynthesis.cancel()}catch(_){}V.student=null;V.kwel=true;V.rlang=F()?.langs[0]||'en';render();window.scrollTo(0,0);return}
  if(el>=45){box.hidden=false;$('#idleT').textContent=L('still');$('#idleC').textContent=Ln('stillsub',Math.ceil(60-el));$('#idle [data-act=stillhere]').textContent=L('keep')}else box.hidden=true},1000);
 addEventListener('online',()=>{netPill();toast('Back online')});addEventListener('offline',()=>{netPill();toast('You are offline. AnswerPass keeps working')});
-applyA11y();save();render();if(S.onboarded&&!S.tourDone&&V.view==="home")setTimeout(()=>tour(0),400);
+applyA11y();save();render();if(RMODE){rLoad();addEventListener("hashchange",()=>location.reload())}if(S.onboarded&&!S.tourDone&&V.view==="home")setTimeout(()=>tour(0),400);
 }
 
 </script>

@@ -54,7 +54,7 @@ Codemagic → app AnswerPass → **Environment variables**. Tạo 5 biến, tấ
 
 | Mục | Ở đâu | Chọn gì |
 |---|---|---|
-| App Privacy | App Privacy → Get Started | **No, we do not collect data from this app** → Publish |
+| App Privacy | App Privacy → Get Started | **Yes, we collect data** → tick đúng 4 loại trong bảng App Privacy ở `store/STORE-LISTING.md`, tất cả: App Functionality, Not linked, No tracking → Publish |
 | Age Rating | App Information → Age Rating | Trả lời **None / No** cho mọi câu → 4+ |
 | Content Rights | App Information | **No, it does not contain, show, or access third-party content** |
 | Giá | Pricing and Availability | **Free** (0 USD) |
@@ -62,6 +62,10 @@ Codemagic → app AnswerPass → **Environment variables**. Tạo 5 biến, tấ
 | Bản build | Phiên bản 1.0 → Build → **+** | Chọn bản build mới nhất đã thử trên TestFlight |
 | Đăng nhập cho người duyệt | App Review Information | Bỏ chọn **Sign-in required** (app không cần tài khoản) |
 | Phát hành | Version Release | **Manually release this version** (an toàn nhất) |
+
+## Trước khi nộp
+
+Làm xong `HUONG-DAN-ONLINE.md` (Supabase) để người duyệt của Apple thử được tính năng QR code.
 
 ## Bước 6 – Nộp duyệt
 

@@ -1,10 +1,16 @@
-AnswerPass turns one iPhone into a quiz, check-in and feedback station that people pass from hand to hand. No accounts, no sign-up for anyone answering, and it keeps working without internet.
+AnswerPass turns one iPhone into a quiz, check-in and feedback station that people pass from hand to hand. No accounts and no sign-up for anyone answering. It keeps working without internet, and a QR code lets people answer on their own phones when you want.
 
 BUILT FOR ONE SHARED DEVICE
 • Kiosk mode: each person taps to start, answers, and the form resets for the next person
 • Leave kiosk mode only with your own 4-digit PIN (tap Exit at the top). Easy PINs such as 1234 are blocked
 • Answers left half-done are cleared automatically after 60 seconds
 • Step-by-step help to lock the phone with Guided Access
+
+OR ON THEIR OWN PHONES
+• Create a QR code for any form and show it full screen
+• People scan it and answer in the browser, with no app or account
+• Answers come back to your iPhone; answer keys never leave it
+• Pause answers or stop sharing at any time
 
 CLASSROOM QUIZZES
 • Students pick their name from your class list, then take their turn
@@ -35,7 +41,7 @@ RESULTS THAT ARE READY WHEN YOU ARE
 • Save every response as a spreadsheet (CSV) or a printable PDF table to the Files app, or send it with AirDrop, Mail or Messages
 
 YOURS, AND PRIVATE
-• Everything is stored on your device
+• Everything is stored on your device, unless you share a form with a QR code
 • Optional automatic deletion of named answers after 7, 30, 90 or 365 days
 • Save a backup file and restore it on another iPhone
 • Large text, high contrast and gentle haptic feedback
