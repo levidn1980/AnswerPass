@@ -33,11 +33,7 @@ def der_to_raw(der):
     return out
 
 
-def token():
-    need = ["APP_STORE_CONNECT_ISSUER_ID", "APP_STORE_CONNECT_KEY_IDENTIFIER", "APP_STORE_CONNECT_PRIVATE_KEY"]
-    missing = [n for n in need if not os.environ.get(n)]
-    if missing:
-        sys.exit("ERROR: the App Store Connect key is not available to this workflow. Missing: " + ", ".join(missing))
+def key_pem():
     raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"').strip("'")
     # Codemagic may give a pointer instead of the key itself: "@file:<path>" or "@env:<NAME>"
     for _ in range(3):
@@ -62,6 +58,15 @@ def token():
     kind = "EC PRIVATE KEY" if "BEGIN EC PRIVATE KEY" in raw else "PRIVATE KEY"
     print(f"Key check: {len(body)} base64 characters, starts with BEGIN: {raw.lstrip().startswith('-----BEGIN')}")
     key = f"-----BEGIN {kind}-----\n" + "\n".join(body[i:i + 64] for i in range(0, len(body), 64)) + f"\n-----END {kind}-----"
+    return key
+
+
+def token():
+    need = ["APP_STORE_CONNECT_ISSUER_ID", "APP_STORE_CONNECT_KEY_IDENTIFIER", "APP_STORE_CONNECT_PRIVATE_KEY"]
+    missing = [n for n in need if not os.environ.get(n)]
+    if missing:
+        sys.exit("ERROR: the App Store Connect key is not available to this workflow. Missing: " + ", ".join(missing))
+    key = key_pem()
     now = int(time.time())
     head = b64(json.dumps({"alg": "ES256", "kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"}).encode())
     body = b64(json.dumps({"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}).encode())
@@ -205,4 +210,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--write-fastlane-key":
+        # used by the Store listing workflow: write fastlane's key file with the real key
+        json.dump({"key_id": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"],
+                   "issuer_id": os.environ["APP_STORE_CONNECT_ISSUER_ID"],
+                   "key": key_pem(), "in_house": False}, open(sys.argv[2], "w"))
+        print("Key file for fastlane written")
+    else:
+        main()

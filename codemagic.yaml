@@ -73,13 +73,7 @@ workflows:
     scripts:
       - name: Write the API key file for fastlane (temporary, not saved)
         script: |
-          python3 - <<'PY'
-          import json, os
-          json.dump({"key_id": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"],
-                     "issuer_id": os.environ["APP_STORE_CONNECT_ISSUER_ID"],
-                     "key": os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
-                     "in_house": False}, open("asc_key.json", "w"))
-          PY
+          python3 scripts/upload_screenshots.py --write-fastlane-key asc_key.json
       - name: Add your contact details from the review_contact group
         script: |
           R=fastlane/metadata/review_information
