@@ -16,7 +16,7 @@ jobs:
           ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqc3Zrc3JpcmFtZWV1Y2pyZ2JvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NTM1MTAsImV4cCI6MjExMzIyOTUxMH0.wsMRyfPf_d5an-LqKYGcJrcMhqLkw_CD-BjFpJyBFF4
         run: |
           URL=$(grep -o "https://[a-z0-9]*\.supabase\.co" docs/a/config.js | head -n 1)
-          PUB=$(grep -o "sb_publishable_[A-Za-z0-9_-]*" docs/a/config.js | head -n 1)
+          PUB=$(grep -o "key: '[^']*" docs/a/config.js | cut -d"'" -f2)
           BODY='{"p_id":"00000000-0000-0000-0000-000000000000"}'
           ping() {  # $1 = label, then curl header args
             L=$1; shift
@@ -25,6 +25,6 @@ jobs:
             [ "$CODE" = "200" ]
           }
           OK=0
-          ping publishable -H "apikey: $PUB" && OK=1
+          ping app -H "apikey: $PUB" -H "Authorization: Bearer $PUB" && OK=1
           ping anon -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY" && OK=1
           [ $OK = 1 ] && echo "Server is awake" || { echo "Server did not answer"; exit 1; }
