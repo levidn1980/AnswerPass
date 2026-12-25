@@ -6,7 +6,7 @@
 <title>AnswerPass</title>
 <meta name="claude:search" content="AnswerPass is a form app for one shared phone, used in classrooms, shops, events, teams and families. People tap to start, pick their name from a list, then answer quizzes, check-ins, votes and feedback with face, star, NPS, yes/no, ranking and picture questions, branching and read-aloud. Results show scores, NPS, a gradebook and a present mode, in a navy and brick-orange design.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f4fb,#121019);--card:light-dark(#fff,#1c1826);--ink:light-dark(#1b1726,#efeaf7);--mute:light-dark(#625d70,#a9a3b8);--line:light-dark(#e4dff0,#2f2a3d);--acc:#7016e0;--acc2:light-dark(#efe5ff,#2a1d45);--accInk:light-dark(#5b14c9,#c9a6ff);--navy:#2a1458;--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4fb,#121019);--card:light-dark(#fff,#1c1826);--ink:light-dark(#1b1726,#efeaf7);--mute:light-dark(#625d70,#a9a3b8);--line:light-dark(#e4dff0,#2f2a3d);--acc:#7016e0;--acc2:light-dark(#efe5ff,#2a1d45);--accInk:light-dark(#5b14c9,#c9a6ff);--navy:#2a1458;--rb:linear-gradient(90deg,#ff2d6f,#ff8a1f,#ffd400,#3ee07a,#18c8ff,#3d7bff);--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-contrast]{--mute:light-dark(#3b3633,#dcd4ce);--line:light-dark(#8f8780,#71675f)}
 :root[data-contrast] .card{border-width:2px}
@@ -30,7 +30,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 @media(hover:hover){.ib:hover{background:var(--acc2)}}
 .tabs{display:flex;justify-content:center;padding:0 8px}
 .tab{flex:1;max-width:200px;padding:10px 8px 12px;font-weight:700;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;display:flex;gap:6px;align-items:center;justify-content:center}
-.tab.on{color:var(--accInk);border-color:var(--acc)}
+.tab.on{color:var(--accInk);border-color:var(--acc);border-image:var(--rb) 1}
 .badge{background:var(--acc);color:#fff;font-size:11px;border-radius:99px;padding:1px 7px;font-weight:700}
 .wrap{padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -132,7 +132,7 @@ html.tx-big .tab{min-width:0;padding-inline:2px;gap:3px;font-size:13px;white-spa
 .saved.issaved{color:light-dark(#1d7a3e,#6fd28f)}.saved.issaved::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fa35a}
 .saved.isdraft{color:light-dark(#7a5200,#f0c14b)}.saved.isdraft::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9a227}
 .dbtn.save{background:var(--acc);border-color:var(--acc);color:#fff}
-.fh{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 32%,var(--line))}.sh .fh{background:none}
+.fh{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:color-mix(in srgb,var(--c) 32%,var(--line));position:relative;overflow:hidden}.fh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--rb)}.sh .fh{background:none}
 .fh input,.fh textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0;outline:none}
 .fh input{font-size:24px;font-weight:700}
 .fh textarea{resize:vertical;min-height:44px;color:var(--mute)}
@@ -195,7 +195,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .one .faces svg{width:min(110px,16vw);height:min(110px,16vw)}
 .one .faces label{font-size:14px}
 .prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 12px}
-.prog i{display:block;height:100%;background:var(--acc);transition:.3s}
+.prog i{display:block;height:100%;background:var(--rb);transition:.3s}
 .subrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .thumbs img,.ansimg{max-width:180px;max-height:130px;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
@@ -248,7 +248,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 .item{border-top:1px solid var(--line);padding:10px 0}
 .item:first-of-type{border:0}
 .item .bar2{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}
-.item .bar2 i{display:block;height:100%;background:var(--ok)}
+.item .bar2 i{display:block;height:100%;background:var(--rb);border-radius:9px}
 .roster{width:100%;border-collapse:collapse;font-size:15px}
 .roster th{text-align:start;font-size:13px;color:var(--mute);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line)}
 .roster td{padding:10px 6px;border-bottom:1px solid var(--line)}
@@ -287,7 +287,7 @@ button.mk{padding:0;cursor:pointer;width:26px;height:26px}
 }
 /* kiosk welcome, idle, present, gradebook */
 html:has(.kwel),body:has(.kwel){background:var(--navy)}
-.kwel{min-height:calc(100dvh / var(--z,1) - 60px);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;background:var(--navy);color:#fff}
+.kwel{min-height:calc(100dvh / var(--z,1) - 60px);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;background:var(--navy);color:#fff;position:relative}.kwel::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--rb)}
 .kwel h2{font-size:clamp(30px,6vw,56px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
 .kwel .tap{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--acc);color:#fff;font-weight:800;font-size:clamp(18px,3vw,24px);padding:16px 30px;border-radius:99px}
 .kbar{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -456,13 +456,13 @@ window.__apNative=m=>{if(m&&m.t==='toast')toast(m.m)};
 const hap=k=>{try{if(window.S0&&S0.a11y&&S0.a11y.hap===false)return}catch(_){}if(NATIVE){nat({t:'haptic',k});return}try{navigator.vibrate&&navigator.vibrate(k==='err'?[30,50,30]:k==='ok'?20:8)}catch(_){}};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const PAL=['#7016e0','#1f6fb2','#e6a417','#2e9d57','#7b5cc4','#d1477a','#5b6b7b','#119da4'];
+const PAL=['#7016e0','#ff2d6f','#ff8a1f','#e8b400','#22b866','#12a8dc','#3d6bff','#b43ce8'];
 const TYPES={short:'Short answer',para:'Paragraph',mc:'Multiple choice',cb:'Checkboxes',dd:'Dropdown',yesno:'Yes / No',imgchoice:'Picture choice',rank:'Ranking',faces:'Face rating',stars:'Star rating',nps:'0–10 recommend (NPS)',scale:'Linear scale',number:'Number',email:'Email',phone:'Phone number',date:'Date',consent:'Consent checkbox',photo:'Photo upload'};
 const TICON={short:'short',para:'para',mc:'radio',cb:'checks',dd:'list',yesno:'yesno',imgchoice:'image',rank:'rank',faces:'smile',stars:'star',nps:'gauge',scale:'scale',number:'hash',email:'mail',phone:'phone',date:'cal',consent:'agree',photo:'camera'};
 const OPTED=['mc','cb','dd','imgchoice','rank','yesno'];   // have an option list
 const GRAD=['mc','cb','dd','yesno','imgchoice'];             // can be graded
 const BRANCH=['mc','dd','yesno','imgchoice','faces'];         // can jump
-const FACE_C=['#d64545','#e8833a','#e6b422','#7cb342','#2e9d57'],FACE_L=['Very unhappy','Unhappy','Okay','Happy','Very happy'];
+const FACE_C=['#ff2d6f','#ff8a1f','#ffd400','#3ee07a','#18c8ff'],FACE_L=['Very unhappy','Unhappy','Okay','Happy','Very happy'];
 const LANGS={en:['English','en-US'],vi:['Tiếng Việt','vi-VN'],es:['Español','es-ES'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文','zh-CN'],ja:['日本語','ja-JP'],ko:['한국어','ko-KR']};
 const DICT={
 en:{start:'Tap to start',submit:'Submit',clear:'Clear form',req:'Required',reqq:'This is a required question',bad:'Please check this answer',your:'Your answer',choose:'Choose',photo:'Take or choose photo',remove:'Remove',thanks:'Thank you',next:'Next person',nextIn:'Next person in {n} s',pick:'Tap your name to begin.',search:'Search names',answering:'Answering as',notyou:'Not you?',faces:['Very unhappy','Unhappy','Okay','Happy','Very happy'],tapface:'Tap a face to send your rating.',still:'Are you still there?',stillsub:'This answer will be cleared in {n} seconds.',keep:'Keep going',timeup:'Time is up. Your answers were submitted.',tmin:'min to answer',points:'points',correct:'Correct answer:',done:'Your response has been recorded.',yes:'Yes',no:'No',agree:'I agree',listen:'Read aloud',up:'Move up',down:'Move down',notlikely:'Not likely',vlikely:'Very likely',fixreq:'Please answer the required questions'},
