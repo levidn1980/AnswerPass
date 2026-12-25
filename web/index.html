@@ -6,7 +6,7 @@
 <title>AnswerPass</title>
 <meta name="claude:search" content="AnswerPass is a form app for one shared phone, used in classrooms, shops, events, teams and families. People tap to start, pick their name from a list, then answer quizzes, check-ins, votes and feedback with face, star, NPS, yes/no, ranking and picture questions, branching and read-aloud. Results show scores, NPS, a gradebook and a present mode, in a navy and brick-orange design.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ef,#14110f);--card:light-dark(#fff,#1f1b18);--ink:light-dark(#1c1a19,#f2ece7);--mute:light-dark(#686260,#aaa29c);--line:light-dark(#e7e1da,#332d29);--acc:#c8431f;--acc2:light-dark(#fbe7df,#3a1f16);--accInk:light-dark(#a8361a,#ff9b7c);--navy:#1f2a44;--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4fb,#121019);--card:light-dark(#fff,#1c1826);--ink:light-dark(#1b1726,#efeaf7);--mute:light-dark(#625d70,#a9a3b8);--line:light-dark(#e4dff0,#2f2a3d);--acc:#7016e0;--acc2:light-dark(#efe5ff,#2a1d45);--accInk:light-dark(#5b14c9,#c9a6ff);--navy:#2a1458;--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-contrast]{--mute:light-dark(#3b3633,#dcd4ce);--line:light-dark(#8f8780,#71675f)}
 :root[data-contrast] .card{border-width:2px}
@@ -101,7 +101,7 @@ html.native button,html.native .kbar,html.native .tab{-webkit-user-select:none;u
 .tp .tn{padding:10px 12px;font-weight:600;font-size:14px;line-height:1.3}
 .hrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .hrow .tp{flex:0 0 min(160px,calc(50% - 6px));scroll-snap-align:start}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:min(488px,calc(100% - 32px));z-index:30;box-shadow:0 8px 24px #c8431f55}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:min(488px,calc(100% - 32px));z-index:30;box-shadow:0 8px 24px #7016e055}
 .ai{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--acc);border-radius:16px;padding:8px 8px 8px 14px;background:var(--card)}
 .ai textarea{flex:1;border:0;background:none;resize:none;min-height:48px;font-size:16px;outline:none;padding-top:6px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
@@ -381,7 +381,7 @@ html:has(.kwel),body:has(.kwel){background:var(--navy)}
 #qrfs{position:fixed;inset:0;z-index:200;background:#fff;color:#1c1a19;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));text-align:center}
 #qrfs .qrbig svg{width:min(calc(88vw / var(--z,1)),calc(70vh / var(--z,1)));height:auto;display:block}
 #qrfs .qrcap{font-size:22px;font-weight:800;margin:14px 0 0}
-#qrfs .qrx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;background:#f3efea;display:grid;place-items:center;color:#1c1a19}
+#qrfs .qrx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;background:#efeaf7;display:grid;place-items:center;color:#1c1a19}
 .tsearch{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;background:var(--bg);min-height:50px}.tsearch:focus-within{border-color:var(--acc)}.tsearch svg{color:var(--mute)}.tsearch input{flex:1;border:0;background:none;outline:none;font-size:16px;min-height:48px}
 .tour{text-align:center}.tour .subrow{text-align:start}.tico{width:72px;height:72px;border-radius:22px;background:var(--acc2);color:var(--accInk);display:grid;place-items:center;margin:14px auto 12px}.tico svg{width:36px;height:36px}.tour h2{font-size:24px;margin:0 0 6px}
 .tdots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--acc);width:22px;border-radius:9px}
@@ -454,7 +454,7 @@ window.__apNative=m=>{if(m&&m.t==='toast')toast(m.m)};
 const hap=k=>{try{if(window.S0&&S0.a11y&&S0.a11y.hap===false)return}catch(_){}if(NATIVE){nat({t:'haptic',k});return}try{navigator.vibrate&&navigator.vibrate(k==='err'?[30,50,30]:k==='ok'?20:8)}catch(_){}};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const PAL=['#c8431f','#1f6fb2','#e6a417','#2e9d57','#7b5cc4','#d1477a','#5b6b7b','#119da4'];
+const PAL=['#7016e0','#1f6fb2','#e6a417','#2e9d57','#7b5cc4','#d1477a','#5b6b7b','#119da4'];
 const TYPES={short:'Short answer',para:'Paragraph',mc:'Multiple choice',cb:'Checkboxes',dd:'Dropdown',yesno:'Yes / No',imgchoice:'Picture choice',rank:'Ranking',faces:'Face rating',stars:'Star rating',nps:'0–10 recommend (NPS)',scale:'Linear scale',number:'Number',email:'Email',phone:'Phone number',date:'Date',consent:'Consent checkbox',photo:'Photo upload'};
 const TICON={short:'short',para:'para',mc:'radio',cb:'checks',dd:'list',yesno:'yesno',imgchoice:'image',rank:'rank',faces:'smile',stars:'star',nps:'gauge',scale:'scale',number:'hash',email:'mail',phone:'phone',date:'cal',consent:'agree',photo:'camera'};
 const OPTED=['mc','cb','dd','imgchoice','rank','yesno'];   // have an option list
@@ -510,7 +510,7 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6
 const q=(type,title,opts=[],req=false,extra={})=>({id:uid(),type,title,opts:type==='yesno'?['Yes','No']:opts,req,...extra});
 const link=(a,map)=>{a.branch=true;a.jump=map;return a};
 const TPL=[
-{cat:'cls',key:'quiz fractions math maths check test class lesson',title:'5-Minute Check: Fractions',c:'#c8431f',quiz:true,roster:true,time:5,desc:'Five quick questions. Pick your name first.',qs:()=>[
+{cat:'cls',key:'quiz fractions math maths check test class lesson',title:'5-Minute Check: Fractions',c:'#7016e0',quiz:true,roster:true,time:5,desc:'Five quick questions. Pick your name first.',qs:()=>[
  q('mc','Which fraction is equal to 1/2?',['2/3','3/6','1/3','4/6'],true,{key:[1],pts:1}),q('mc','What is 1/4 + 2/4?',['3/8','3/4','2/4','1/2'],true,{key:[1],pts:1}),
  q('cb','Select every fraction that is greater than 1/2.',['2/3','1/3','5/8','3/10'],true,{key:[0,2],pts:2,partial:true}),q('dd','Which fraction is the smallest?',['1/2','1/5','1/3','1/4'],true,{key:[1],pts:1}),
  q('yesno','Is 2/4 the same as 1/2?',[],true,{key:[0],pts:1})]},
@@ -529,7 +529,7 @@ const TPL=[
  q('mc','Which session are you joining first?',['Morning talks','Hands-on workshop','Networking lunch'],true),q('consent','I agree to be photographed at this event.',[]),q('number','How many people are with you today?')]},
 {cat:'evt',key:'workshop feedback event training session conference',title:'Workshop Feedback',c:'#d1477a',desc:'Thanks for joining the workshop. Tell us how it went.',qs:()=>[
  q('stars','How would you rate the workshop overall?',[],true),q('rank','Rank the parts from most to least useful.',['The talk','Hands-on practice','Group discussion','Q&A']),q('nps','How likely are you to recommend this workshop?'),q('para','What should we change next time?')]},
-{cat:'team',key:'team pulse check staff wellbeing workload weekly mood',title:'Team Pulse Check',c:'#1f2a44',roster:true,desc:'A one-minute check-in for the weekly meeting.',qs:()=>[
+{cat:'team',key:'team pulse check staff wellbeing workload weekly mood',title:'Team Pulse Check',c:'#3b2a6b',roster:true,desc:'A one-minute check-in for the weekly meeting.',qs:()=>[
  q('faces','How are you feeling about work this week?',[],true),q('scale','How manageable is your workload?',[],false,{min:1,max:5,lo:'Too much',hi:'Very manageable'}),q('para','What would help you most right now?')]},
 {cat:'team',key:'meeting feedback retro useful',title:'Meeting Feedback',c:'#5b6b7b',desc:'Ten seconds after the meeting.',qs:()=>{const a=q('yesno','Did this meeting need to happen?',[],true),b=q('para','What could have replaced it?'),c=q('stars','How useful was it?');link(a,{'Yes':c.id,'No':b.id});return [a,b,c]}},
 {cat:'home',key:'movie night vote family friends choose film',title:'Movie Night Vote',c:'#7b5cc4',roster:true,desc:'Everyone ranks the choices. The top pick wins.',qs:()=>[
@@ -789,7 +789,7 @@ function vResp(){const f=F();
 async function rLoad(){if(!RESP){V.rerr='none';render();return}if(!ONLINE_ON){V.rerr='gone';render();return}
  V.rerr=null;render();
  try{const d=await api('ap_get',{p_id:RESP});if(!d||!d.data){V.rerr='gone';render();return}const x=d.data;
-  const f={id:'r_'+RESP,title:x.title||'',desc:x.desc||'',c:x.c||'#c8431f',langs:['en'],tr:x.tr||{},brand:x.brand||{},set:x.set||{},qs:Array.isArray(x.qs)?x.qs:[],responses:[],accepting:!!d.open,views:0};
+  const f={id:'r_'+RESP,title:x.title||'',desc:x.desc||'',c:x.c||'#7016e0',langs:['en'],tr:x.tr||{},brand:x.brand||{},set:x.set||{},qs:Array.isArray(x.qs)?x.qs:[],responses:[],accepting:!!d.open,views:0};
   if(Array.isArray(x.classes)){S.classes=x.classes.filter(c=>c&&Array.isArray(c.students)).map(c=>({id:String(c.id),name:String(c.name||''),students:c.students.map(String)}));f.cls=S.classes.map(c=>c.id)}
   try{if(localStorage.getItem('ap.sent.'+RESP))f.responses.push({id:'sent',t:0,a:{},mine:true})}catch(_){}
   const pend=lsGet(PK()),dr=lsGet(DK());
@@ -1216,7 +1216,7 @@ function savePdf(name,html){hap('tap');if(NATIVE&&nat({t:'pdf',name,html}))retur
  if(DL){const n2=name.replace(/\.pdf$/,'.html');DL.save({filename:n2,data:html}).then(()=>toast('Saved as a web page. The app saves a real PDF')).catch(()=>toast('The file was not saved'));return}
  try{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);const d=fr.contentDocument;d.open();d.write(html);d.close();setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(_){toast('Printing is blocked here')}setTimeout(()=>fr.remove(),3000)},250)}catch(_){toast('Printing is blocked here')}}
 function reportHtml(f){const {head,rows}=respTable(f);const many=head.length>7;const meta=1+(CLS(f).length?1:0)+(CLS(f).length>1?1:0)+(f.langs.length>1?1:0)+(f.set.quiz?1:0);
- return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(f.title)}</title><style>@page{size:A4 ${many?'landscape':'portrait'};margin:12mm}body{font:${many?'9.5px':'11px'}/1.4 -apple-system,Helvetica,Arial,sans-serif;color:#1c1a19;margin:0}h1{font-size:18px;margin:0 0 2px}.m{color:#686260;margin:0 0 12px}table{width:100%;border-collapse:collapse;table-layout:auto}thead{display:table-header-group}th,td{border:1px solid #d9d3cc;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#f3efea;font-weight:700}tr{page-break-inside:avoid}tbody tr:nth-child(even) td{background:#faf8f5}th.nw,td.nw{white-space:nowrap}footer{margin-top:14px;color:#686260;font-size:9.5px}</style></head><body><h1>${esc(f.title)}</h1><p class="m">${esc(plural(rows.length,'response'))} · Exported ${esc(new Date().toLocaleString())}</p>${rows.length?`<table><thead><tr>${head.map((h,k)=>`<th${k<meta?' class="nw"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,k)=>`<td${k<meta?' class="nw"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>No responses yet.</p>'}<footer>Made with AnswerPass</footer></body></html>`}
+ return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(f.title)}</title><style>@page{size:A4 ${many?'landscape':'portrait'};margin:12mm}body{font:${many?'9.5px':'11px'}/1.4 -apple-system,Helvetica,Arial,sans-serif;color:#1c1a19;margin:0}h1{font-size:18px;margin:0 0 2px}.m{color:#686260;margin:0 0 12px}table{width:100%;border-collapse:collapse;table-layout:auto}thead{display:table-header-group}th,td{border:1px solid #d9d3cc;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#efeaf7;font-weight:700}tr{page-break-inside:avoid}tbody tr:nth-child(even) td{background:#faf8f5}th.nw,td.nw{white-space:nowrap}footer{margin-top:14px;color:#686260;font-size:9.5px}</style></head><body><h1>${esc(f.title)}</h1><p class="m">${esc(plural(rows.length,'response'))} · Exported ${esc(new Date().toLocaleString())}</p>${rows.length?`<table><thead><tr>${head.map((h,k)=>`<th${k<meta?' class="nw"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,k)=>`<td${k<meta?' class="nw"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>No responses yet.</p>'}<footer>Made with AnswerPass</footer></body></html>`}
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){modal(`<h2>Copy this text</h2><p class="mute sm">Copying was blocked here. Select the text and copy it yourself.</p><textarea class="field" style="height:160px;font-size:13px" readonly>${esc(t)}</textarea><button class="btn wide" data-act="close" style="margin-top:8px">Done</button>`)}}
 const formCode=f=>'FF1:'+b64(JSON.stringify({title:f.title,desc:f.desc,c:f.c,qs:f.qs,langs:f.langs,tr:f.tr,set:{...f.set,pin:'',lockResults:false}}));
 function weakPin(p){return /^(\d)\1{3}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p)||/^(\d\d)\1$/.test(p)}

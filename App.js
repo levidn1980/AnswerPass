@@ -65,7 +65,7 @@ export default function App() {
   const web = useRef(null);
   const [saved] = useState(readStore);
   const dark = useColorScheme() === 'dark';
-  const bg = dark ? '#14110f' : '#f6f3ef';
+  const bg = dark ? '#121019' : '#f6f4fb';
 
   const toast = (m) =>
     web.current?.injectJavaScript(
