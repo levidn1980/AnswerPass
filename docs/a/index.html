@@ -6,7 +6,7 @@
 <title>AnswerPass</title>
 <meta name="claude:search" content="AnswerPass is a form app for one shared phone, used in classrooms, shops, events, teams and families. People tap to start, pick their name from a list, then answer quizzes, check-ins, votes and feedback with face, star, NPS, yes/no, ranking and picture questions, branching and read-aloud. Results show scores, NPS, a gradebook and a present mode, in a navy and brick-orange design.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f4fb,#121019);--card:light-dark(#fff,#1c1826);--ink:light-dark(#1b1726,#efeaf7);--mute:light-dark(#625d70,#a9a3b8);--line:light-dark(#e4dff0,#2f2a3d);--acc:#7016e0;--acc2:light-dark(#efe5ff,#2a1d45);--accInk:light-dark(#5b14c9,#c9a6ff);--navy:#2a1458;--rb:linear-gradient(90deg,#ff2d6f,#ff8a1f,#ffd400,#3ee07a,#18c8ff,#3d7bff);--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4fb,#121019);--card:light-dark(#fff,#1c1826);--ink:light-dark(#1b1726,#efeaf7);--mute:light-dark(#625d70,#a9a3b8);--line:light-dark(#e4dff0,#2f2a3d);--acc:#7016e0;--acc2:light-dark(#efe5ff,#2a1d45);--accInk:light-dark(#5b14c9,#c9a6ff);--navy:#2a1458;--rb:linear-gradient(90deg,#ff2d6f,#ff8a1f,#ffd400,#3ee07a,#18c8ff,#3d7bff);--blu:light-dark(#1d5fd1,#8fb6ff);--bluBg:light-dark(#e4eeff,#172747);--tea:light-dark(#0a7a80,#6fd6dc);--teaBg:light-dark(#dff5f5,#11343a);--pnk:light-dark(#c0175d,#ff8fbf);--pnkBg:light-dark(#ffe6f0,#43162a);--org:light-dark(#a84b00,#ffb370);--orgBg:light-dark(#fff0e0,#3d2610);--grn:light-dark(#13795b,#6fe0b4);--grnBg:light-dark(#e2f6ee,#123528);--red:#d64545;--ok:#2e9d57;--amb:#e6a417}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-contrast]{--mute:light-dark(#3b3633,#dcd4ce);--line:light-dark(#8f8780,#71675f)}
 :root[data-contrast] .card{border-width:2px}
@@ -393,6 +393,21 @@ html:has(.kwel),body:has(.kwel){background:var(--navy)}
 .tgrid button.on{border-color:var(--acc);background:var(--acc2)}
 .tgrid button span{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
 .tgrid button:focus-visible,.tgrid button:hover{border-color:var(--acc)}
+/* Colours from the icon's ribbon: violet stays for the top row (tabs); other rows use these */
+.seg button.on{color:var(--pnk)}
+.chip.on{background:#0a7a80;border-color:#0a7a80;color:#fff}
+.pill{background:var(--orgBg);color:var(--org)}
+[data-act=export]{background:var(--bluBg)!important;color:var(--blu)!important}
+[data-act=onfull]{background:#1d5fd1!important;color:#fff!important}
+[data-act=oncopy]{background:var(--teaBg)!important;color:var(--tea)!important}
+[data-act=onpull]{background:var(--grnBg)!important;color:var(--grn)!important}
+[data-act=onpause]{color:var(--org)!important}
+.ccard [data-act=tab][data-t=pv]{background:var(--pnkBg)!important;color:var(--pnk)!important}
+.ccard:nth-of-type(3n+1) .ui{background:var(--bluBg);color:var(--blu)}
+.ccard:nth-of-type(3n+2) .ui{background:var(--teaBg);color:var(--tea)}
+.ccard:nth-of-type(3n) .ui{background:var(--pnkBg);color:var(--pnk)}
+.pill.draft{background:light-dark(#fff3d6,#3d3010);color:light-dark(#7a5200,#f0c14b)}.pill.demo{background:light-dark(#eef0f5,#283044);color:light-dark(#3a4670,#b8c4e6)}
+
 </style>
 
 <script src="config.js"></script>
