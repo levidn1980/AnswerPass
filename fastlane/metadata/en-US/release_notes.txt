@@ -1,0 +1,3 @@
+A fresh new look: a new icon and colours across the app.
+QR code answers are more reliable.
+Smaller fixes and improvements.
