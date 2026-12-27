@@ -26,11 +26,11 @@ import mobileAds, {
 } from 'react-native-google-mobile-ads';
 
 // ---- Ads (Google AdMob) ----
-// Put the ad unit IDs from AdMob here. While one is empty, Google's test ad is shown instead.
+// Ad unit IDs from AdMob. If one is left empty, Google's test ad is shown instead.
 const AD_UNITS = {
-  appOpen: '',
-  interstitial: '',
-  banner: '',
+  appOpen: 'ca-app-pub-3986633967125744/1413267245',
+  interstitial: 'ca-app-pub-3986633967125744/8311728419',
+  banner: 'ca-app-pub-3986633967125744/2155861096',
 };
 const unit = (k, test) => AD_UNITS[k] || test;
 // Ads never show on screens that students or guests use.
