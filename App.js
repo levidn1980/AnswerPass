@@ -4,8 +4,9 @@
 //   {t:'file', name, mime, data}                 -> writes a file and opens the iOS share sheet
 //   {t:'pdf', name, html}                        -> renders a PDF and opens the iOS share sheet
 //   {t:'store', data}                            -> keeps the app's data in a file (read back at the next launch)
-import { useRef, useState } from 'react';
-import { Linking, StatusBar, useColorScheme } from 'react-native';
+//   {t:'screen', v}                              -> which screen is open (ads stay off the student screens)
+import { useEffect, useRef, useState } from 'react';
+import { AppState, Linking, StatusBar, View, useColorScheme } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import * as Haptics from 'expo-haptics';
@@ -13,6 +14,31 @@ import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
 import { File, Paths } from 'expo-file-system';
 import html from './html';
+import mobileAds, {
+  AdEventType,
+  AdsConsent,
+  AppOpenAd,
+  BannerAd,
+  BannerAdSize,
+  InterstitialAd,
+  MaxAdContentRating,
+  TestIds,
+} from 'react-native-google-mobile-ads';
+
+// ---- Ads (Google AdMob) ----
+// Put the ad unit IDs from AdMob here. While one is empty, Google's test ad is shown instead.
+const AD_UNITS = {
+  appOpen: '',
+  interstitial: '',
+  banner: '',
+};
+const unit = (k, test) => AD_UNITS[k] || test;
+// Ads never show on screens that students or guests use.
+const STUDENT_SCREENS = ['kiosk', 'present', 'respond'];
+const SESSION_GAP = 30 * 60 * 1000; // back after 30 minutes away = a new session
+const OPEN_AD_WAIT = 6000; // at launch, show the opening ad only if it is ready within 6 seconds
+const AD_GAP = 60 * 1000; // at least a minute between two full-screen ads
+const REQUEST = { requestNonPersonalizedAdsOnly: true }; // no tracking, so no tracking prompt
 
 const BASE = 'https://answerpass.app/';
 const UTI = {
@@ -67,6 +93,109 @@ export default function App() {
   const dark = useColorScheme() === 'dark';
   const bg = dark ? '#121019' : '#f6f4fb';
 
+  // ---- ads state ----
+  const [adsOk, setAdsOk] = useState(false);
+  const [screen, setScreen] = useState('home');
+  const ads = useRef({
+    screen: 'home',
+    openShown: false,
+    interShown: false,
+    lastFull: 0,
+    sessionStart: Date.now(),
+    background: 0,
+    full: false,
+    open: null,
+    openReady: false,
+    inter: null,
+    interReady: false,
+  }).current;
+  const studentScreen = (v) => STUDENT_SCREENS.includes(v);
+
+  const loadOpen = () => {
+    const ad = AppOpenAd.createForAdRequest(unit('appOpen', TestIds.APP_OPEN), REQUEST);
+    ads.open = ad;
+    ads.openReady = false;
+    ad.addAdEventListener(AdEventType.LOADED, () => {
+      ads.openReady = true;
+      // at the start of a session, show it if it came quickly and nobody is answering
+      if (!ads.openShown && Date.now() - ads.sessionStart < OPEN_AD_WAIT) showOpen();
+    });
+    ad.addAdEventListener(AdEventType.CLOSED, () => {
+      ads.full = false;
+      loadOpen();
+    });
+    ad.addAdEventListener(AdEventType.ERROR, () => {
+      ads.full = false;
+      ads.openReady = false;
+    });
+    ad.load();
+  };
+  const showOpen = () => {
+    if (!ads.open || !ads.openReady || ads.openShown || ads.full || studentScreen(ads.screen)) return;
+    ads.openShown = true;
+    ads.full = true;
+    ads.lastFull = Date.now();
+    ads.open.show().catch(() => (ads.full = false));
+  };
+
+  const loadInter = () => {
+    const ad = InterstitialAd.createForAdRequest(unit('interstitial', TestIds.INTERSTITIAL), REQUEST);
+    ads.inter = ad;
+    ads.interReady = false;
+    ad.addAdEventListener(AdEventType.LOADED, () => (ads.interReady = true));
+    ad.addAdEventListener(AdEventType.CLOSED, () => {
+      ads.full = false;
+      loadInter();
+    });
+    ad.addAdEventListener(AdEventType.ERROR, () => {
+      ads.full = false;
+      ads.interReady = false;
+    });
+    ad.load();
+  };
+  // one interstitial a session, at a natural break: back on My forms after a form or after kiosk mode
+  const adBreak = () => {
+    if (!ads.inter || !ads.interReady || ads.interShown || ads.full) return;
+    if (Date.now() - ads.lastFull < AD_GAP) return;
+    ads.interShown = true;
+    ads.full = true;
+    ads.lastFull = Date.now();
+    ads.inter.show().catch(() => (ads.full = false));
+  };
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        // asks for consent only where the law needs it (EU, UK, Switzerland)
+        const consent = await AdsConsent.gatherConsent().catch(() => null);
+        if (consent && consent.canRequestAds === false) return;
+        await mobileAds().setRequestConfiguration({ maxAdContentRating: MaxAdContentRating.G });
+        await mobileAds().initialize();
+        if (!alive) return;
+        setAdsOk(true);
+        loadOpen();
+        loadInter();
+      } catch {
+        // no ads if anything goes wrong: the app keeps working
+      }
+    })();
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'background') ads.background = Date.now();
+      if (st === 'active' && ads.background && Date.now() - ads.background > SESSION_GAP && !ads.full) {
+        ads.openShown = false;
+        ads.interShown = false;
+        ads.sessionStart = Date.now();
+        if (ads.openReady) showOpen();
+        else if (ads.open) loadOpen();
+      }
+    });
+    return () => {
+      alive = false;
+      sub.remove();
+    };
+  }, []);
+
   const toast = (m) =>
     web.current?.injectJavaScript(
       `window.__apNative&&window.__apNative(${JSON.stringify({ t: 'toast', m })});true;`
@@ -80,7 +209,12 @@ export default function App() {
       return;
     }
     try {
-      if (m.t === 'store') {
+      if (m.t === 'screen') {
+        const prev = ads.screen;
+        ads.screen = m.v;
+        setScreen(m.v);
+        if (m.v === 'home' && ['ed', 'class', ...STUDENT_SCREENS].includes(prev)) adBreak();
+      } else if (m.t === 'store') {
         await writeStore(m.data);
       } else if (m.t === 'haptic') {
         await haptic(m.k);
@@ -139,6 +273,15 @@ export default function App() {
             return false;
           }}
         />
+        {adsOk && !studentScreen(screen) ? (
+          <View style={{ alignItems: 'center', backgroundColor: bg }}>
+            <BannerAd
+              unitId={unit('banner', TestIds.ADAPTIVE_BANNER)}
+              size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
+              requestOptions={REQUEST}
+            />
+          </View>
+        ) : null}
       </SafeAreaView>
     </SafeAreaProvider>
   );

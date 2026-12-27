@@ -1251,7 +1251,7 @@ function netPill(){const n=$('#net');if(n)n.textContent=navigator.onLine?'Online
 
 /* ---------- render ---------- */
 function qtSize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
-function render(){render0();updSaved();document.querySelectorAll('textarea.qt').forEach(qtSize)}
+function render(){render0();updSaved();if(NATIVE&&V.view!==window.__apView){window.__apView=V.view;nat({t:'screen',v:V.view})}document.querySelectorAll('textarea.qt').forEach(qtSize)}
 function render0(){
  clearInterval(TL);const app=$('#app');
  if(V.view==='respond'){app.innerHTML=vResp();if(F()&&!V.kwel&&!V.pvDone)afterPv();return}
