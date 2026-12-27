@@ -19,11 +19,7 @@ workflows:
       node: 22.20.0          # LTS. Newest Node breaks the icon step (jimp-compact) in expo prebuild
       xcode: latest
       cocoapods: default
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: main
+    # No automatic builds: start a build by hand in Codemagic, so each push does not use build minutes.
     scripts:
       - name: Install dependencies
         script: npm install
