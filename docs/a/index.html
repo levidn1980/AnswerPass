@@ -918,7 +918,7 @@ function vQ(f){
   let body='';
   if(OPTED.includes(x.type)){
    const k=x.key||[],fixed=x.type==='yesno',grad=f.set.quiz&&GRAD.includes(x.type),mkc=x.type==='cb'?'sq':(x.type==='dd'||x.type==='rank')?'n':'';
-   body=x.opts.map((o,j)=>`<div class="opt">${grad?`<button class="mk ${x.type==='cb'?'sq':''} ${k.includes(j)?'ok':''}" data-act="key" data-j="${j}" aria-pressed="${k.includes(j)}" aria-label="Mark option ${j+1} as correct">${k.includes(j)?ic('check','style="width:14px;height:14px;color:#fff;stroke-width:3"'):''}</button>`:`<span class="mk ${mkc}">${(x.type==='dd'||x.type==='rank')?j+1+'.':''}</span>`}
+   body=x.opts.map((o,j)=>`<div class="opt">${grad?`<button class="mk ${x.type==='cb'?'sq':''} ${k.includes(j)?'ok':''}" data-act="key" data-j="${j}" aria-pressed="${k.includes(j)}" aria-label="Mark option ${j+1} as correct">${k.includes(j)?ic('check','style="width:14px;height:14px;color:#fff;stroke-width:3"'):''}</button>`:GRAD.includes(x.type)?`<button class="mk ${mkc}" data-act="keyask" data-j="${j}" aria-label="Mark option ${j+1} as correct">${x.type==='dd'?j+1+'.':''}</button>`:`<span class="mk ${mkc}">${(x.type==='dd'||x.type==='rank')?j+1+'.':''}</span>`}
     ${x.type==='imgchoice'?(x.imgs&&x.imgs[j]?`<img class="oimg" src="${esc(x.imgs[j])}" alt="">`:''):''}<input type="text" data-o="${j}" value="${esc(o)}" aria-label="Answer ${j+1}" ${fixed?'readonly':''}>
     ${x.type==='imgchoice'?`<label class="ib" style="cursor:pointer" aria-label="Add picture for option ${j+1}">${ic('image')}<input type="file" accept="image/*" class="vh" data-oimg="${j}"></label>`:''}${fixed?'':`<button class="ib" data-act="delopt" data-j="${j}" aria-label="Remove answer ${j+1}">${ic('x')}</button>`}</div>`).join('')+
    (fixed?'':`<div class="opt"><span class="mk ${mkc}" style="opacity:.4"></span><button class="link" data-act="addopt">Add answer</button></div>`)+
@@ -1314,6 +1314,8 @@ document.addEventListener('click',e=>{
  case 'rsendnow':rRetry();break;
  case 'qrclose':{const fs=$('#qrfs');if(fs)fs.hidden=true;break}
  case 'qrpaste':{const el=$('#qrlink');(navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject()).then(t=>{el.value=String(t||'').trim();f.qrLink=qrNorm(el.value);save();qrDraw()}).catch(()=>{el.focus();toast('Tap and hold the box, then tap Paste')});break}
+ case 'keyask':{const qe=b.closest('[data-q]');if(!qe)break;modal(`<h2>Mark the right answer?</h2><p class="mute">Right answers can be marked when the form is a quiz. Each person's answers are then scored for you.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-act="close">Not now</button><button class="btn" style="flex:1" data-act="keyon" data-q="${qe.dataset.q}" data-j="${b.dataset.j}">Make it a quiz</button></div>`);break}
+ case 'keyon':{f.set.quiz=true;const x=f.qs.find(z=>z.id===b.dataset.q);if(x){const j=+b.dataset.j;if(!(x.key||[]).includes(j))x.key=x.type==='cb'?[...(x.key||[]),j]:[j]}save();closeModal();render();hap('ok');toast('Quiz is on. Tap a circle to mark each right answer.');break}
  case 'chtype':{const qe=b.closest('[data-q]');if(qe)typePicker('',qe.dataset.q);break}
  case 'settype':{const x=f.qs.find(z=>z.id===b.dataset.q);if(x&&x.type!==b.dataset.t){setType(x,b.dataset.t);save()}closeModal();render();hap('sel');toast('Changed to '+TYPES[b.dataset.t]);break}
  case 'addpick':typePicker(b.dataset.at||'');break;
